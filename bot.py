@@ -61,7 +61,7 @@ class RebirthTree(app_commands.CommandTree):
   await i.response.send_message('Accepte le règlement pour accéder aux commandes.',ephemeral=True); return False
 intents=discord.Intents.default(); intents.members=True; intents.reactions=True
 client=discord.Client(intents=intents,allowed_mentions=discord.AllowedMentions.none()); tree=RebirthTree(client); target=discord.Object(id=GID)
-db=sqlite3.connect(BASE/'community.sqlite3'); db.executescript('CREATE TABLE IF NOT EXISTS profiles(uid INTEGER PRIMARY KEY,pseudo TEXT,platform TEXT,gr INTEGER); CREATE TABLE IF NOT EXISTS sessions(id INTEGER PRIMARY KEY,owner INTEGER,platform TEXT,activity TEXT,horaire TEXT,capacity INTEGER,closed INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS members(sid INTEGER,uid INTEGER,PRIMARY KEY(sid,uid)); CREATE TABLE IF NOT EXISTS roadmap(id INTEGER PRIMARY KEY,feature TEXT,status TEXT,proof TEXT);')
+db=sqlite3.connect(Path(os.getenv("RAILWAY_VOLUME_MOUNT_PATH", str(BASE))) / "community.sqlite3"); db.executescript('CREATE TABLE IF NOT EXISTS profiles(uid INTEGER PRIMARY KEY,pseudo TEXT,platform TEXT,gr INTEGER); CREATE TABLE IF NOT EXISTS sessions(id INTEGER PRIMARY KEY,owner INTEGER,platform TEXT,activity TEXT,horaire TEXT,capacity INTEGER,closed INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS members(sid INTEGER,uid INTEGER,PRIMARY KEY(sid,uid)); CREATE TABLE IF NOT EXISTS roadmap(id INTEGER PRIMARY KEY,feature TEXT,status TEXT,proof TEXT);')
 def staff(i): return i.user.guild_permissions.manage_guild or has_any(i.user,MOD)
 async def reply(i,t,private=True): await i.response.send_message(t[:1900],ephemeral=private,allowed_mentions=discord.AllowedMentions.none())
 @tree.command(name='aide',description='Commandes / Commands')
