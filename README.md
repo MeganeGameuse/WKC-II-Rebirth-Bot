@@ -1,2 +1,13 @@
-# WKC-II-Rebirth-Bot
-Bot officiel de la communauté WKC II Rebirth — GeoNet
+# WKC II — Rebirth V1.0
+Projet communautaire indépendant, sans guildes jouables. Python 3.11+ recommandé.
+1. Créer un serveur Discord vide, de préférence privé pour les essais. Activer Communauté dans Paramètres du serveur si nécessaire pour les forums (Discord demandera des salons de règles et annonces de modération).
+2. https://discord.com/developers/applications : New Application, Bot, Reset Token. Installation : Guild Install, scopes bot et applications.commands. Permissions : Manage Roles, Manage Channels, View Channels, Send Messages, Read Message History, Send Messages in Threads. Inviter sur le serveur. Ne pas utiliser un token utilisateur ni donner Administrateur au bot. Placer son rôle au-dessus des rôles gérés.
+3. Activer le mode développeur Discord, clic droit sur le serveur > Copier identifiant. Double-cliquer INSTALLER.bat, renseigner le token et l'identifiant dans .env, enregistrer et fermer Notepad. Ne jamais partager ce fichier.
+4. DEMARRER.bat garde le bot en ligne. AUDIT.bat vérifie la présence des éléments. Les commandes sont limitées au serveur configuré. Sur Linux/macOS : python3 -m venv .venv ; .venv/bin/pip install -r requirements.txt ; copier .env.example vers .env, compléter ; .venv/bin/python bot.py install puis run.
+5. Vérifier les permissions avec un compte membre, les forums, les commandes et les rôles avant ouverture publique. Attribuer Modérateur et Développeur manuellement. Activer AutoMod et onboarding natif manuellement. Les rôles staff n'accordent pas de pouvoirs de modération Discord automatiquement.
+Installation additive : aucun salon supprimé, les salons existants ne sont pas reconfigurés. Utiliser un serveur vierge pour éviter les conflits. En cas d'échec partiel, corriger la cause et relancer. Sauvegarder community.sqlite3 bot arrêté. Ne lancer qu'une instance. Les messages initiaux sont détectés dans les 100 derniers messages.
+Les profils sont publics sur consentement via /profil. /supprimer_profil les efface ; les sessions et contributions restent dans leurs espaces respectifs. Le staff doit définir une politique de conservation et traiter les demandes de suppression. Les horaires sont saisis avec fuseau par les joueurs. Places de 2 à 6 configurables par l'hôte selon la quête, sans prétendre valider la capacité en jeu.
+Pas de connexion directe à GeoNet, pas de synchronisation GitHub, pas de votes persistants ni de traduction intégrale dans cette V1. Les tutoriels détaillés et patchs sont à ajouter après vérification. Pas de guilde. Aucun test réel Discord effectué avec un token. Audit structurel seulement, pas un audit complet des permissions.
+
+## Mise à jour V2
+Lire MAJ-V2.txt en priorité : il remplace les instructions de migration V1.
