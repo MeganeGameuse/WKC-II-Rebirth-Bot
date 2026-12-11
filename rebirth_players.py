@@ -2,6 +2,7 @@
 import io
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import discord
 from discord import app_commands
 from rebirth_v3_storage import backup
@@ -99,7 +100,11 @@ def install(base, card, profile, profile_card, ProfileView):
             if i.user.id!=self.uid or not await allowed(i) or not await require_profile(i): return
             lang=self.lang.value.strip().upper(); vis=self.visibility.value.strip().lower().replace('é','e')
             if lang not in REGIONS or vis not in ('public','prive'): return await i.response.send_message('Langue : FR, US ou JP ; visibilité : public ou prive.',ephemeral=True)
-            update_preferences(db,self.uid,self.tz.value.strip(),lang,vis=='prive')
+            tz=self.tz.value.strip()
+            if tz:
+                try: ZoneInfo(tz)
+                except (KeyError,ValueError): return await i.response.send_message('Fuseau invalide. Exemples : Europe/Paris, America/New_York, Asia/Tokyo.',ephemeral=True)
+            update_preferences(db,self.uid,tz,lang,vis=='prive')
             await i.response.send_message('Préférences enregistrées. La langue est mémorisée ; les interfaces restent en français pour le moment. Aucun rôle Discord n’a changé.',ephemeral=True)
     def dashboard(member):
         e=card('⚜️ Mon espace aventurier','Retrouve tes outils dans le menu déroulant.',0x203C61)
@@ -189,5 +194,5 @@ def install(base, card, profile, profile_card, ProfileView):
             path=Path(db.execute('PRAGMA database_list').fetchone()[2]); saved=await asyncio.to_thread(backup,path)
         except Exception:
             return await i.followup.send('Sauvegarde impossible ; consulte les logs et le volume Railway.',ephemeral=True)
-        await i.followup.send(f'Sauvegarde SQLite créée sur le volume : `{saved.name}`. Aucun fichier privé envoyé sur Discord.',ephemeral=True)
+        await i.followup.send(f'Sauvegarde manuelle conservée sur le volume : `{saved.name}`. Aucun fichier privé envoyé sur Discord.',ephemeral=True)
     return Details, Preferences, Personal, dashboard

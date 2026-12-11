@@ -17,7 +17,7 @@ CATALOG = {
     'avatar': 'Ajoute une capture de ton personnage (PNG, JPG, WebP, 2 Mo) ou retire-la.',
     'joueurs': 'Filtre les profils par plateforme, région et GR.',
     'disponible': 'Renseigne ton horaire et ton statut d’entraide.',
-    'groupe': 'Dans un salon de sessions : choisis plateforme, activité, horaire et nombre de places (2–6).',
+    'groupe': 'Dans le salon des sessions : plateforme, activité, date AAAA-MM-JJ HH:MM (fuseau de /moi), places (2–6), GR minimum et version facultatifs.',
     'sessions': 'Affiche les dernières expéditions ouvertes et leurs numéros.',
     'rejoindre': 'Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).',
     'quitter': 'Quitte une session par son numéro ou son bouton.',
@@ -32,9 +32,7 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Espace personnel /moi, capture de personnage /avatar, fiche RPG avancée, '
-                 'préférences de confidentialité et historique des expéditions. '
-                 'Audit et sauvegarde réservés à la gestion du serveur. Aucun changement de rôles ni de permissions.')
+RELEASE_NOTES = ('Accueil public, expéditions avec date locale, contrôle de plateforme et GR, clôture automatique, liens vers les guides et sauvegardes automatiques limitées. Les rôles et permissions existants ne sont pas reconfigurés.')
 
 
 def migrate(db):

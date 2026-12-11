@@ -1,6 +1,7 @@
 """Opt-in V3.0 beta launcher. Keeps the deployed V2.8 bot unchanged."""
 import os
 import sys
+import logging
 from pathlib import Path
 from dotenv import load_dotenv
 from rebirth_v3_storage import backup, migrate
@@ -15,7 +16,7 @@ expected=(Path(mount) if mount else BASE)/'community.sqlite3'
 if len(sys.argv)!=1:
     raise SystemExit('Utilisation : python rebirth_v3.py')
 try:
-    saved=backup(expected)
+    saved=backup(expected, automatic=True)
 except Exception as exc:
     raise SystemExit(f'V3 : sauvegarde préalable impossible : {exc}')
 print(f'V3 : sauvegarde SQLite créée : {saved.name}',flush=True)
@@ -31,20 +32,34 @@ from rebirth_notifications import install as install_notifications
 import asyncio
 original_setup = legacy.client.setup_hook
 original_ready = legacy.client.on_ready
+original_join = legacy.client.on_member_join
+from rebirth_community import welcome
+logging.basicConfig(level=logging.INFO)
+expiration_task = None
+expiration_worker = None
 notification_task = None
 deliver_updates = None
 async def setup_v3():
-    global deliver_updates
+    global deliver_updates, expiration_worker
     await original_setup()
-    install(legacy)
+    expiration_worker = install(legacy)
     deliver_updates = install_notifications(legacy)
 async def ready_v3():
-    global notification_task
+    global notification_task, expiration_task
     await original_ready()
     if legacy.failed or legacy.client.is_closed() or notification_task is not None:
         return
+    if expiration_task is None or expiration_task.done():
+        expiration_task = asyncio.create_task(expiration_worker())
     if deliver_updates is not None:
         notification_task = asyncio.create_task(deliver_updates())
+async def join_v3(member):
+    try:
+        await original_join(member)  # Existing entry-role behavior, not a configuration change.
+    except Exception:
+        logging.exception("Attribution du rôle d’entrée existant impossible")
+    await welcome(legacy, member)
+legacy.client.on_member_join = join_v3
 legacy.client.setup_hook = setup_v3
 legacy.client.on_ready = ready_v3
 legacy.client.run(legacy.TOKEN,log_level=30)
