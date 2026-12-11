@@ -1,0 +1,194 @@
+"""Native Discord interfaces. No role, permission or channel configuration mutations."""
+import io
+import json
+from datetime import datetime, timezone
+import discord
+from discord import app_commands
+from rebirth_v3_storage import save_profile, session, change_session
+
+GOLD=0xD4AF37
+BLUE=0x203C61
+
+def card(title, description='', colour=GOLD):
+    e=discord.Embed(title=title,description=description or None,colour=colour)
+    e.set_footer(text='⚜️ REBIRTH • Le Gardien de GeoNet • V3.0 Bêta')
+    return e
+
+def safe(s): return discord.utils.escape_markdown(str(s))
+
+def install(base):
+    db, client, tree = base.db, base.client, base.tree
+    async def allowed(i):
+        return await tree.interaction_check(i)
+    def region(member):
+        names={r.name for r in getattr(member,'roles',[])}
+        return ' / '.join(x for x in ('🇫🇷 FR','🇺🇸 US','🇯🇵 JP') if x in names) or 'Non renseignée'
+    def profile(uid):
+        return db.execute('''SELECT p.pseudo,p.platform,p.gr,d.level,d.speciality,d.availability,d.mentor
+          FROM profiles p LEFT JOIN v3_profile_details d ON d.uid=p.uid WHERE p.uid=?''',(uid,)).fetchone()
+    def profile_card(member):
+        p=profile(member.id)
+        if not p: return card('📜 Registre royal','Aucun profil publié. Utilise /profil_v3 pour créer le tien.')
+        e=card('⚜️ '+safe(p[0]),'Registre royal des aventuriers',BLUE)
+        e.set_thumbnail(url=member.display_avatar.url)
+        for name,value in [('🏆 Rang GR',p[2]),('⭐ Niveau',p[3] if p[3] is not None else '—'),('🎮 Plateforme',p[1]),('🌍 Région',region(member)),('🗡️ Arme / spécialité',p[4] or '—'),('🕒 Disponibilité',p[5] or '—'),('🤝 Entraide',p[6] or '—')]:
+            e.add_field(name=name,value=safe(value),inline=True)
+        return e
+    class ProfileModal(discord.ui.Modal,title='📜 Créer ou modifier ton profil'):
+        def __init__(self,uid):
+            super().__init__(timeout=300)
+            self.uid=uid; p=profile(uid)
+            self.pseudo=discord.ui.TextInput(label='Pseudo en jeu',max_length=60,default=str(p[0]) if p else None)
+            self.platform=discord.ui.TextInput(label='Plateforme (PS3 ou RPCS3)',max_length=5,default=str(p[1]) if p else None)
+            self.gr=discord.ui.TextInput(label='Rang GR (0–100)',max_length=3,default=str(p[2]) if p else None)
+            self.level=discord.ui.TextInput(label='Niveau (1–100, facultatif)',required=False,max_length=3,default=str(p[3]) if p and p[3] is not None else None)
+            self.speciality=discord.ui.TextInput(label='Arme principale / spécialité',required=False,max_length=120,default=p[4] if p and p[4] else None)
+            for x in (self.pseudo,self.platform,self.gr,self.level,self.speciality): self.add_item(x)
+        async def on_submit(self,i):
+            if i.user.id!=self.uid or not await allowed(i): return
+            try:
+                platform=self.platform.value.strip().upper(); gr=int(self.gr.value); level=int(self.level.value) if self.level.value.strip() else None
+                if platform not in ('PS3','RPCS3') or not 0<=gr<=100 or (level is not None and not 1<=level<=100) or not self.pseudo.value.strip(): raise ValueError
+            except ValueError:
+                return await i.response.send_message('Vérifie le pseudo, la plateforme, le GR et le niveau.',ephemeral=True)
+            save_profile(db,i.user.id,self.pseudo.value.strip(),platform,gr,level,self.speciality.value.strip())
+            await i.response.send_message('Profil enregistré et consultable dans l’annuaire.',embed=profile_card(i.user),ephemeral=True)
+    class ProfileView(discord.ui.View):
+        def __init__(self): super().__init__(timeout=None)
+        @discord.ui.button(label='Modifier mon profil',emoji='✏️',custom_id='wkc:v3:profile:edit',style=discord.ButtonStyle.primary)
+        async def edit(self,i,button):
+            if await allowed(i): await i.response.send_modal(ProfileModal(i.user.id))
+        @discord.ui.button(label='Voir mon profil',emoji='👤',custom_id='wkc:v3:profile:show')
+        async def show(self,i,button):
+            if await allowed(i): await i.response.send_message(embed=profile_card(i.user),ephemeral=True)
+    def directory_card(g,platform='Toutes',reg='Toutes',minimum=0):
+        e=card('🔎 Registre des aventuriers',f'Plateforme : **{platform}** • Région : **{reg}** • GR ≥ {minimum}',BLUE)
+        lines=[]
+        for uid,p,plat,gr in db.execute('SELECT uid,pseudo,platform,gr FROM profiles WHERE gr>=? ORDER BY gr DESC,pseudo',(minimum,)):
+            m=g.get_member(uid)
+            if m is None or (platform!='Toutes' and plat!=platform) or (reg!='Toutes' and reg not in region(m).split(' / ')): continue
+            lines.append(f'**{safe(p)}** — {plat} · GR {gr} · {region(m)}')
+            if len(lines)==20: break
+        e.add_field(name='Résultats (20 maximum)',value='\n'.join(lines)[:1000] or 'Aucun résultat.',inline=False)
+        return e
+    class DirectoryView(discord.ui.View):
+        def __init__(self,uid):
+            super().__init__(timeout=300); self.uid=uid; self.platform='Toutes'; self.reg='Toutes'; self.minimum=0
+        async def interaction_check(self,i): return i.user.id==self.uid and await allowed(i)
+        @discord.ui.select(placeholder='🎮 Filtrer par plateforme',options=[discord.SelectOption(label=x) for x in ('Toutes','PS3','RPCS3')])
+        async def platform_select(self,i,select):
+            self.platform=select.values[0]; await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+        @discord.ui.select(placeholder='🌍 Filtrer par région',options=[discord.SelectOption(label=x) for x in ('Toutes','🇫🇷 FR','🇺🇸 US','🇯🇵 JP')])
+        async def region_select(self,i,select):
+            self.reg=select.values[0]; await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+        @discord.ui.select(placeholder='🏆 GR minimum',options=[discord.SelectOption(label=str(x)) for x in (0,10,20,26,30,31,40,50)])
+        async def gr_select(self,i,select):
+            self.minimum=int(select.values[0]); await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+    def session_card(sid):
+        s=session(db,sid)
+        if not s: return card('Session introuvable')
+        e=card('⚔️ '+safe(s[3]),'🔒 Fermée' if s[6] else ('🟠 Complète' if s[7]>=s[5] else '🟢 Recrutement ouvert'),BLUE)
+        for n,v in [('🎮 Plateforme',s[2]),('🕒 Horaire',safe(s[4])),('👑 Organisation',f'<@{s[1]}>'),('🤝 Places',f'{s[7]}/{s[5]}')]: e.add_field(name=n,value=v)
+        ids=[r[0] for r in db.execute('SELECT uid FROM members WHERE sid=? ORDER BY uid',(sid,))]
+        e.add_field(name='Aventuriers inscrits',value='\n'.join(f'<@{uid}>' for uid in ids[:20]) or 'Aucun',inline=False)
+        e.set_footer(text=f'⚜️ GeoNet • Session #{sid} • Rebirth V3.0 Bêta')
+        return e
+    class SessionView(discord.ui.View):
+        def __init__(self): super().__init__(timeout=None)
+        async def act(self,i,action):
+            if not await allowed(i): return
+            if not i.message or i.message.author.id!=client.user.id: return await i.response.send_message('Annonce invalide.',ephemeral=True)
+            row=db.execute('SELECT session_id FROM v3_session_messages WHERE message_id=? AND channel_id=?',(i.message.id,i.channel_id)).fetchone()
+            if not row: return await i.response.send_message('Annonce non enregistrée.',ephemeral=True)
+            sid=row[0]
+            text='Annonce actualisée.' if action=='refresh' else change_session(db,sid,i.user.id,action,base.staff(i))
+            await i.response.edit_message(embed=session_card(sid),view=self)
+            await i.followup.send(text,ephemeral=True)
+        @discord.ui.button(label='Rejoindre',emoji='⚔️',style=discord.ButtonStyle.success,custom_id='wkc:v3:session:join')
+        async def join(self,i,button): await self.act(i,'join')
+        @discord.ui.button(label='Quitter',emoji='🚪',custom_id='wkc:v3:session:leave')
+        async def leave(self,i,button): await self.act(i,'leave')
+        @discord.ui.button(label='Fermer',emoji='🔒',style=discord.ButtonStyle.danger,custom_id='wkc:v3:session:close')
+        async def close(self,i,button): await self.act(i,'close')
+        @discord.ui.button(label='Actualiser',emoji='🔄',custom_id='wkc:v3:session:refresh')
+        async def refresh(self,i,button): await self.act(i,'refresh')
+    def roadmap_card():
+        e=card('🔥 Projet Rebirth','Statuts renseignés par l’équipe, sans progression inventée.',BLUE)
+        for f,s,p in db.execute('SELECT feature,status,proof FROM roadmap ORDER BY id DESC LIMIT 10'):
+            e.add_field(name=safe(f)[:250],value=f'**{safe(s)}**\n{safe(p)[:400]}',inline=False)
+        if not e.fields: e.add_field(name='Avancement',value='Aucun statut publié.',inline=False)
+        return e
+    def portal_card():
+        e=card('🏰 Bienvenue à Balandor','Le portail officiel des aventuriers GeoNet. Choisis une destination dans le menu.',BLUE)
+        e.add_field(name='📜 Registre royal',value='Fiches RPG et annuaire interactif.',inline=True)
+        e.add_field(name='⚔️ Tableau des quêtes',value='Organise tes expéditions.',inline=True)
+        e.add_field(name='🔥 Rebirth',value='Avancement du projet et entraide.',inline=True)
+        return e
+    class Portal(discord.ui.View):
+        def __init__(self): super().__init__(timeout=None)
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Encyclopédie','wiki','📚')]])
+        async def select(self,i,select):
+            if not await allowed(i): return
+            val=select.values[0]
+            if val=='profile': return await i.response.send_message(embed=profile_card(i.user),view=ProfileView(),ephemeral=True)
+            if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
+            if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
+            if val=='sessions':
+                rows=db.execute('SELECT id FROM sessions WHERE closed=0 ORDER BY id DESC LIMIT 5').fetchall()
+                return await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /expedition_v3 pour en créer une.')],ephemeral=True)
+            if val=='help': return await i.response.send_message(embed=card('🎫 Assistance','Utilise le panneau de tickets existant. /roles et /aide restent disponibles.'),ephemeral=True)
+            await i.response.send_message(embed=card('📚 Encyclopédie','Les forums existants restent accessibles. Données de jeu vérifiées à intégrer dans une future version.'),ephemeral=True)
+    @tree.command(name='portail',description='Ouvrir le portail interactif Rebirth V3')
+    async def portail(i:discord.Interaction): await i.response.send_message(embed=portal_card(),view=Portal(),ephemeral=True)
+    @tree.command(name='publier_portail',description='Staff : publier le portail permanent dans ce salon')
+    @app_commands.default_permissions(manage_guild=True)
+    async def publier(i:discord.Interaction):
+        if not i.user.guild_permissions.manage_guild or not isinstance(i.channel,discord.TextChannel) or not i.channel.permissions_for(i.user).send_messages:
+            return await i.response.send_message('Publication réservée à la gestion du serveur, dans un salon textuel accessible.',ephemeral=True)
+        await i.response.send_message(embed=portal_card(),view=Portal())
+    @tree.command(name='profil_v3',description='Créer ou consulter une fiche joueur RPG')
+    async def profil(i:discord.Interaction,joueur:discord.Member=None):
+        await i.response.send_message(embed=profile_card(joueur or i.user),view=ProfileView() if not joueur or joueur.id==i.user.id else None,ephemeral=True)
+    @tree.command(name='disponible_v3',description='Indiquer sa disponibilité et son statut d’entraide')
+    @app_commands.choices(entraide=[app_commands.Choice(name=x,value=x) for x in ('Disponible pour aider','Recherche de l’aide','Non renseigné')])
+    async def disponible(i:discord.Interaction,disponibilite:str,entraide:app_commands.Choice[str]):
+        if not profile(i.user.id): return await i.response.send_message('Crée d’abord ton profil.',ephemeral=True)
+        with db:
+            db.execute('''INSERT INTO v3_profile_details(uid,availability,mentor) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET availability=excluded.availability,mentor=excluded.mentor''',(i.user.id,disponibilite[:120],entraide.value))
+        await i.response.send_message(embed=profile_card(i.user),ephemeral=True)
+    @tree.command(name='annuaire_v3',description='Rechercher des joueurs avec des menus de filtres')
+    async def annuaire(i:discord.Interaction): await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
+    @tree.command(name='expedition_v3',description='Publier une expédition interactive dans le salon actuel')
+    @app_commands.choices(plateforme=[app_commands.Choice(name=x,value=x) for x in ('PS3','RPCS3')])
+    async def expedition(i:discord.Interaction,plateforme:app_commands.Choice[str],activite:str,horaire:str,places:app_commands.Range[int,2,6]):
+        if not isinstance(i.channel,discord.TextChannel) or not i.channel.permissions_for(i.user).send_messages:
+            return await i.response.send_message('Utilise un salon textuel dans lequel tu peux écrire.',ephemeral=True)
+        if not activite.strip() or not horaire.strip(): return await i.response.send_message('Renseigne l’activité et l’horaire.',ephemeral=True)
+        with db:
+            sid=db.execute('INSERT INTO sessions(owner,platform,activity,horaire,capacity) VALUES(?,?,?,?,?)',(i.user.id,plateforme.value,activite[:150],horaire[:80],places)).lastrowid
+            db.execute('INSERT INTO members VALUES(?,?)',(sid,i.user.id))
+        try:
+            await i.response.send_message(embed=session_card(sid),view=SessionView())
+            msg=await i.original_response()
+            with db: db.execute('INSERT INTO v3_session_messages VALUES(?,?,?)',(msg.id,sid,msg.channel.id))
+        except discord.HTTPException:
+            with db: db.execute('UPDATE sessions SET closed=1 WHERE id=?',(sid,))
+            raise
+    @tree.command(name='roadmap_v3',description='Consulter la feuille de route avec des embeds')
+    async def roadmap(i:discord.Interaction): await i.response.send_message(embed=roadmap_card(),ephemeral=True)
+    @tree.command(name='export_v3',description='Gestion serveur : exporter la configuration sans messages ni secrets')
+    @app_commands.default_permissions(manage_guild=True)
+    async def export(i:discord.Interaction):
+        if not i.user.guild_permissions.manage_guild: return await i.response.send_message('Réservé à la gestion du serveur.',ephemeral=True)
+        g=i.guild
+        data={'guild_id':str(g.id),'created_at':datetime.now(timezone.utc).isoformat(),'roles':[{'id':str(r.id),'name':r.name,'position':r.position,'color':r.color.value,'permissions':r.permissions.value,'managed':r.managed} for r in g.roles], 'channels':[],'reactions':{'roles':base.REACTIONS,'regions':base.COUNTRY_REACTIONS}}
+        for ch in g.channels:
+            data['channels'].append({'id':str(ch.id),'name':ch.name,'type':str(ch.type),'position':ch.position,'category_id':str(ch.category_id) if getattr(ch,'category_id',None) else None,'topic':getattr(ch,'topic',None),'overwrites':[{'id':str(k.id),'type':'role' if isinstance(k,discord.Role) else 'member','allow':v.pair()[0].value,'deny':v.pair()[1].value} for k,v in ch.overwrites.items()]})
+        for table in ('reaction_panel','country_panel'):
+            row=db.execute(f'SELECT channel_id,message_id FROM {table} WHERE guild_id=?',(g.id,)).fetchone()
+            data[table]=[str(x) for x in row] if row else None
+        raw=json.dumps(data,ensure_ascii=False,indent=2).encode()
+        await i.response.send_message('Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.',file=discord.File(io.BytesIO(raw),filename='configuration_serveur_v3.json'),ephemeral=True)
+    # Register all persistent views before connecting. Legacy on_ready registers Welcome/Ticket and syncs all commands.
+    client.add_view(Portal()); client.add_view(ProfileView()); client.add_view(SessionView())
+    print('V3.0 bêta : interfaces enregistrées ; synchronisation Discord au démarrage.',flush=True)
