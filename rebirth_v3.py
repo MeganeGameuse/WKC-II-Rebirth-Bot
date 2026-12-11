@@ -27,11 +27,26 @@ if actual!=expected.resolve():
     raise SystemExit(f'V3 : le bot V2.8 ouvre {actual}, et non {expected}. Corriger le chemin SQLite avant de continuer.')
 migrate(legacy.db)
 from rebirth_v3_ui import install
+from rebirth_notifications import install as install_notifications
+import asyncio
 original_setup = legacy.client.setup_hook
+original_ready = legacy.client.on_ready
+notification_task = None
+deliver_updates = None
 async def setup_v3():
+    global deliver_updates
     await original_setup()
     install(legacy)
+    deliver_updates = install_notifications(legacy)
+async def ready_v3():
+    global notification_task
+    await original_ready()
+    if legacy.failed or legacy.client.is_closed() or notification_task is not None:
+        return
+    if deliver_updates is not None:
+        notification_task = asyncio.create_task(deliver_updates())
 legacy.client.setup_hook = setup_v3
+legacy.client.on_ready = ready_v3
 legacy.client.run(legacy.TOKEN,log_level=30)
 if legacy.failed:
     raise SystemExit(1)

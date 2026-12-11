@@ -11,13 +11,17 @@ BLUE=0x203C61
 
 def card(title, description='', colour=GOLD):
     e=discord.Embed(title=title,description=description or None,colour=colour)
-    e.set_footer(text='⚜️ REBIRTH • Le Gardien de GeoNet • V3.0 Bêta')
+    e.set_footer(text='⚜️ REBIRTH • Le Gardien de GeoNet')
     return e
 
 def safe(s): return discord.utils.escape_markdown(str(s))
 
 def install(base):
     db, client, tree = base.db, base.client, base.tree
+    # Replace only known obsolete implementations; leave other commands untouched.
+    for name in ('profil', 'joueurs', 'groupe', 'roadmap', 'aide', 'sessions', 'rejoindre', 'quitter', 'fermer',
+                 'profil_v3', 'annuaire_v3', 'expedition_v3', 'disponible_v3', 'roadmap_v3', 'export_v3'):
+        tree.remove_command(name)
     async def allowed(i):
         return await tree.interaction_check(i)
     def region(member):
@@ -28,7 +32,7 @@ def install(base):
           FROM profiles p LEFT JOIN v3_profile_details d ON d.uid=p.uid WHERE p.uid=?''',(uid,)).fetchone()
     def profile_card(member):
         p=profile(member.id)
-        if not p: return card('📜 Registre royal','Aucun profil publié. Utilise /profil_v3 pour créer le tien.')
+        if not p: return card('📜 Registre royal','Aucun profil publié. Utilise /profil pour créer le tien.')
         e=card('⚜️ '+safe(p[0]),'Registre royal des aventuriers',BLUE)
         e.set_thumbnail(url=member.display_avatar.url)
         for name,value in [('🏆 Rang GR',p[2]),('⭐ Niveau',p[3] if p[3] is not None else '—'),('🎮 Plateforme',p[1]),('🌍 Région',region(member)),('🗡️ Arme / spécialité',p[4] or '—'),('🕒 Disponibilité',p[5] or '—'),('🤝 Entraide',p[6] or '—')]:
@@ -84,6 +88,16 @@ def install(base):
         @discord.ui.select(placeholder='🏆 GR minimum',options=[discord.SelectOption(label=str(x)) for x in (0,10,20,26,30,31,40,50)])
         async def gr_select(self,i,select):
             self.minimum=int(select.values[0]); await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+    def session_visible(i, sid):
+        rows=db.execute('SELECT channel_id FROM v3_session_messages WHERE session_id=?',(sid,)).fetchall()
+        if not rows: return True  # Preserve older sessions without a stored announcement.
+        for (cid,) in rows:
+            ch=i.guild.get_channel(cid)
+            if ch and ch.permissions_for(i.user).view_channel: return True
+        return False
+    def visible_sessions(i):
+        rows=db.execute('SELECT id FROM sessions WHERE closed=0 ORDER BY id DESC').fetchall()
+        return [r for r in rows if session_visible(i,r[0])][:5]
     def session_card(sid):
         s=session(db,sid)
         if not s: return card('Session introuvable')
@@ -91,7 +105,7 @@ def install(base):
         for n,v in [('🎮 Plateforme',s[2]),('🕒 Horaire',safe(s[4])),('👑 Organisation',f'<@{s[1]}>'),('🤝 Places',f'{s[7]}/{s[5]}')]: e.add_field(name=n,value=v)
         ids=[r[0] for r in db.execute('SELECT uid FROM members WHERE sid=? ORDER BY uid',(sid,))]
         e.add_field(name='Aventuriers inscrits',value='\n'.join(f'<@{uid}>' for uid in ids[:20]) or 'Aucun',inline=False)
-        e.set_footer(text=f'⚜️ GeoNet • Session #{sid} • Rebirth V3.0 Bêta')
+        e.set_footer(text=f'⚜️ GeoNet • Session #{sid} • Rebirth')
         return e
     class SessionView(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
@@ -126,7 +140,7 @@ def install(base):
         return e
     class Portal(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
-        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Encyclopédie','wiki','📚')]])
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
         async def select(self,i,select):
             if not await allowed(i): return
             val=select.values[0]
@@ -134,11 +148,14 @@ def install(base):
             if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
             if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
-                rows=db.execute('SELECT id FROM sessions WHERE closed=0 ORDER BY id DESC LIMIT 5').fetchall()
-                return await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /expedition_v3 pour en créer une.')],ephemeral=True)
+                rows=visible_sessions(i)
+                return await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /groupe pour en créer une.')],ephemeral=True)
+            if val=='guide':
+                from rebirth_notifications import guide_embed
+                return await i.response.send_message(embed=guide_embed(base,i.user),ephemeral=True)
             if val=='help': return await i.response.send_message(embed=card('🎫 Assistance','Utilise le panneau de tickets existant. /roles et /aide restent disponibles.'),ephemeral=True)
             await i.response.send_message(embed=card('📚 Encyclopédie','Les forums existants restent accessibles. Données de jeu vérifiées à intégrer dans une future version.'),ephemeral=True)
-    @tree.command(name='portail',description='Ouvrir le portail interactif Rebirth V3')
+    @tree.command(name='portail',description='Ouvrir le portail interactif Rebirth')
     async def portail(i:discord.Interaction): await i.response.send_message(embed=portal_card(),view=Portal(),ephemeral=True)
     @tree.command(name='publier_portail',description='Staff : publier le portail permanent dans ce salon')
     @app_commands.default_permissions(manage_guild=True)
@@ -146,19 +163,24 @@ def install(base):
         if not i.user.guild_permissions.manage_guild or not isinstance(i.channel,discord.TextChannel) or not i.channel.permissions_for(i.user).send_messages:
             return await i.response.send_message('Publication réservée à la gestion du serveur, dans un salon textuel accessible.',ephemeral=True)
         await i.response.send_message(embed=portal_card(),view=Portal())
-    @tree.command(name='profil_v3',description='Créer ou consulter une fiche joueur RPG')
+    @tree.command(name='profil',description='Créer ou consulter une fiche joueur RPG')
     async def profil(i:discord.Interaction,joueur:discord.Member=None):
-        await i.response.send_message(embed=profile_card(joueur or i.user),view=ProfileView() if not joueur or joueur.id==i.user.id else None,ephemeral=True)
-    @tree.command(name='disponible_v3',description='Indiquer sa disponibilité et son statut d’entraide')
+        target = joueur or i.user
+        if target.id == i.user.id:
+            await i.response.send_message(embed=profile_card(target), view=ProfileView(), ephemeral=True)
+        else:
+            # Discord expects an omitted view for read-only profile responses, not None.
+            await i.response.send_message(embed=profile_card(target), ephemeral=True)
+    @tree.command(name='disponible',description='Indiquer sa disponibilité et son statut d’entraide')
     @app_commands.choices(entraide=[app_commands.Choice(name=x,value=x) for x in ('Disponible pour aider','Recherche de l’aide','Non renseigné')])
     async def disponible(i:discord.Interaction,disponibilite:str,entraide:app_commands.Choice[str]):
         if not profile(i.user.id): return await i.response.send_message('Crée d’abord ton profil.',ephemeral=True)
         with db:
             db.execute('''INSERT INTO v3_profile_details(uid,availability,mentor) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET availability=excluded.availability,mentor=excluded.mentor''',(i.user.id,disponibilite[:120],entraide.value))
         await i.response.send_message(embed=profile_card(i.user),ephemeral=True)
-    @tree.command(name='annuaire_v3',description='Rechercher des joueurs avec des menus de filtres')
+    @tree.command(name='joueurs',description='Rechercher des joueurs avec des menus de filtres')
     async def annuaire(i:discord.Interaction): await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
-    @tree.command(name='expedition_v3',description='Publier une expédition interactive dans le salon actuel')
+    @tree.command(name='groupe',description='Publier une expédition interactive dans le salon actuel')
     @app_commands.choices(plateforme=[app_commands.Choice(name=x,value=x) for x in ('PS3','RPCS3')])
     async def expedition(i:discord.Interaction,plateforme:app_commands.Choice[str],activite:str,horaire:str,places:app_commands.Range[int,2,6]):
         if not isinstance(i.channel,discord.TextChannel) or not i.channel.permissions_for(i.user).send_messages:
@@ -174,9 +196,9 @@ def install(base):
         except discord.HTTPException:
             with db: db.execute('UPDATE sessions SET closed=1 WHERE id=?',(sid,))
             raise
-    @tree.command(name='roadmap_v3',description='Consulter la feuille de route avec des embeds')
+    @tree.command(name='roadmap',description='Consulter la feuille de route avec des embeds')
     async def roadmap(i:discord.Interaction): await i.response.send_message(embed=roadmap_card(),ephemeral=True)
-    @tree.command(name='export_v3',description='Gestion serveur : exporter la configuration sans messages ni secrets')
+    @tree.command(name='export',description='Gestion serveur : exporter la configuration sans messages ni secrets')
     @app_commands.default_permissions(manage_guild=True)
     async def export(i:discord.Interaction):
         if not i.user.guild_permissions.manage_guild: return await i.response.send_message('Réservé à la gestion du serveur.',ephemeral=True)
@@ -188,7 +210,31 @@ def install(base):
             row=db.execute(f'SELECT channel_id,message_id FROM {table} WHERE guild_id=?',(g.id,)).fetchone()
             data[table]=[str(x) for x in row] if row else None
         raw=json.dumps(data,ensure_ascii=False,indent=2).encode()
-        await i.response.send_message('Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.',file=discord.File(io.BytesIO(raw),filename='configuration_serveur_v3.json'),ephemeral=True)
+        await i.response.send_message('Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.',file=discord.File(io.BytesIO(raw),filename='configuration_serveur.json'),ephemeral=True)
+    @tree.command(name='sessions',description='Consulter les expéditions ouvertes')
+    async def sessions(i:discord.Interaction):
+        rows=visible_sessions(i)
+        await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /groupe pour en créer une.')],ephemeral=True)
+    async def session_action(i, sid, action):
+        if not session_visible(i,sid):
+            return await i.response.send_message('Session inaccessible.',ephemeral=True)
+        result=change_session(db,sid,i.user.id,action,base.staff(i))
+        await i.response.send_message(result,ephemeral=True)
+        # Refresh only the matching existing bot announcement, never a third-party message.
+        for mid,cid in db.execute('SELECT message_id,channel_id FROM v3_session_messages WHERE session_id=?',(sid,)).fetchall():
+            ch=i.guild.get_channel(cid)
+            if not isinstance(ch,discord.TextChannel) or not ch.permissions_for(i.user).view_channel: continue
+            try:
+                msg=await ch.fetch_message(mid)
+                if msg.author.id==client.user.id:
+                    await msg.edit(embed=session_card(sid),view=SessionView())
+            except discord.HTTPException: pass
+    @tree.command(name='rejoindre',description='Rejoindre une expédition par son numéro')
+    async def rejoindre(i:discord.Interaction,id:int): await session_action(i,id,'join')
+    @tree.command(name='quitter',description='Quitter une expédition par son numéro')
+    async def quitter(i:discord.Interaction,id:int): await session_action(i,id,'leave')
+    @tree.command(name='fermer',description='Fermer une expédition par son numéro')
+    async def fermer(i:discord.Interaction,id:int): await session_action(i,id,'close')
     # Register all persistent views before connecting. Legacy on_ready registers Welcome/Ticket and syncs all commands.
     client.add_view(Portal()); client.add_view(ProfileView()); client.add_view(SessionView())
-    print('V3.0 bêta : interfaces enregistrées ; synchronisation Discord au démarrage.',flush=True)
+    print('Rebirth : interfaces et commandes enregistrées ; synchronisation Discord au démarrage.',flush=True)
