@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Rebirth : données et fichiers privés ---
+# Base de données du bot et sauvegardes
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+backups/
+# Sauvegardes et rapports générés par bot.py install/audit
+backup-v28-*.json
+rapport-v28-*.json
+# Export de configuration du serveur (identifiants et permissions)
+configuration_serveur.json
