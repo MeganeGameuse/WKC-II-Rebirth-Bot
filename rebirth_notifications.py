@@ -12,7 +12,9 @@ from discord import app_commands
 CATALOG = {
     'portail': 'Ouvre le menu interactif GeoNet depuis un salon accessible.',
     'aide': 'Affiche ce guide en privé dans Discord, sans envoyer de MP.',
-    'profil': 'Sans argument : crée/modifie ton profil avec le bouton. Avec joueur : consulte sa fiche.',
+    'profil': 'Crée ou consulte une fiche RPG. Les fiches privées restent masquées.',
+    'moi': 'Ouvre ton espace personnel : informations avancées, préférences et sessions.',
+    'avatar': 'Ajoute une capture de ton personnage (PNG, JPG, WebP, 2 Mo) ou retire-la.',
     'joueurs': 'Filtre les profils par plateforme, région et GR.',
     'disponible': 'Renseigne ton horaire et ton statut d’entraide.',
     'groupe': 'Dans un salon de sessions : choisis plateforme, activité, horaire et nombre de places (2–6).',
@@ -30,8 +32,9 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Commandes simplifiées, fiches RPG stabilisées, consultation des autres profils '
-                 'corrigée, annonces de session actualisées et guide facultatif par MP.')
+RELEASE_NOTES = ('Espace personnel /moi, capture de personnage /avatar, fiche RPG avancée, '
+                 'préférences de confidentialité et historique des expéditions. '
+                 'Audit et sauvegarde réservés à la gestion du serveur. Aucun changement de rôles ni de permissions.')
 
 
 def migrate(db):
@@ -105,7 +108,7 @@ def guide_embed(base,member):
     cmds=catalogue(base)
     e=discord.Embed(title='📖 Le grimoire de GeoNet',colour=0x203C61,
         description='Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.')
-    groups=[('👤 Personnage et navigation',('portail','aide','profil','joueurs','disponible','supprimer_profil')),
+    groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('groupe','sessions','rejoindre','quitter','fermer')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]

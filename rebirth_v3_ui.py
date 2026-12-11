@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import discord
 from discord import app_commands
 from rebirth_v3_storage import save_profile, session, change_session
+from rebirth_players import install as install_players, profile_kwargs, private
 
 GOLD=0xD4AF37
 BLUE=0x203C61
@@ -56,7 +57,7 @@ def install(base):
             except ValueError:
                 return await i.response.send_message('Vérifie le pseudo, la plateforme, le GR et le niveau.',ephemeral=True)
             save_profile(db,i.user.id,self.pseudo.value.strip(),platform,gr,level,self.speciality.value.strip())
-            await i.response.send_message('Profil enregistré et consultable dans l’annuaire.',embed=profile_card(i.user),ephemeral=True)
+            await i.response.send_message('Profil enregistré. Tu peux gérer sa visibilité dans /moi.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     class ProfileView(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
         @discord.ui.button(label='Modifier mon profil',emoji='✏️',custom_id='wkc:v3:profile:edit',style=discord.ButtonStyle.primary)
@@ -64,11 +65,12 @@ def install(base):
             if await allowed(i): await i.response.send_modal(ProfileModal(i.user.id))
         @discord.ui.button(label='Voir mon profil',emoji='👤',custom_id='wkc:v3:profile:show')
         async def show(self,i,button):
-            if await allowed(i): await i.response.send_message(embed=profile_card(i.user),ephemeral=True)
+            if await allowed(i): await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+    Details, Preferences, Personal, dashboard = install_players(base,card,profile,profile_card,ProfileView)
     def directory_card(g,platform='Toutes',reg='Toutes',minimum=0):
         e=card('🔎 Registre des aventuriers',f'Plateforme : **{platform}** • Région : **{reg}** • GR ≥ {minimum}',BLUE)
         lines=[]
-        for uid,p,plat,gr in db.execute('SELECT uid,pseudo,platform,gr FROM profiles WHERE gr>=? ORDER BY gr DESC,pseudo',(minimum,)):
+        for uid,p,plat,gr in db.execute('SELECT p.uid,p.pseudo,p.platform,p.gr FROM profiles p LEFT JOIN rebirth_player_extra x ON x.uid=p.uid WHERE p.gr>=? AND COALESCE(x.private,0)=0 ORDER BY p.gr DESC,p.pseudo',(minimum,)):
             m=g.get_member(uid)
             if m is None or (platform!='Toutes' and plat!=platform) or (reg!='Toutes' and reg not in region(m).split(' / ')): continue
             lines.append(f'**{safe(p)}** — {plat} · GR {gr} · {region(m)}')
@@ -140,11 +142,12 @@ def install(base):
         return e
     class Portal(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
-        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
         async def select(self,i,select):
             if not await allowed(i): return
             val=select.values[0]
-            if val=='profile': return await i.response.send_message(embed=profile_card(i.user),view=ProfileView(),ephemeral=True)
+            if val=='personal': return await i.response.send_message(embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
+            if val=='profile': return await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
             if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
             if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
@@ -167,17 +170,17 @@ def install(base):
     async def profil(i:discord.Interaction,joueur:discord.Member=None):
         target = joueur or i.user
         if target.id == i.user.id:
-            await i.response.send_message(embed=profile_card(target), view=ProfileView(), ephemeral=True)
+            await i.response.send_message(**profile_kwargs(db,target,profile_card(target),i.user.id), view=ProfileView(), ephemeral=True)
         else:
             # Discord expects an omitted view for read-only profile responses, not None.
-            await i.response.send_message(embed=profile_card(target), ephemeral=True)
+            await i.response.send_message(**profile_kwargs(db,target,profile_card(target),i.user.id), ephemeral=True)
     @tree.command(name='disponible',description='Indiquer sa disponibilité et son statut d’entraide')
     @app_commands.choices(entraide=[app_commands.Choice(name=x,value=x) for x in ('Disponible pour aider','Recherche de l’aide','Non renseigné')])
     async def disponible(i:discord.Interaction,disponibilite:str,entraide:app_commands.Choice[str]):
         if not profile(i.user.id): return await i.response.send_message('Crée d’abord ton profil.',ephemeral=True)
         with db:
             db.execute('''INSERT INTO v3_profile_details(uid,availability,mentor) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET availability=excluded.availability,mentor=excluded.mentor''',(i.user.id,disponibilite[:120],entraide.value))
-        await i.response.send_message(embed=profile_card(i.user),ephemeral=True)
+        await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     @tree.command(name='joueurs',description='Rechercher des joueurs avec des menus de filtres')
     async def annuaire(i:discord.Interaction): await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
     @tree.command(name='groupe',description='Publier une expédition interactive dans le salon actuel')
