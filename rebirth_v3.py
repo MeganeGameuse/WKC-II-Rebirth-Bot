@@ -35,6 +35,7 @@ original_ready = legacy.client.on_ready
 original_join = legacy.client.on_member_join
 from rebirth_community import welcome
 from rebirth_multijoueur import install as install_center
+from rebirth_tutoriels import install as install_tutoriels
 from rebirth_reactions import sync_existing_roles, install_sync_command
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
@@ -60,6 +61,7 @@ async def setup_v3():
     center_worker = install_center(legacy)
     deliver_updates = install_notifications(legacy)
     install_sync_command(legacy, reaction_lock)
+    install_tutoriels(legacy)
 async def ready_v3():
     global notification_task, expiration_task, reaction_sync_done, center_task
     await original_ready()
