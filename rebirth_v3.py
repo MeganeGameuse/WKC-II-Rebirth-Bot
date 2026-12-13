@@ -34,6 +34,17 @@ original_setup = legacy.client.setup_hook
 original_ready = legacy.client.on_ready
 original_join = legacy.client.on_member_join
 from rebirth_community import welcome
+from rebirth_reactions import sync_existing_roles, install_sync_command
+reaction_lock = asyncio.Lock()
+reaction_sync_done = False
+original_reaction_add = legacy.client.on_raw_reaction_add
+original_reaction_remove = legacy.client.on_raw_reaction_remove
+async def reaction_add_v3(payload):
+    async with reaction_lock:
+        await original_reaction_add(payload)
+async def reaction_remove_v3(payload):
+    async with reaction_lock:
+        await original_reaction_remove(payload)
 logging.basicConfig(level=logging.INFO)
 expiration_task = None
 expiration_worker = None
@@ -44,10 +55,20 @@ async def setup_v3():
     await original_setup()
     expiration_worker = install(legacy)
     deliver_updates = install_notifications(legacy)
+    install_sync_command(legacy, reaction_lock)
 async def ready_v3():
-    global notification_task, expiration_task
+    global notification_task, expiration_task, reaction_sync_done
     await original_ready()
-    if legacy.failed or legacy.client.is_closed() or notification_task is not None:
+    if legacy.failed or legacy.client.is_closed():
+        return
+    async with reaction_lock:
+        if not reaction_sync_done:
+            try:
+                await sync_existing_roles(legacy)
+                reaction_sync_done = True
+            except Exception:
+                logging.exception("Synchronisation des réactions interrompue ; vérifier les panneaux et relancer /sync_roles")
+    if notification_task is not None:
         return
     if expiration_task is None or expiration_task.done():
         expiration_task = asyncio.create_task(expiration_worker())
@@ -59,6 +80,8 @@ async def join_v3(member):
     except Exception:
         logging.exception("Attribution du rôle d’entrée existant impossible")
     await welcome(legacy, member)
+legacy.client.on_raw_reaction_add = reaction_add_v3
+legacy.client.on_raw_reaction_remove = reaction_remove_v3
 legacy.client.on_member_join = join_v3
 legacy.client.setup_hook = setup_v3
 legacy.client.on_ready = ready_v3
