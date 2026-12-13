@@ -160,7 +160,7 @@ def install(base):
         return e
     class Portal(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
-        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Expéditions','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Centre multijoueur','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
         async def select(self,i,select):
             if not await allowed(i): return
             val=select.values[0]
@@ -169,8 +169,8 @@ def install(base):
             if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
             if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
-                rows=visible_sessions(i)
-                return await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /groupe pour en créer une.')],ephemeral=True)
+                from rebirth_multijoueur import send_center
+                return await send_center(base,i)
             if val=='guide':
                 from rebirth_notifications import guide_embed
                 return await i.response.send_message(embed=guide_embed(base,i.user),ephemeral=True)

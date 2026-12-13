@@ -18,6 +18,7 @@ CATALOG = {
     'joueurs': 'Filtre les profils par plateforme, région et GR.',
     'disponible': 'Renseigne ton horaire et ton statut d’entraide.',
     'groupe': 'Dans le salon des sessions : plateforme, activité, date AAAA-MM-JJ HH:MM (fuseau de /moi), places (2–6), GR minimum et version facultatifs.',
+    'multijoueur': 'Ouvre le centre : disponibilités publiques pour 2 h, entraide et expéditions.',
     'sessions': 'Affiche les dernières expéditions ouvertes et leurs numéros.',
     'rejoindre': 'Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).',
     'quitter': 'Quitte une session par son numéro ou son bouton.',
@@ -32,7 +33,7 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Accueil public, expéditions avec date locale, contrôle de plateforme et GR, clôture automatique, liens vers les guides et sauvegardes automatiques limitées. Les rôles et permissions existants ne sont pas reconfigurés.')
+RELEASE_NOTES = ('Centre multijoueur dynamique : disponibilités publiques temporaires, entraide et expéditions dans le salon des sessions. Les rôles et permissions existants ne sont pas reconfigurés.')
 
 
 def migrate(db):
@@ -107,7 +108,7 @@ def guide_embed(base,member):
     e=discord.Embed(title='📖 Le grimoire de GeoNet',colour=0x203C61,
         description='Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.')
     groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
-            ('⚔️ Expéditions GeoNet',('groupe','sessions','rejoindre','quitter','fermer')),
+            ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
     seen=set()

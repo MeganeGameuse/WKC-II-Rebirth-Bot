@@ -34,6 +34,7 @@ original_setup = legacy.client.setup_hook
 original_ready = legacy.client.on_ready
 original_join = legacy.client.on_member_join
 from rebirth_community import welcome
+from rebirth_multijoueur import install as install_center
 from rebirth_reactions import sync_existing_roles, install_sync_command
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
@@ -48,16 +49,19 @@ async def reaction_remove_v3(payload):
 logging.basicConfig(level=logging.INFO)
 expiration_task = None
 expiration_worker = None
+center_task = None
+center_worker = None
 notification_task = None
 deliver_updates = None
 async def setup_v3():
-    global deliver_updates, expiration_worker
+    global deliver_updates, expiration_worker, center_worker
     await original_setup()
     expiration_worker = install(legacy)
+    center_worker = install_center(legacy)
     deliver_updates = install_notifications(legacy)
     install_sync_command(legacy, reaction_lock)
 async def ready_v3():
-    global notification_task, expiration_task, reaction_sync_done
+    global notification_task, expiration_task, reaction_sync_done, center_task
     await original_ready()
     if legacy.failed or legacy.client.is_closed():
         return
@@ -68,6 +72,8 @@ async def ready_v3():
                 reaction_sync_done = True
             except Exception:
                 logging.exception("Synchronisation des réactions interrompue ; vérifier les panneaux et relancer /sync_roles")
+    if center_task is None or center_task.done():
+        center_task = asyncio.create_task(center_worker())
     if notification_task is not None:
         return
     if expiration_task is None or expiration_task.done():
