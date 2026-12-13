@@ -42,10 +42,44 @@ Réponds à ce sujet avec ton système, processeur, carte graphique, RAM, versio
 ⚠️ Utilise les téléchargements officiels et une copie du jeu obtenue légalement.'''
 
 
-def same_title(name):
+TITLE_2 = '🎮 [TUTO 02] — Installer White Knight Chronicles II dans RPCS3'
+DESCRIPTION_2 = r'''Bienvenue, aventurier ! Après le TUTO 01, installe la version américaine de White Knight Chronicles II dans RPCS3 pour rejoindre Rebirth.
+
+**1️⃣ Choisir la bonne édition**
+• 🇺🇸 **`BLUS30784` : version américaine à installer pour le moment.**
+• 🇯🇵 `BCJS30042` : base japonaise de référence pour les futurs travaux Rebirth (traduction et contenus 1.15). Ne l’installe pas à la place de la BLUS pour suivre ce tutoriel.
+• 🇪🇺 `BCES01085` : édition européenne, non retenue pour cette installation.
+La référence technique japonaise et la version actuellement demandée aux joueurs sont donc distinctes. Attends les consignes officielles Rebirth avant toute migration.
+
+**2️⃣ Préparer ta copie personnelle**
+Utilise une copie de ton propre disque obtenue légalement, dans un format reconnu par RPCS3. Le [guide RPCS3](https://rpcs3.net/quickstart) explique la préparation des jeux. Aucun lien de téléchargement de jeu n’est fourni.
+Conserve ta copie originale intacte et place les fichiers de travail sur un SSD si possible, par exemple `D:\JeuxPS3`.
+
+**3️⃣ Ajouter le jeu à RPCS3**
+📁 **Format dossier :** le dossier du jeu doit contenir `PS3_GAME` (avec `PARAM.SFO` et `USRDIR`) et normalement `PS3_DISC.SFB`. Dans RPCS3, utilise **File → Add Games**, sélectionne le dossier du jeu ou son dossier parent, puis vérifie son apparition dans la liste.
+💿 **Format ISO :** les versions récentes de RPCS3 prennent en charge les ISO déchiffrées compatibles. Utilise **File → Add ISO Games** (le libellé peut varier) et sélectionne l’image ou son dossier selon la fenêtre. Si l’option manque, vérifie ta version de RPCS3 ou utilise une copie au format dossier compatible.
+Ne place pas une copie disque dans `dev_hdd0/game` et ne renomme pas simplement une ISO en dossier.
+
+**4️⃣ Vérifier la version**
+Dans la liste des jeux, repère le titre, le numéro de série et la colonne Version. Vérifie impérativement que le numéro de série est `BLUS30784`. Si ce n’est pas le cas, arrête-toi et vérifie ton édition. Ne mélange pas les fichiers de différentes régions.
+
+**5️⃣ Premier lancement**
+Double-clique sur le jeu. Laisse RPCS3 compiler les modules et shaders, puis laisse le jeu effectuer son éventuelle installation de données. Vérifie que le menu apparaît. Si tu as déjà des sauvegardes, conserve une copie avant tout changement. Ne supprime pas tes données pour résoudre une erreur.
+
+**🛠️ En cas de problème**
+Jeu absent : vérifie la structure du dossier ou le format de l’image, et rafraîchis la liste. Écran noir ou erreur : communique le numéro de série, la version de RPCS3, ton matériel et le message d’erreur dans ce sujet (sans données personnelles).
+
+**➡️ Prochaine étape : suivre les consignes Rebirth pour BLUS30784**
+N’installe pas la mise à jour JAP 1.15 sur la BLUS30784, ni un patch d’une autre région. Les mises à jour compatibles, GeoNet, RPCN et les réglages seront traités séparément.
+
+📖 [Guide de démarrage](https://rpcs3.net/quickstart) • [Compatibilité](https://rpcs3.net/compatibility) • [Versions RPCS3](https://github.com/RPCS3/rpcs3/releases)'''
+TUTORIALS = {1: (TITLE, DESCRIPTION), 2: (TITLE_2, DESCRIPTION_2)}
+
+
+def same_title(name, number=1):
     # Le numéro stable empêche aussi un doublon si le titre a été légèrement modifié.
     normalized = unicodedata.normalize('NFKC', name).casefold()
-    return '[tuto 01]' in normalized or normalized == TITLE.casefold()
+    return f'[tuto {number:02d}]' in normalized or normalized == TUTORIALS[number][0].casefold()
 
 
 def authorized(i):
@@ -53,18 +87,36 @@ def authorized(i):
             (i.user.id == i.guild.owner_id or i.user.guild_permissions.administrator))
 
 
-async def find_existing(guild, forum):
+async def find_existing(guild, forum, number=1):
     for thread in await guild.active_threads():
-        if thread.parent_id == forum.id and same_title(thread.name):
+        if thread.parent_id == forum.id and same_title(thread.name, number):
             return thread
     async for thread in forum.archived_threads(limit=None):
-        if same_title(thread.name):
+        if same_title(thread.name, number):
             return thread
     return None
 
 
-async def publish(guild, forum):
-    existing = await find_existing(guild, forum)
+def tutorial_embed(number):
+    embed = discord.Embed(title=f'⚜️ ARCHIVES ROYALES — TUTORIEL {number:02d}', description=TUTORIALS[number][1], colour=0xD4AF37)
+    embed.set_footer(text='White Knight Chronicles II — Rebirth • Guide communautaire')
+    return embed
+
+
+async def update_existing(thread, bot_id, number=2):
+    # Un post de forum possède un message initial dont l’identifiant est celui du fil.
+    if thread.archived or thread.locked:
+        raise ValueError('Le sujet est archivé ou verrouillé. Réouvre-le manuellement avant de relancer l’actualisation.')
+    message = await thread.fetch_message(thread.id)
+    expected = f'⚜️ ARCHIVES ROYALES — TUTORIEL {number:02d}'
+    if message.author.id != bot_id or len(message.embeds) != 1 or message.embeds[0].title != expected:
+        raise ValueError('Le message initial ne correspond pas au tutoriel publié par ce bot. Aucune modification effectuée.')
+    await message.edit(embed=tutorial_embed(number), allowed_mentions=discord.AllowedMentions.none())
+
+
+async def publish(guild, forum, number=1):
+    title, description = TUTORIALS[number]
+    existing = await find_existing(guild, forum, number)
     if existing is not None:
         return existing, False
     kwargs = {}
@@ -73,18 +125,15 @@ async def publish(guild, forum):
         if len(tags) != 1:
             raise ValueError('Le forum exige une étiquette. Aucune étiquette Tuto/Tutoriel/Guide non modérée et unique n’a été trouvée. Vérifie les étiquettes du forum.')
         kwargs['applied_tags'] = tags
-    embed = discord.Embed(title='⚜️ ARCHIVES ROYALES — TUTORIEL 01', description=DESCRIPTION, colour=0xD4AF37)
-    embed.set_footer(text='White Knight Chronicles II — Rebirth • Guide communautaire')
-    result = await forum.create_thread(name=TITLE, embed=embed, allowed_mentions=discord.AllowedMentions.none(), **kwargs)
+    embed = tutorial_embed(number)
+    result = await forum.create_thread(name=title, embed=embed, allowed_mentions=discord.AllowedMentions.none(), **kwargs)
     return result.thread, True
 
 
 def install(base):
     lock = asyncio.Lock()
 
-    @base.tree.command(name='publier_tuto_rpcs3', description='Admin : publier le tutoriel RPCS3 dans les Archives royales')
-    @app_commands.default_permissions(administrator=True)
-    async def publier_tuto_rpcs3(i: discord.Interaction):
+    async def run_publication(i, number, actualiser=False):
         if not authorized(i) or base.GID != GUILD_ID:
             return await i.response.send_message('Commande réservée aux administrateurs du serveur Rebirth.', ephemeral=True)
         await i.response.defer(ephemeral=True)
@@ -99,11 +148,25 @@ def install(base):
                 p = forum.permissions_for(me)
                 if not (p.view_channel and p.send_messages and p.read_message_history and p.embed_links):
                     raise ValueError('Le bot doit pouvoir voir le forum, y créer un post, lire l’historique et intégrer des liens.')
-                thread, created = await publish(i.guild, forum)
-                text = '✅ Tutoriel publié' if created else 'ℹ️ Tutoriel déjà présent, aucun doublon créé'
+                thread, created = await publish(i.guild, forum, number)
+                if actualiser and not created:
+                    await update_existing(thread, me.id, number)
+                    text = '✅ Tutoriel actualisé sur le sujet existant'
+                else:
+                    text = '✅ Tutoriel publié' if created else 'ℹ️ Tutoriel déjà présent, aucun doublon créé'
                 await i.followup.send(f'{text} : {thread.jump_url}', ephemeral=True, allowed_mentions=discord.AllowedMentions.none())
             except ValueError as exc:
                 await i.followup.send(str(exc), ephemeral=True)
             except discord.HTTPException:
-                logging.exception('Publication du tutoriel RPCS3 : échec Discord')
+                logging.exception('Publication du tutoriel %02d : échec Discord', number)
                 await i.followup.send('Discord a refusé la publication ou la vérification des sujets. Aucun nouvel essai automatique. Vérifie les permissions et relance la commande.', ephemeral=True)
+
+    @base.tree.command(name='publier_tuto_rpcs3', description='Admin : publier le tutoriel RPCS3 dans les Archives royales')
+    @app_commands.default_permissions(administrator=True)
+    async def publier_tuto_rpcs3(i: discord.Interaction):
+        await run_publication(i, 1)
+
+    @base.tree.command(name='publier_tuto_wkc2', description='Admin : publier le tutoriel 02 d’installation de WKC II')
+    @app_commands.default_permissions(administrator=True)
+    async def publier_tuto_wkc2(i: discord.Interaction, actualiser: bool = False):
+        await run_publication(i, 2, actualiser)

@@ -54,3 +54,54 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(tuto.authorized(i)); user.guild_permissions.administrator=True; self.assertTrue(tuto.authorized(i)); g.id=1; self.assertFalse(tuto.authorized(i))
     def test_embed_limits(self):
         self.assertLessEqual(len(tuto.DESCRIPTION),4096); self.assertLessEqual(len(tuto.TITLE),100)
+
+    async def test_tuto_2_independent(self):
+        old = ns(name=tuto.TITLE, parent_id=tuto.FORUM_ID)
+        g,f,_=fixture(active=[old],archived=[old]); await tuto.publish(g,f,2)
+        kw=f.create_thread.call_args.kwargs
+        self.assertEqual(kw['name'],tuto.TITLE_2)
+        self.assertEqual(kw['embed'].kw['description'],tuto.DESCRIPTION_2)
+        self.assertEqual(kw['allowed_mentions'],'none')
+
+    async def test_tuto_2_active_duplicate(self):
+        old=ns(name=tuto.TITLE_2,parent_id=tuto.FORUM_ID)
+        g,f,_=fixture(active=[old]); self.assertEqual(await tuto.publish(g,f,2),(old,False)); f.create_thread.assert_not_awaited()
+
+    async def test_tuto_2_archived_duplicate(self):
+        old=ns(name='[TUTO 02] Titre modifié')
+        g,f,_=fixture(archived=[old]); self.assertEqual(await tuto.publish(g,f,2),(old,False)); f.create_thread.assert_not_awaited()
+
+    async def test_tuto_1_ignores_tuto_2(self):
+        old=ns(name=tuto.TITLE_2,parent_id=tuto.FORUM_ID)
+        g,f,_=fixture(active=[old]); await tuto.publish(g,f); self.assertEqual(f.create_thread.call_args.kwargs['name'],tuto.TITLE)
+
+    def test_tuto_2_limits(self):
+        self.assertLessEqual(len(tuto.DESCRIPTION_2),4096)
+        self.assertLessEqual(len(tuto.TITLE_2),100)
+        self.assertIn('BCJS30042',tuto.DESCRIPTION_2)
+
+    def test_blus_required_now(self):
+        self.assertIn('`BLUS30784` : version américaine à installer pour le moment.', tuto.DESCRIPTION_2)
+        self.assertIn('numéro de série est `BLUS30784`', tuto.DESCRIPTION_2)
+        self.assertIn('N’installe pas la mise à jour JAP 1.15 sur la BLUS30784', tuto.DESCRIPTION_2)
+
+    async def test_update_own_message(self):
+        msg=ns(author=ns(id=42),embeds=[ns(title='⚜️ ARCHIVES ROYALES — TUTORIEL 02')],edit=AsyncMock())
+        thread=ns(id=99,archived=False,locked=False,fetch_message=AsyncMock(return_value=msg))
+        await tuto.update_existing(thread,42)
+        thread.fetch_message.assert_awaited_once_with(99)
+        self.assertEqual(msg.edit.call_args.kwargs['embed'].kw['description'],tuto.DESCRIPTION_2)
+        self.assertEqual(msg.edit.call_args.kwargs['allowed_mentions'],'none')
+
+    async def test_update_refuses_other_author_or_marker(self):
+        for author, title in [(43,'⚜️ ARCHIVES ROYALES — TUTORIEL 02'),(42,'Autre message')]:
+            msg=ns(author=ns(id=author),embeds=[ns(title=title)],edit=AsyncMock())
+            thread=ns(id=99,archived=False,locked=False,fetch_message=AsyncMock(return_value=msg))
+            with self.assertRaises(ValueError): await tuto.update_existing(thread,42)
+            msg.edit.assert_not_awaited()
+
+    async def test_update_refuses_archived_or_locked(self):
+        for archived, locked in [(True,False),(False,True)]:
+            thread=ns(id=99,archived=archived,locked=locked,fetch_message=AsyncMock())
+            with self.assertRaises(ValueError): await tuto.update_existing(thread,42)
+            thread.fetch_message.assert_not_awaited()
