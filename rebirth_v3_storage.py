@@ -1,6 +1,6 @@
 """Additive SQLite migration, independent from Discord."""
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import sqlite3
 import re
 import time
@@ -49,21 +49,39 @@ def backup(path, *, automatic=False):
 
 
 def parse_departure(text, tz_name, now=None):
-    """Absolute date with timezone; reject nonexistent or ambiguous local times."""
-    text=text.strip()
-    now=time.time() if now is None else now
+    """Accept immediate, local clock, today/tomorrow, absolute date or Discord timestamp."""
+    text = text.strip().casefold()
+    now = time.time() if now is None else now
+    if text in ('maintenant', 'now', 'immédiat', 'immediat'):
+        return int(now)
     try:
-        if re.fullmatch(r'<t:[0-9]{1,12}(?::[tTdDfFR])?>',text):
-            stamp=int(text.split(':')[1].rstrip('>'))
+        if re.fullmatch(r'<t:[0-9]{1,12}(?::[tTdDfFR])?>', text, re.IGNORECASE):
+            stamp = int(text.split(':')[1].rstrip('>'))
         else:
-            local=datetime.strptime(text, '%Y-%m-%d %H:%M')
-            zone=ZoneInfo(tz_name or 'Europe/Paris')
-            a=local.replace(tzinfo=zone,fold=0); b=local.replace(tzinfo=zone,fold=1)
-            if a.utcoffset()!=b.utcoffset(): raise ValueError('Heure ambiguë ou inexistante (changement d’heure).')
-            stamp=int(a.timestamp())
+            zone = ZoneInfo(tz_name or 'Europe/Paris')
+            current = datetime.fromtimestamp(now, zone)
+            clock = r'([0-9]{1,2})\s*[:h]\s*([0-9]{2})'
+            m = re.fullmatch(r"(?:(aujourd'hui|aujourd’hui|demain)\s+)?" + clock, text)
+            if m:
+                day = current.date() + timedelta(days=int(m[1] == 'demain'))
+                local = datetime.combine(day, datetime.min.time()).replace(hour=int(m[2]), minute=int(m[3]))
+            else:
+                m = re.fullmatch(r'([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4})\s+' + clock, text)
+                if not m:
+                    raise ValueError('Format invalide')
+                day = datetime.strptime(m[1], '%d/%m/%Y' if '/' in m[1] else '%Y-%m-%d').date()
+                local = datetime.combine(day, datetime.min.time()).replace(hour=int(m[2]), minute=int(m[3]))
+            a = local.replace(tzinfo=zone, fold=0)
+            b = local.replace(tzinfo=zone, fold=1)
+            if a.utcoffset() != b.utcoffset():
+                raise ValueError('Heure ambiguë ou inexistante (changement d’heure).')
+            stamp = int(a.timestamp())
     except (ValueError, KeyError, OverflowError) as exc:
-        raise ValueError('Format : AAAA-MM-JJ HH:MM (fuseau de /moi) ou horodatage Discord valide.') from exc
-    if not now < stamp <= now+90*86400: raise ValueError('Départ futur, dans les 90 prochains jours uniquement.')
+        if 'changement d’heure' in str(exc):
+            raise
+        raise ValueError('Horaire : maintenant, 21h30, demain 21:30, 2026-12-15 21:30 ou horodatage Discord. Vérifie ton fuseau dans /moi.') from exc
+    if not now < stamp <= now + 90*86400:
+        raise ValueError('Départ passé ou au-delà de 90 jours. Choisis demain ou une autre date.')
     return stamp
 
 

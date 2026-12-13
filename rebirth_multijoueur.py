@@ -171,11 +171,7 @@ def install(base):
 
         @discord.ui.button(label='Organiser une expédition', emoji='⚔️', style=discord.ButtonStyle.primary, row=1, custom_id='wkc:multi:create')
         async def create(self, i, button):
-            ch = destination(base, i.guild)
-            text = (f'Va dans {ch.mention} et utilise `/groupe` : plateforme, activité, horaire, places et GR minimum.\n'
-                    'Le bot publiera l’annonce interactive avec ses boutons d’inscription.\n'
-                    'Crée ton profil avec `/profil` si nécessaire ; vérifie ton fuseau horaire dans `/moi`.')
-            await i.response.send_message(text, ephemeral=True, allowed_mentions=NONE)
+            await base.rebirth_open_expedition(i)
 
         @discord.ui.button(label='Actualiser', emoji='🔄', row=1, custom_id='wkc:multi:refresh')
         async def reload(self, i, button):
@@ -190,6 +186,7 @@ def install(base):
             else:
                 await i.response.edit_message(embed=render(base, i.guild, ch), view=CenterView(), allowed_mentions=NONE)
 
+    base.rebirth_refresh_center = refresh_safely
     base.rebirth_center_view = CenterView
     client.add_view(CenterView())
 

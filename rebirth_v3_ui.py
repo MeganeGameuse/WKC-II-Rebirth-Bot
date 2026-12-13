@@ -207,42 +207,182 @@ def install(base):
         await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     @tree.command(name='joueurs',description='Rechercher des joueurs avec des menus de filtres')
     async def annuaire(i:discord.Interaction): await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
-    @tree.command(name='groupe',description='Publier une expédition interactive dans le salon des sessions')
-    @app_commands.describe(horaire='AAAA-MM-JJ HH:MM (fuseau de /moi) ou horodatage Discord', version='Version déclarée requise, facultative', notifier='Notifier le rôle multi existant (facultatif)')
-    @app_commands.choices(plateforme=[app_commands.Choice(name=x,value=x) for x in ('PS3','RPCS3')])
-    async def expedition(i:discord.Interaction,plateforme:app_commands.Choice[str],activite:str,horaire:str,places:app_commands.Range[int,2,6],gr_min:app_commands.Range[int,0,100]=0,version:str='',notifier:bool=False):
-        destination=resolve_channel(base,i.guild,'sessions-coop')
-        if not isinstance(destination,discord.TextChannel):
-            return await i.response.send_message('Salon de sessions introuvable. Demande au staff de vérifier REBIRTH_SESSIONS_COOP_CHANNEL_ID.',ephemeral=True)
-        if i.channel_id!=destination.id or not destination.permissions_for(i.user).send_messages:
-            return await i.response.send_message(f'Utilise /groupe dans {destination.mention}.' if destination.permissions_for(i.user).view_channel else 'Le salon de sessions ne t’est pas accessible. Contacte le staff.',ephemeral=True)
-        p=profile(i.user.id)
-        if not p or p[1].upper()!=plateforme.value or p[2]<gr_min:
-            return await i.response.send_message('Crée ou actualise ton profil : plateforme et GR doivent correspondre.',ephemeral=True)
-        version=version.strip()[:60]
-        if version and extra(db,i.user.id)[2].strip().casefold()!=version.casefold():
-            return await i.response.send_message('Renseigne la même version dans /moi.',ephemeral=True)
-        if not activite.strip(): return await i.response.send_message('Renseigne l’activité.',ephemeral=True)
-        try: stamp=parse_departure(horaire,extra(db,i.user.id)[4])
-        except ValueError as exc: return await i.response.send_message(str(exc),ephemeral=True)
-        role=discord.utils.get(i.guild.roles,name='⚔️ Notifications multi') if notifier else None
-        if notifier and (not role or not (role.mentionable or destination.permissions_for(i.guild.me).mention_everyone)):
-            return await i.response.send_message('Notification du rôle indisponible. Réessaie sans notifier ; aucun droit n’a été modifié.',ephemeral=True)
+    def expedition_values(i, plateforme, activite, horaire, places, gr_min, version, notifier):
+        """Same validation for slash, form preview and final confirmation."""
+        destination = resolve_channel(base, i.guild, 'sessions-coop')
+        if not isinstance(destination, discord.TextChannel):
+            raise ValueError('Salon de sessions introuvable. Contacte le staff.')
+        perm = destination.permissions_for(i.user)
+        bot_perm = destination.permissions_for(i.guild.me)
+        if not (perm.view_channel and perm.send_messages and perm.read_message_history):
+            raise ValueError('Tu ne peux pas publier dans le salon des sessions.')
+        if not (bot_perm.view_channel and bot_perm.send_messages and bot_perm.embed_links and bot_perm.read_message_history):
+            raise ValueError('Le bot ne dispose pas des accès nécessaires. Contacte le staff.')
+        if plateforme not in ('PS3', 'RPCS3') or not 2 <= places <= 6 or not 0 <= gr_min <= 100:
+            raise ValueError('Vérifie la plateforme, les places (2–6) et le GR (0–100).')
+        p = profile(i.user.id)
+        if not p or p[1].upper() != plateforme or p[2] < gr_min:
+            raise ValueError('Crée ou actualise ton profil : plateforme et GR doivent correspondre.')
+        version = version.strip()
+        if len(version)>60 or (version and extra(db,i.user.id)[2].strip().casefold()!=version.casefold()):
+            raise ValueError('Renseigne la même version dans /moi (60 caractères maximum).')
+        activite = activite.strip()
+        if not activite or len(activite)>150:
+            raise ValueError('Renseigne une activité (1–150 caractères).')
+        stamp = parse_departure(horaire, extra(db,i.user.id)[4])
+        role = discord.utils.get(i.guild.roles, name='⚔️ Notifications multi') if notifier else None
+        if notifier and (not role or not (role.mentionable or bot_perm.mention_everyone)):
+            raise ValueError('Notification du rôle indisponible. Réessaie sans notifier ; aucun droit modifié.')
         if role and db.execute('SELECT 1 FROM rebirth_multi_pings WHERE sent_at>?',(int(time.time())-600,)).fetchone():
-            return await i.response.send_message('Un ping multi a déjà été demandé dans les 10 dernières minutes. Réessaie sans notifier.',ephemeral=True)
+            raise ValueError('Un ping multi a déjà été demandé dans les 10 dernières minutes. Réessaie sans notifier.')
+        return destination, activite, stamp, version, role
+
+    async def publish_expedition(i, values):
+        """Publish exactly one session from a confirmed draft."""
+        plateforme, activite, horaire, places, gr_min, version, notifier = values
+        if not i.response.is_done() and not await allowed(i): return
+        try:
+            dest, activite, stamp, version, role = expedition_values(i,*values)
+        except ValueError as exc:
+            return await i.followup.send(str(exc),ephemeral=True) if i.response.is_done() else await i.response.send_message(str(exc),ephemeral=True)
+        # Reserve synchronously before the first await to preserve the ping cooldown.
         with db:
             if role: db.execute('INSERT INTO rebirth_multi_pings(sent_at) VALUES(?)',(int(time.time()),))
-            sid=db.execute('INSERT INTO sessions(owner,platform,activity,horaire,capacity) VALUES(?,?,?,?,?)',(i.user.id,plateforme.value,activite[:150],f'<t:{stamp}:F>',places)).lastrowid
+            sid=db.execute('INSERT INTO sessions(owner,platform,activity,horaire,capacity) VALUES(?,?,?,?,?)',
+                (i.user.id,plateforme,activite,f'<t:{stamp}:F>',places)).lastrowid
             db.execute('INSERT INTO members VALUES(?,?)',(sid,i.user.id))
             db.execute('INSERT INTO rebirth_session_meta VALUES(?,?,?,?,?)',(sid,stamp,stamp+6*3600,gr_min,version))
         try:
-            kwargs={'content':role.mention,'allowed_mentions':discord.AllowedMentions(roles=[role],users=False,everyone=False)} if role else {}
-            await i.response.send_message(embed=session_card(sid),view=SessionView(),**kwargs)
-            msg=await i.original_response()
+            if not i.response.is_done():
+                await i.response.defer(ephemeral=True,thinking=True)
+            mentions=discord.AllowedMentions(roles=[role] if role else False,users=False,everyone=False,replied_user=False)
+            msg=await dest.send(content=role.mention if role else None,embed=session_card(sid),view=SessionView(),allowed_mentions=mentions)
             with db: db.execute('INSERT INTO v3_session_messages VALUES(?,?,?)',(msg.id,sid,msg.channel.id))
-        except discord.HTTPException:
+        except Exception:
             with db: db.execute('UPDATE sessions SET closed=1 WHERE id=?',(sid,))
-            raise
+            logging.exception('Publication de l’expédition #%s impossible',sid)
+            if i.response.is_done():
+                await i.followup.send('Publication impossible ; session fermée. Consulte les logs.',ephemeral=True)
+            else:
+                await i.response.send_message('Publication impossible ; session fermée.',ephemeral=True)
+            return
+        if getattr(base,'rebirth_refresh_center',None):
+            await base.rebirth_refresh_center(i.guild)
+        await i.followup.send(f'⚔️ Expédition publiée : {msg.jump_url}',ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+
+    class ExpeditionPreview(discord.ui.View):
+        def __init__(self,uid,values):
+            super().__init__(timeout=300); self.uid=uid; self.values=values; self.used=False
+        async def interaction_check(self,i):
+            return i.user.id==self.uid and await allowed(i)
+        @discord.ui.button(label='Publier l’expédition',emoji='⚔️',style=discord.ButtonStyle.success)
+        async def confirm(self,i,button):
+            if self.used: return await i.response.send_message('Ce formulaire a déjà été traité.',ephemeral=True)
+            self.used=True
+            self.stop()
+            await i.response.edit_message(content='Demande de publication traitée. Résultat ci-dessous.',view=None)
+            await publish_expedition(i,self.values)
+        @discord.ui.button(label='Annuler',style=discord.ButtonStyle.secondary)
+        async def cancel(self,i,button):
+            if self.used: return await i.response.send_message('Ce formulaire a déjà été traité.',ephemeral=True)
+            self.used=True; self.stop()
+            await i.response.edit_message(content='Expédition annulée. Rien n’a été publié.',embed=None,view=None)
+
+    async def preview_expedition(i, values):
+        try:
+            dest, activity, stamp, version, role=expedition_values(i,*values)
+        except ValueError as exc:
+            return await i.response.send_message(str(exc),ephemeral=True)
+        platform,_,hour,places,gr,_,_=values
+        immediate=hour.strip().casefold() in ('maintenant','now','immédiat','immediat')
+        # Pin a scheduled time at preview: crossing midnight cannot change a confirmed date.
+        fixed=(platform,activity,'maintenant' if immediate else f'<t:{stamp}:F>',places,gr,version,bool(role))
+        e=card('⚔️ Confirme ton expédition','**'+safe(activity)+'**\nAucun message public ne sera créé avant confirmation.',BLUE)
+        for name,value in [('🎮 Plateforme',platform),('🕒 Départ','Maintenant' if immediate else f'<t:{stamp}:F> · <t:{stamp}:R>'),('👥 Places',str(places)),('🏆 GR minimum',str(gr)),('🎮 Version',safe(version) or 'Toutes'),('🔔 Notification','Oui' if role else 'Non')]:
+            e.add_field(name=name,value=value)
+        await i.response.send_message(embed=e,view=ExpeditionPreview(i.user.id,fixed),ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+
+    class ExpeditionModal(discord.ui.Modal,title='⚔️ Organiser une expédition'):
+        def __init__(self,uid,platform,day,places,notifier):
+            super().__init__(timeout=300); self.uid=uid; self.platform=platform; self.day=day; self.places=places; self.notifier=notifier
+            self.activity=discord.ui.TextInput(label='Activité / quête',placeholder='Farm Vellgander',max_length=150)
+            self.add_item(self.activity)
+            if day=='other':
+                self.date=discord.ui.TextInput(label='Date (JJ/MM/AAAA)',placeholder='15/12/2026',max_length=10)
+                self.add_item(self.date)
+            if day!='now':
+                self.hour=discord.ui.TextInput(label='Heure locale (21h30 ou 21:30)',placeholder='21h30',max_length=12)
+                self.add_item(self.hour)
+            self.gr=discord.ui.TextInput(label='GR minimum (0–100)',default='0',max_length=3)
+            self.version=discord.ui.TextInput(label='Version requise (facultatif)',placeholder='JAP 1.15',required=False,max_length=60)
+            self.add_item(self.gr); self.add_item(self.version)
+        async def on_submit(self,i):
+            if i.user.id!=self.uid or not await allowed(i): return
+            try:
+                gr=int(self.gr.value)
+            except ValueError:
+                return await i.response.send_message('GR : indique un nombre de 0 à 100. Rouvre le formulaire.',ephemeral=True)
+            hour='maintenant' if self.day=='now' else ((self.date.value+' ') if self.day=='other' else ('demain ' if self.day=='tomorrow' else ''))+self.hour.value
+            await preview_expedition(i,(self.platform,self.activity.value,hour,self.places,gr,self.version.value,self.notifier))
+
+    class ExpeditionSetup(discord.ui.View):
+        def __init__(self,uid,platform):
+            super().__init__(timeout=300); self.uid=uid; self.platform=platform; self.day='today'; self.places=6; self.notifier=False
+            self.platform_select.options=[discord.SelectOption(label=x,value=x,default=x==platform) for x in ('PS3','RPCS3')]
+        async def interaction_check(self,i): return i.user.id==self.uid and await allowed(i)
+        def embed(self):
+            e=card('⚔️ Prépare ton expédition','Choisis les paramètres puis clique sur Continuer.\nLe fuseau de `/moi` est utilisé (Europe/Paris par défaut).',BLUE)
+            e.add_field(name='🎮 Plateforme',value=self.platform)
+            e.add_field(name='📅 Départ',value={'now':'Maintenant','today':'Aujourd’hui','tomorrow':'Demain','other':'Autre date'}[self.day])
+            e.add_field(name='👥 Places',value=str(self.places))
+            e.add_field(name='🔔 Notification multi',value='Oui' if self.notifier else 'Non')
+            return e
+        @discord.ui.select(placeholder='🎮 Plateforme',options=[discord.SelectOption(label=x) for x in ('PS3','RPCS3')],row=0)
+        async def platform_select(self,i,select):
+            self.platform=select.values[0]
+            for option in select.options: option.default=option.value==self.platform
+            await i.response.edit_message(embed=self.embed(),view=self)
+        @discord.ui.select(placeholder='📅 Jour de départ',options=[discord.SelectOption(label=l,value=v,default=v=='today') for l,v in [('Maintenant','now'),('Aujourd’hui','today'),('Demain','tomorrow'),('Autre date','other')]],row=1)
+        async def day_select(self,i,select):
+            self.day=select.values[0]
+            for option in select.options: option.default=option.value==self.day
+            await i.response.edit_message(embed=self.embed(),view=self)
+        @discord.ui.select(placeholder='👥 Nombre de places',options=[discord.SelectOption(label=str(x),value=str(x),default=x==6) for x in range(2,7)],row=2)
+        async def places_select(self,i,select):
+            self.places=int(select.values[0])
+            for option in select.options: option.default=option.value==str(self.places)
+            await i.response.edit_message(embed=self.embed(),view=self)
+        @discord.ui.button(label='Notification multi : non',emoji='🔔',row=3)
+        async def ping(self,i,button):
+            self.notifier=not self.notifier; button.label='Notification multi : '+('oui' if self.notifier else 'non')
+            await i.response.edit_message(embed=self.embed(),view=self)
+        @discord.ui.button(label='Continuer',style=discord.ButtonStyle.primary,row=3)
+        async def proceed(self,i,button):
+            await i.response.send_modal(ExpeditionModal(self.uid,self.platform,self.day,self.places,self.notifier))
+        @discord.ui.button(label='Annuler',row=3)
+        async def cancel(self,i,button):
+            self.stop(); await i.response.edit_message(content='Création annulée.',embed=None,view=None)
+
+    async def open_expedition(i):
+        if not await allowed(i): return
+        dest=resolve_channel(base,i.guild,'sessions-coop')
+        if not isinstance(dest,discord.TextChannel) or not dest.permissions_for(i.user).view_channel or not dest.permissions_for(i.user).send_messages:
+            return await i.response.send_message('Le salon des sessions n’est pas accessible en écriture.',ephemeral=True)
+        p=profile(i.user.id)
+        if not p: return await i.response.send_message('Crée d’abord ton profil avec `/profil`.',ephemeral=True)
+        view=ExpeditionSetup(i.user.id,p[1].upper())
+        await i.response.send_message(embed=view.embed(),view=view,ephemeral=True)
+    base.rebirth_open_expedition=open_expedition
+
+    @tree.command(name='groupe',description='Préparer une expédition interactive dans le salon des sessions')
+    @app_commands.describe(horaire='Maintenant, 21h30, demain 21:30, date complète ou horodatage Discord', version='Version déclarée requise, facultative', notifier='Notifier le rôle multi existant (facultatif)')
+    @app_commands.choices(plateforme=[app_commands.Choice(name=x,value=x) for x in ('PS3','RPCS3')])
+    async def expedition(i:discord.Interaction,plateforme:app_commands.Choice[str],activite:str,horaire:str,places:app_commands.Range[int,2,6],gr_min:app_commands.Range[int,0,100]=0,version:str='',notifier:bool=False):
+        if not await allowed(i): return
+        dest=resolve_channel(base,i.guild,'sessions-coop')
+        if not isinstance(dest,discord.TextChannel) or i.channel_id!=dest.id:
+            return await i.response.send_message('Utilise `/groupe` dans le salon des sessions, ou le bouton du centre multijoueur.',ephemeral=True)
+        await preview_expedition(i,(plateforme.value,activite,horaire,places,gr_min,version,notifier))
     @tree.command(name='roadmap',description='Consulter la feuille de route avec des embeds')
     async def roadmap(i:discord.Interaction): await i.response.send_message(embed=roadmap_card(),ephemeral=True)
     @tree.command(name='roadmap_maj',description='Équipe projet : publier un état documenté')

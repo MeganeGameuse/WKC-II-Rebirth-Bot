@@ -17,8 +17,8 @@ CATALOG = {
     'avatar': 'Ajoute une capture de ton personnage (PNG, JPG, WebP, 2 Mo) ou retire-la.',
     'joueurs': 'Filtre les profils par plateforme, région et GR.',
     'disponible': 'Renseigne ton horaire et ton statut d’entraide.',
-    'groupe': 'Dans le salon des sessions : plateforme, activité, date AAAA-MM-JJ HH:MM (fuseau de /moi), places (2–6), GR minimum et version facultatifs.',
-    'multijoueur': 'Ouvre le centre : disponibilités publiques pour 2 h, entraide et expéditions.',
+    'groupe': 'Dans le salon des sessions, crée une expédition : maintenant, 21h30, demain 21:30 ou date complète. Confirme avant publication.',
+    'multijoueur': 'Ouvre le centre : disponibilités pour 2 h, entraide et formulaire Organiser une expédition.',
     'sessions': 'Affiche les dernières expéditions ouvertes et leurs numéros.',
     'rejoindre': 'Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).',
     'quitter': 'Quitte une session par son numéro ou son bouton.',
@@ -33,7 +33,7 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Centre multijoueur dynamique : disponibilités publiques temporaires, entraide et expéditions dans le salon des sessions. Les rôles et permissions existants ne sont pas reconfigurés.')
+RELEASE_NOTES = ('Le centre multijoueur propose maintenant un formulaire guidé de création d’expédition, horaires simplifiés et confirmation avant publication. Les rôles et permissions ne sont pas reconfigurés.')
 
 
 def migrate(db):
