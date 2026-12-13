@@ -111,14 +111,18 @@ def install(base, card, profile, profile_card, ProfileView):
         e.set_thumbnail(url=member.display_avatar.url)
         e.add_field(name='👤 Personnage',value='Fiche, armes, version, avatar et présentation',inline=False)
         e.add_field(name='⚔️ Aventures',value='Mes sessions et inscriptions',inline=False)
+        e.add_field(name='🗡️ Mes builds',value='Créations et favoris dans les Archives royales',inline=False)
         e.add_field(name='⚙️ Préférences',value='Visibilité, langue souhaitée, fuseau et MP',inline=False)
         return e
     class Personal(discord.ui.View):
         def __init__(self,uid): super().__init__(timeout=300); self.uid=uid
         async def interaction_check(self,i): return i.user.id==self.uid and await allowed(i)
-        @discord.ui.select(placeholder='Choisir une rubrique',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Ma fiche','profile','👤'),('Informations avancées','details','⚔️'),('Mon avatar','avatar','📸'),('Mes expéditions','sessions','📜'),('Mes préférences','preferences','⚙️'),('Mes notifications','notifications','✉️')]])
+        @discord.ui.select(placeholder='Choisir une rubrique',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Ma fiche','profile','👤'),('Informations avancées','details','⚔️'),('Mon avatar','avatar','📸'),('Mes expéditions','sessions','📜'),('Mes builds','builds','🗡️'),('Mes favoris','favorites','⭐'),('Mes préférences','preferences','⚙️'),('Mes notifications','notifications','✉️')]])
         async def select(self,i,menu):
             val=menu.values[0]
+            if val in ('builds','favorites'):
+                from rebirth_builds import send_library
+                return await send_library(base,i,'mine' if val=='builds' else 'favorites')
             if val=='profile': return await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
             if val=='details' or val=='preferences':
                 if not await require_profile(i): return

@@ -10,6 +10,7 @@ from discord import app_commands
 from rebirth_v3_storage import save_profile, session, change_session, parse_departure, session_meta, expire_sessions, toggle_reminder, due_reminders, claim_reminder, finish_reminder
 from rebirth_players import install as install_players, profile_kwargs, private, extra
 from rebirth_community import resolve_channel, links
+from rebirth_builds import install as install_builds, send_library
 
 GOLD=0xD4AF37
 BLUE=0x203C61
@@ -23,6 +24,7 @@ def safe(s): return discord.utils.escape_markdown(str(s))
 
 def install(base):
     db, client, tree = base.db, base.client, base.tree
+    install_builds(base)
     # Replace only known obsolete implementations; leave other commands untouched.
     for name in ('profil', 'joueurs', 'groupe', 'roadmap', 'aide', 'sessions', 'rejoindre', 'quitter', 'fermer',
                  'roadmap_maj', 'profil_v3', 'annuaire_v3', 'expedition_v3', 'disponible_v3', 'roadmap_v3', 'export_v3'):
@@ -160,13 +162,14 @@ def install(base):
         return e
     class Portal(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
-        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Centre multijoueur','sessions','⚔️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Centre multijoueur','sessions','⚔️'),('Bibliothèque de builds','builds','🗡️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
         async def select(self,i,select):
             if not await allowed(i): return
             val=select.values[0]
             if val=='personal': return await i.response.send_message(embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
             if val=='profile': return await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
             if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
+            if val=='builds': return await send_library(base,i)
             if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
                 from rebirth_multijoueur import send_center

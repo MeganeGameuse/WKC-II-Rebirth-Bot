@@ -19,6 +19,8 @@ CATALOG = {
     'disponible': 'Renseigne ton horaire et ton statut d’entraide.',
     'groupe': 'Dans le salon des sessions, crée une expédition : maintenant, 21h30, demain 21:30 ou date complète. Confirme avant publication.',
     'multijoueur': 'Ouvre le centre : disponibilités pour 2 h, entraide et formulaire Organiser une expédition.',
+    'build': 'Ouvre la bibliothèque, crée et publie tes builds ou recherche par arme, rôle ou version.',
+    'favoris': 'Retrouve tes builds favoris ; les builds privés des autres ne sont pas visibles.',
     'sessions': 'Affiche les dernières expéditions ouvertes et leurs numéros.',
     'rejoindre': 'Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).',
     'quitter': 'Quitte une session par son numéro ou son bouton.',
@@ -33,7 +35,7 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Le centre multijoueur propose maintenant un formulaire guidé de création d’expédition, horaires simplifiés et confirmation avant publication. Les rôles et permissions ne sont pas reconfigurés.')
+RELEASE_NOTES = ('Les Archives royales accueillent une bibliothèque de builds et de favoris. Crée un brouillon privé, complète ses équipements et sa stratégie, puis publie-le si tu le souhaites. Le centre multijoueur et les rôles restent inchangés.')
 
 
 def migrate(db):
@@ -109,6 +111,7 @@ def guide_embed(base,member):
         description='Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.')
     groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
+            ('🗡️ Bibliothèque de builds',('build','favoris')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
     seen=set()
