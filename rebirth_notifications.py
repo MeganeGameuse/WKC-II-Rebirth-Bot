@@ -5,6 +5,7 @@ import json
 from datetime import datetime, timezone
 
 import discord
+import rebirth_i18n as i18n
 from discord import app_commands
 
 # Public commands explicitly documented here are eligible for release notices.
@@ -20,6 +21,7 @@ CATALOG = {
     'groupe': 'Dans le salon des sessions, crée une expédition : maintenant, 21h30, demain 21:30 ou date complète. Confirme avant publication.',
     'multijoueur': 'Ouvre le centre : disponibilités pour 2 h, entraide et formulaire Organiser une expédition.',
     'build': 'Ouvre la bibliothèque, crée et publie tes builds ou recherche par arme, rôle ou version.',
+    'distinctions': 'Consulte tes récompenses virtuelles et leur progression, sans nouveau rôle Discord.',
     'favoris': 'Retrouve tes builds favoris ; les builds privés des autres ne sont pas visibles.',
     'sessions': 'Affiche les dernières expéditions ouvertes et leurs numéros.',
     'rejoindre': 'Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).',
@@ -35,7 +37,7 @@ CATALOG = {
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Les Archives royales accueillent une bibliothèque de builds et de favoris. Crée un brouillon privé, complète ses équipements et sa stratégie, puis publie-le si tu le souhaites. Le centre multijoueur et les rôles restent inchangés.')
+RELEASE_NOTES = ('Le registre royal des distinctions est ouvert. Retrouve tes récompenses et ta progression avec /distinctions ; les fiches RPG visibles affichent aussi les distinctions. Aucun rôle Discord supplémentaire.')
 
 
 def migrate(db):
@@ -111,7 +113,7 @@ def guide_embed(base,member):
         description='Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.')
     groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
-            ('🗡️ Bibliothèque de builds',('build','favoris')),
+            ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
     seen=set()
@@ -154,7 +156,7 @@ def install(base):
     async def manual_guide(i):
         # Only user-triggered sends; no unsolicited welcome messages.
         try:
-            await i.user.send(embed=guide_embed(base,i.user),allowed_mentions=discord.AllowedMentions.none())
+            await i18n.dm(i.user,embed=guide_embed(base,i.user),allowed_mentions=discord.AllowedMentions.none())
         except discord.HTTPException:
             return False
         remember(db,i.guild_id,i.user.id,catalogue(base))
@@ -162,13 +164,13 @@ def install(base):
 
     @tree.command(name='aide',description='Consulter le guide des commandes et leur utilisation')
     async def aide(i:discord.Interaction):
-        await i.response.send_message(embed=guide_embed(base,i.user),ephemeral=True)
+        await i18n.send(i,embed=guide_embed(base,i.user),ephemeral=True)
 
     @tree.command(name='guide',description='Recevoir le guide des commandes par message privé')
     async def guide(i:discord.Interaction):
         await i.response.defer(ephemeral=True)
         async with lock: ok=await manual_guide(i)
-        await i.followup.send('Guide envoyé en MP. /notifications pour t’abonner aux nouveautés.' if ok else 'MP indisponible. Voici le guide via /aide ; vérifie tes paramètres Discord.',ephemeral=True)
+        await i18n.followup(i,'Guide envoyé en MP. /notifications pour t’abonner aux nouveautés.' if ok else 'MP indisponible. Voici le guide via /aide ; vérifie tes paramètres Discord.',ephemeral=True)
 
     @tree.command(name='notifications',description='Gérer les messages privés de nouveautés de Rebirth')
     @app_commands.choices(action=[app_commands.Choice(name='Activer (guide + nouveautés par MP)',value='on'),app_commands.Choice(name='Désactiver',value='off'),app_commands.Choice(name='Consulter mon abonnement',value='status')])
@@ -187,13 +189,13 @@ def install(base):
                     ok=await manual_guide(i)
                     text='Abonnement activé. Guide envoyé en MP.' if ok else 'Abonnement activé, mais MP inaccessible. Consulte /aide et réessaie avec /guide après avoir vérifié tes paramètres.'
                 else: text='Abonnement activé. Tu recevras uniquement les changements du catalogue.'
-        await i.followup.send(text,ephemeral=True)
+        await i18n.followup(i,text,ephemeral=True)
 
     @tree.command(name='nouveautes',description='Consulter les nouveautés récentes du bot')
     async def nouveautes(i:discord.Interaction):
         e=discord.Embed(title='⚜️ Nouveautés de Rebirth',description=RELEASE_NOTES,colour=0xD4AF37)
         e.add_field(name='Guide',value='`/aide` : consulter • `/guide` : recevoir en MP • `/notifications` : gérer tes préférences.',inline=False)
-        await i.response.send_message(embed=e,ephemeral=True)
+        await i18n.send(i,embed=e,ephemeral=True)
 
     async def deliver_updates():
         g=client.get_guild(base.GID)
@@ -210,7 +212,7 @@ def install(base):
                 if not enabled or known is None or known==commands: continue
                 if not claim(db,g.id,uid,key): continue
                 try:
-                    await member.send(embed=updates_embed(known,commands),allowed_mentions=discord.AllowedMentions.none())
+                    await i18n.dm(member,embed=updates_embed(known,commands),allowed_mentions=discord.AllowedMentions.none())
                 except discord.Forbidden:
                     finish(db,g.id,uid,key,'blocked')
                 except discord.HTTPException:

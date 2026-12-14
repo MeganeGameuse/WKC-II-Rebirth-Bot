@@ -3,6 +3,7 @@ import logging
 import os
 import re
 import discord
+import rebirth_i18n as i18n
 
 log = logging.getLogger(__name__)
 PANELS = (
@@ -206,18 +207,18 @@ def install_sync_command(base, lock):
         if (not i.guild or i.guild.id != base.GID or not
                 (i.user.id == i.guild.owner_id or i.user.guild_permissions.administrator or
                  (i.user.guild_permissions.manage_guild and base.has_any(i.user, base.ADMIN)))):
-            return await i.response.send_message('Réservé au propriétaire et aux administrateurs autorisés.', ephemeral=True)
+            return await i18n.send(i,'Réservé au propriétaire et aux administrateurs autorisés.', ephemeral=True)
         await i.response.defer(ephemeral=True, thinking=True)
         try:
             async with lock:
                 result = await sync_existing_roles(base)
         except Exception:
             log.exception('Synchronisation manuelle impossible')
-            return await i.followup.send('Synchronisation interrompue. Consulte les logs Railway. Aucun retrait de rôle effectué.', ephemeral=True)
+            return await i18n.followup(i,'Synchronisation interrompue. Consulte les logs Railway. Aucun retrait de rôle effectué.', ephemeral=True)
         embed = discord.Embed(title='🎭 Synchronisation des rôles', colour=0xD4AF37,
                               description='Rattrapage des réactions existantes. Aucun rôle retiré.')
         for label, key in [('Membres analysés', 'members'), ('Rôles ajoutés', 'added'),
                            ('Rôles déjà présents', 'present'), ('Membres non validés', 'unapproved'),
                            ('Membres partis', 'absent'), ('Erreurs', 'errors')]:
             embed.add_field(name=label, value=str(result[key]), inline=True)
-        await i.followup.send(embed=embed, ephemeral=True)
+        await i18n.followup(i,embed=embed, ephemeral=True)

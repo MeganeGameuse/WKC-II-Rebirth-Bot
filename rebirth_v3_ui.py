@@ -6,11 +6,13 @@ import time
 import json
 from datetime import datetime, timezone
 import discord
+import rebirth_i18n as i18n
 from discord import app_commands
 from rebirth_v3_storage import save_profile, session, change_session, parse_departure, session_meta, expire_sessions, toggle_reminder, due_reminders, claim_reminder, finish_reminder
 from rebirth_players import install as install_players, profile_kwargs, private, extra
 from rebirth_community import resolve_channel, links
 from rebirth_builds import install as install_builds, send_library
+from rebirth_distinctions import install as install_distinctions, send_awards
 
 GOLD=0xD4AF37
 BLUE=0x203C61
@@ -25,6 +27,7 @@ def safe(s): return discord.utils.escape_markdown(str(s))
 def install(base):
     db, client, tree = base.db, base.client, base.tree
     install_builds(base)
+    install_distinctions(base)
     # Replace only known obsolete implementations; leave other commands untouched.
     for name in ('profil', 'joueurs', 'groupe', 'roadmap', 'aide', 'sessions', 'rejoindre', 'quitter', 'fermer',
                  'roadmap_maj', 'profil_v3', 'annuaire_v3', 'expedition_v3', 'disponible_v3', 'roadmap_v3', 'export_v3'):
@@ -61,17 +64,17 @@ def install(base):
                 platform=self.platform.value.strip().upper(); gr=int(self.gr.value); level=int(self.level.value) if self.level.value.strip() else None
                 if platform not in ('PS3','RPCS3') or not 0<=gr<=100 or (level is not None and not 1<=level<=100) or not self.pseudo.value.strip(): raise ValueError
             except ValueError:
-                return await i.response.send_message('Vérifie le pseudo, la plateforme, le GR et le niveau.',ephemeral=True)
+                return await i18n.send(i,'Vérifie le pseudo, la plateforme, le GR et le niveau.',ephemeral=True)
             save_profile(db,i.user.id,self.pseudo.value.strip(),platform,gr,level,self.speciality.value.strip())
-            await i.response.send_message('Profil enregistré. Tu peux gérer sa visibilité dans /moi.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+            await i18n.send(i,'Profil enregistré. Tu peux gérer sa visibilité dans /moi.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     class ProfileView(discord.ui.View):
         def __init__(self): super().__init__(timeout=None)
         @discord.ui.button(label='Modifier mon profil',emoji='✏️',custom_id='wkc:v3:profile:edit',style=discord.ButtonStyle.primary)
         async def edit(self,i,button):
-            if await allowed(i): await i.response.send_modal(ProfileModal(i.user.id))
+            if await allowed(i): await i18n.modal(i,ProfileModal(i.user.id))
         @discord.ui.button(label='Voir mon profil',emoji='👤',custom_id='wkc:v3:profile:show')
         async def show(self,i,button):
-            if await allowed(i): await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+            if await allowed(i): await i18n.send(i,**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     Details, Preferences, Personal, dashboard = install_players(base,card,profile,profile_card,ProfileView)
     def directory_card(g,platform='Toutes',reg='Toutes',minimum=0):
         e=card('🔎 Registre des aventuriers',f'Plateforme : **{platform}** • Région : **{reg}** • GR ≥ {minimum}',BLUE)
@@ -89,13 +92,13 @@ def install(base):
         async def interaction_check(self,i): return i.user.id==self.uid and await allowed(i)
         @discord.ui.select(placeholder='🎮 Filtrer par plateforme',options=[discord.SelectOption(label=x) for x in ('Toutes','PS3','RPCS3')])
         async def platform_select(self,i,select):
-            self.platform=select.values[0]; await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+            self.platform=select.values[0]; await i18n.edit(i,embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
         @discord.ui.select(placeholder='🌍 Filtrer par région',options=[discord.SelectOption(label=x) for x in ('Toutes','🇫🇷 FR','🇺🇸 US','🇯🇵 JP')])
         async def region_select(self,i,select):
-            self.reg=select.values[0]; await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+            self.reg=select.values[0]; await i18n.edit(i,embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
         @discord.ui.select(placeholder='🏆 GR minimum',options=[discord.SelectOption(label=str(x)) for x in (0,10,20,26,30,31,40,50)])
         async def gr_select(self,i,select):
-            self.minimum=int(select.values[0]); await i.response.edit_message(embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
+            self.minimum=int(select.values[0]); await i18n.edit(i,embed=directory_card(i.guild,self.platform,self.reg,self.minimum),view=self)
     def session_visible(i, sid):
         rows=db.execute('SELECT channel_id FROM v3_session_messages WHERE session_id=?',(sid,)).fetchall()
         if not rows:
@@ -123,16 +126,18 @@ def install(base):
         e.set_footer(text=f'⚜️ GeoNet • Session #{sid} • Rebirth')
         return e
     class SessionView(discord.ui.View):
-        def __init__(self): super().__init__(timeout=None)
+        def __init__(self):
+            super().__init__(timeout=None)
+            i18n.add_public_buttons(base,self,"session")
         async def act(self,i,action):
             if not await allowed(i): return
-            if not i.message or i.message.author.id!=client.user.id: return await i.response.send_message('Annonce invalide.',ephemeral=True)
+            if not i.message or i.message.author.id!=client.user.id: return await i18n.send(i,'Annonce invalide.',ephemeral=True)
             row=db.execute('SELECT session_id FROM v3_session_messages WHERE message_id=? AND channel_id=?',(i.message.id,i.channel_id)).fetchone()
-            if not row: return await i.response.send_message('Annonce non enregistrée.',ephemeral=True)
+            if not row: return await i18n.send(i,'Annonce non enregistrée.',ephemeral=True)
             sid=row[0]
             text='Annonce actualisée.' if action=='refresh' else change_session(db,sid,i.user.id,action,base.staff(i))
-            await i.response.edit_message(embed=session_card(sid),view=None if session(db,sid)[6] else SessionView())
-            await i.followup.send(text,ephemeral=True)
+            await i18n.edit(i,embed=session_card(sid),view=closed_view() if session(db,sid)[6] else SessionView())
+            await i18n.followup(i,text,ephemeral=True)
         @discord.ui.button(label='Rejoindre',emoji='⚔️',style=discord.ButtonStyle.success,custom_id='wkc:v3:session:join')
         async def join(self,i,button): await self.act(i,'join')
         @discord.ui.button(label='Quitter',emoji='🚪',custom_id='wkc:v3:session:leave')
@@ -142,12 +147,14 @@ def install(base):
         @discord.ui.button(label='Rappel MP',emoji='🔔',custom_id='wkc:session:reminder')
         async def reminder(self,i,button):
             if not await allowed(i): return
-            if not i.message or i.message.author.id!=client.user.id: return await i.response.send_message('Annonce invalide.',ephemeral=True)
+            if not i.message or i.message.author.id!=client.user.id: return await i18n.send(i,'Annonce invalide.',ephemeral=True)
             row=db.execute('SELECT session_id FROM v3_session_messages WHERE message_id=? AND channel_id=?',(i.message.id,i.channel_id)).fetchone()
-            if not row or not session_visible(i,row[0]): return await i.response.send_message('Session inaccessible.',ephemeral=True)
-            await i.response.send_message(toggle_reminder(db,row[0],i.user.id),ephemeral=True)
+            if not row or not session_visible(i,row[0]): return await i18n.send(i,'Session inaccessible.',ephemeral=True)
+            await i18n.send(i,toggle_reminder(db,row[0],i.user.id),ephemeral=True)
         @discord.ui.button(label='Actualiser',emoji='🔄',custom_id='wkc:v3:session:refresh')
         async def refresh(self,i,button): await self.act(i,'refresh')
+    def closed_view():
+        return i18n.add_public_buttons(base,discord.ui.View(timeout=None),"closed")
     def roadmap_card():
         e=card('🔥 Projet Rebirth','Statuts renseignés par l’équipe, sans progression inventée.',BLUE)
         for f,s,p in db.execute('SELECT feature,status,proof FROM roadmap ORDER BY id DESC LIMIT 10'):
@@ -161,22 +168,25 @@ def install(base):
         e.add_field(name='🔥 Rebirth',value='Avancement du projet et entraide.',inline=True)
         return e
     class Portal(discord.ui.View):
-        def __init__(self): super().__init__(timeout=None)
-        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Centre multijoueur','sessions','⚔️'),('Bibliothèque de builds','builds','🗡️'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
+        def __init__(self, public=True):
+            super().__init__(timeout=None)
+            if public: i18n.add_public_buttons(base,self,"portal")
+        @discord.ui.select(placeholder='⚜️ Choisir une destination',custom_id='wkc:v3:portal:select',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Mon espace personnel','personal','⚙️'),('Mon profil','profile','👤'),('Annuaire','directory','🔎'),('Centre multijoueur','sessions','⚔️'),('Bibliothèque de builds','builds','🗡️'),('Distinctions royales','awards','🏆'),('Projet Rebirth','roadmap','🔥'),('Assistance','help','🎫'),('Guide des commandes','guide','📖'),('Encyclopédie','wiki','📚')]])
         async def select(self,i,select):
             if not await allowed(i): return
             val=select.values[0]
-            if val=='personal': return await i.response.send_message(embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
-            if val=='profile': return await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
-            if val=='directory': return await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
+            if val=='personal': return await i18n.send(i,embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
+            if val=='profile': return await i18n.send(i,**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
+            if val=='directory': return await i18n.send(i,embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
             if val=='builds': return await send_library(base,i)
-            if val=='roadmap': return await i.response.send_message(embed=roadmap_card(),ephemeral=True)
+            if val=='awards': return await send_awards(base,i)
+            if val=='roadmap': return await i18n.send(i,embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
                 from rebirth_multijoueur import send_center
                 return await send_center(base,i)
             if val=='guide':
                 from rebirth_notifications import guide_embed
-                return await i.response.send_message(embed=guide_embed(base,i.user),ephemeral=True)
+                return await i18n.send(i,embed=guide_embed(base,i.user),ephemeral=True)
             if val=='help':
                 options=[('ouvrir-un-ticket','🎫 Ouvrir un ticket'),('assistance-technique','🆘 Assistance'),('installation-ps3','🎮 PS3'),('installation-rpcs3','💻 RPCS3'),('configuration-geonet','🌐 GeoNet')]
                 e=card('🎫 Assistance royale','Consulte les salons accessibles ou utilise /bug pour signaler un problème. Ne partage jamais de données privées.')
@@ -184,32 +194,32 @@ def install(base):
                 options=[('armes-et-builds','🗡️ Armes et builds'),('quetes-et-rangs-gr','📜 Quêtes'),('monstres-et-butins','🐉 Butins'),('georama','🏡 Géorama')]
                 e=card('📚 Archives royales','Retrouve les guides communautaires dans les forums existants. Les données du jeu restent à vérifier.')
             view=links(base,i.guild,i.user,options)
-            await i.response.send_message(embed=e,ephemeral=True,**({'view':view} if view else {}))
+            await i18n.send(i,embed=e,ephemeral=True,**({'view':view} if view else {}))
     @tree.command(name='portail',description='Ouvrir le portail interactif Rebirth')
-    async def portail(i:discord.Interaction): await i.response.send_message(embed=portal_card(),view=Portal(),ephemeral=True)
+    async def portail(i:discord.Interaction): await i18n.send(i,embed=portal_card(),view=Portal(public=False),ephemeral=True)
     @tree.command(name='publier_portail',description='Staff : publier le portail permanent dans ce salon')
     @app_commands.default_permissions(manage_guild=True)
     async def publier(i:discord.Interaction):
         if not i.user.guild_permissions.manage_guild or not isinstance(i.channel,discord.TextChannel) or not i.channel.permissions_for(i.user).send_messages:
-            return await i.response.send_message('Publication réservée à la gestion du serveur, dans un salon textuel accessible.',ephemeral=True)
-        await i.response.send_message(embed=portal_card(),view=Portal())
+            return await i18n.send(i,'Publication réservée à la gestion du serveur, dans un salon textuel accessible.',ephemeral=True)
+        await i18n.send(i,embed=portal_card(),view=Portal())
     @tree.command(name='profil',description='Créer ou consulter une fiche joueur RPG')
     async def profil(i:discord.Interaction,joueur:discord.Member=None):
         target = joueur or i.user
         if target.id == i.user.id:
-            await i.response.send_message(**profile_kwargs(db,target,profile_card(target),i.user.id), view=ProfileView(), ephemeral=True)
+            await i18n.send(i,**profile_kwargs(db,target,profile_card(target),i.user.id), view=ProfileView(), ephemeral=True)
         else:
             # Discord expects an omitted view for read-only profile responses, not None.
-            await i.response.send_message(**profile_kwargs(db,target,profile_card(target),i.user.id), ephemeral=True)
+            await i18n.send(i,**profile_kwargs(db,target,profile_card(target),i.user.id), ephemeral=True)
     @tree.command(name='disponible',description='Indiquer sa disponibilité et son statut d’entraide')
     @app_commands.choices(entraide=[app_commands.Choice(name=x,value=x) for x in ('Disponible pour aider','Recherche de l’aide','Non renseigné')])
     async def disponible(i:discord.Interaction,disponibilite:str,entraide:app_commands.Choice[str]):
-        if not profile(i.user.id): return await i.response.send_message('Crée d’abord ton profil.',ephemeral=True)
+        if not profile(i.user.id): return await i18n.send(i,'Crée d’abord ton profil.',ephemeral=True)
         with db:
             db.execute('''INSERT INTO v3_profile_details(uid,availability,mentor) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET availability=excluded.availability,mentor=excluded.mentor''',(i.user.id,disponibilite[:120],entraide.value))
-        await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+        await i18n.send(i,**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     @tree.command(name='joueurs',description='Rechercher des joueurs avec des menus de filtres')
-    async def annuaire(i:discord.Interaction): await i.response.send_message(embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
+    async def annuaire(i:discord.Interaction): await i18n.send(i,embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
     def expedition_values(i, plateforme, activite, horaire, places, gr_min, version, notifier):
         """Same validation for slash, form preview and final confirmation."""
         destination = resolve_channel(base, i.guild, 'sessions-coop')
@@ -247,7 +257,7 @@ def install(base):
         try:
             dest, activite, stamp, version, role = expedition_values(i,*values)
         except ValueError as exc:
-            return await i.followup.send(str(exc),ephemeral=True) if i.response.is_done() else await i.response.send_message(str(exc),ephemeral=True)
+            return await i18n.followup(i,str(exc),ephemeral=True) if i.response.is_done() else await i18n.send(i,str(exc),ephemeral=True)
         # Reserve synchronously before the first await to preserve the ping cooldown.
         with db:
             if role: db.execute('INSERT INTO rebirth_multi_pings(sent_at) VALUES(?)',(int(time.time()),))
@@ -265,13 +275,13 @@ def install(base):
             with db: db.execute('UPDATE sessions SET closed=1 WHERE id=?',(sid,))
             logging.exception('Publication de l’expédition #%s impossible',sid)
             if i.response.is_done():
-                await i.followup.send('Publication impossible ; session fermée. Consulte les logs.',ephemeral=True)
+                await i18n.followup(i,'Publication impossible ; session fermée. Consulte les logs.',ephemeral=True)
             else:
-                await i.response.send_message('Publication impossible ; session fermée.',ephemeral=True)
+                await i18n.send(i,'Publication impossible ; session fermée.',ephemeral=True)
             return
         if getattr(base,'rebirth_refresh_center',None):
             await base.rebirth_refresh_center(i.guild)
-        await i.followup.send(f'⚔️ Expédition publiée : {msg.jump_url}',ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+        await i18n.followup(i,f'⚔️ Expédition publiée : {msg.jump_url}',ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
 
     class ExpeditionPreview(discord.ui.View):
         def __init__(self,uid,values):
@@ -280,30 +290,30 @@ def install(base):
             return i.user.id==self.uid and await allowed(i)
         @discord.ui.button(label='Publier l’expédition',emoji='⚔️',style=discord.ButtonStyle.success)
         async def confirm(self,i,button):
-            if self.used: return await i.response.send_message('Ce formulaire a déjà été traité.',ephemeral=True)
+            if self.used: return await i18n.send(i,'Ce formulaire a déjà été traité.',ephemeral=True)
             self.used=True
             self.stop()
-            await i.response.edit_message(content='Demande de publication traitée. Résultat ci-dessous.',view=None)
+            await i18n.edit(i,content='Demande de publication traitée. Résultat ci-dessous.',view=None)
             await publish_expedition(i,self.values)
         @discord.ui.button(label='Annuler',style=discord.ButtonStyle.secondary)
         async def cancel(self,i,button):
-            if self.used: return await i.response.send_message('Ce formulaire a déjà été traité.',ephemeral=True)
+            if self.used: return await i18n.send(i,'Ce formulaire a déjà été traité.',ephemeral=True)
             self.used=True; self.stop()
-            await i.response.edit_message(content='Expédition annulée. Rien n’a été publié.',embed=None,view=None)
+            await i18n.edit(i,content='Expédition annulée. Rien n’a été publié.',embed=None,view=None)
 
     async def preview_expedition(i, values):
         try:
             dest, activity, stamp, version, role=expedition_values(i,*values)
         except ValueError as exc:
-            return await i.response.send_message(str(exc),ephemeral=True)
+            return await i18n.send(i,str(exc),ephemeral=True)
         platform,_,hour,places,gr,_,_=values
-        immediate=hour.strip().casefold() in ('maintenant','now','immédiat','immediat')
+        immediate=hour.strip().casefold() in ('maintenant','now','immédiat','immediat','immediately','今すぐ')
         # Pin a scheduled time at preview: crossing midnight cannot change a confirmed date.
         fixed=(platform,activity,'maintenant' if immediate else f'<t:{stamp}:F>',places,gr,version,bool(role))
         e=card('⚔️ Confirme ton expédition','**'+safe(activity)+'**\nAucun message public ne sera créé avant confirmation.',BLUE)
         for name,value in [('🎮 Plateforme',platform),('🕒 Départ','Maintenant' if immediate else f'<t:{stamp}:F> · <t:{stamp}:R>'),('👥 Places',str(places)),('🏆 GR minimum',str(gr)),('🎮 Version',safe(version) or 'Toutes'),('🔔 Notification','Oui' if role else 'Non')]:
             e.add_field(name=name,value=value)
-        await i.response.send_message(embed=e,view=ExpeditionPreview(i.user.id,fixed),ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+        await i18n.send(i,embed=e,view=ExpeditionPreview(i.user.id,fixed),ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
 
     class ExpeditionModal(discord.ui.Modal,title='⚔️ Organiser une expédition'):
         def __init__(self,uid,platform,day,places,notifier):
@@ -324,7 +334,7 @@ def install(base):
             try:
                 gr=int(self.gr.value)
             except ValueError:
-                return await i.response.send_message('GR : indique un nombre de 0 à 100. Rouvre le formulaire.',ephemeral=True)
+                return await i18n.send(i,'GR : indique un nombre de 0 à 100. Rouvre le formulaire.',ephemeral=True)
             hour='maintenant' if self.day=='now' else ((self.date.value+' ') if self.day=='other' else ('demain ' if self.day=='tomorrow' else ''))+self.hour.value
             await preview_expedition(i,(self.platform,self.activity.value,hour,self.places,gr,self.version.value,self.notifier))
 
@@ -344,37 +354,37 @@ def install(base):
         async def platform_select(self,i,select):
             self.platform=select.values[0]
             for option in select.options: option.default=option.value==self.platform
-            await i.response.edit_message(embed=self.embed(),view=self)
+            await i18n.edit(i,embed=self.embed(),view=self)
         @discord.ui.select(placeholder='📅 Jour de départ',options=[discord.SelectOption(label=l,value=v,default=v=='today') for l,v in [('Maintenant','now'),('Aujourd’hui','today'),('Demain','tomorrow'),('Autre date','other')]],row=1)
         async def day_select(self,i,select):
             self.day=select.values[0]
             for option in select.options: option.default=option.value==self.day
-            await i.response.edit_message(embed=self.embed(),view=self)
+            await i18n.edit(i,embed=self.embed(),view=self)
         @discord.ui.select(placeholder='👥 Nombre de places',options=[discord.SelectOption(label=str(x),value=str(x),default=x==6) for x in range(2,7)],row=2)
         async def places_select(self,i,select):
             self.places=int(select.values[0])
             for option in select.options: option.default=option.value==str(self.places)
-            await i.response.edit_message(embed=self.embed(),view=self)
+            await i18n.edit(i,embed=self.embed(),view=self)
         @discord.ui.button(label='Notification multi : non',emoji='🔔',row=3)
         async def ping(self,i,button):
             self.notifier=not self.notifier; button.label='Notification multi : '+('oui' if self.notifier else 'non')
-            await i.response.edit_message(embed=self.embed(),view=self)
+            await i18n.edit(i,embed=self.embed(),view=self)
         @discord.ui.button(label='Continuer',style=discord.ButtonStyle.primary,row=3)
         async def proceed(self,i,button):
-            await i.response.send_modal(ExpeditionModal(self.uid,self.platform,self.day,self.places,self.notifier))
+            await i18n.modal(i,ExpeditionModal(self.uid,self.platform,self.day,self.places,self.notifier))
         @discord.ui.button(label='Annuler',row=3)
         async def cancel(self,i,button):
-            self.stop(); await i.response.edit_message(content='Création annulée.',embed=None,view=None)
+            self.stop(); await i18n.edit(i,content='Création annulée.',embed=None,view=None)
 
     async def open_expedition(i):
         if not await allowed(i): return
         dest=resolve_channel(base,i.guild,'sessions-coop')
         if not isinstance(dest,discord.TextChannel) or not dest.permissions_for(i.user).view_channel or not dest.permissions_for(i.user).send_messages:
-            return await i.response.send_message('Le salon des sessions n’est pas accessible en écriture.',ephemeral=True)
+            return await i18n.send(i,'Le salon des sessions n’est pas accessible en écriture.',ephemeral=True)
         p=profile(i.user.id)
-        if not p: return await i.response.send_message('Crée d’abord ton profil avec `/profil`.',ephemeral=True)
+        if not p: return await i18n.send(i,'Crée d’abord ton profil avec `/profil`.',ephemeral=True)
         view=ExpeditionSetup(i.user.id,p[1].upper())
-        await i.response.send_message(embed=view.embed(),view=view,ephemeral=True)
+        await i18n.send(i,embed=view.embed(),view=view,ephemeral=True)
     base.rebirth_open_expedition=open_expedition
 
     @tree.command(name='groupe',description='Préparer une expédition interactive dans le salon des sessions')
@@ -384,25 +394,25 @@ def install(base):
         if not await allowed(i): return
         dest=resolve_channel(base,i.guild,'sessions-coop')
         if not isinstance(dest,discord.TextChannel) or i.channel_id!=dest.id:
-            return await i.response.send_message('Utilise `/groupe` dans le salon des sessions, ou le bouton du centre multijoueur.',ephemeral=True)
+            return await i18n.send(i,'Utilise `/groupe` dans le salon des sessions, ou le bouton du centre multijoueur.',ephemeral=True)
         await preview_expedition(i,(plateforme.value,activite,horaire,places,gr_min,version,notifier))
     @tree.command(name='roadmap',description='Consulter la feuille de route avec des embeds')
-    async def roadmap(i:discord.Interaction): await i.response.send_message(embed=roadmap_card(),ephemeral=True)
+    async def roadmap(i:discord.Interaction): await i18n.send(i,embed=roadmap_card(),ephemeral=True)
     @tree.command(name='roadmap_maj',description='Équipe projet : publier un état documenté')
     @app_commands.choices(statut=[app_commands.Choice(name=x,value=x) for x in ('Identifié','Analyse','En cours','En test','Validé','Bloqué')])
     async def roadmap_maj(i:discord.Interaction,fonctionnalite:str,statut:app_commands.Choice[str],preuve:str):
         if not (i.user.guild_permissions.manage_guild or base.has_any(i.user,base.ROADMAP)):
-            return await i.response.send_message('Réservé aux responsables projet.',ephemeral=True)
+            return await i18n.send(i,'Réservé aux responsables projet.',ephemeral=True)
         f=fonctionnalite.strip()[:100]; proof=preuve.strip()[:300]
-        if not f or not proof: return await i.response.send_message('Fonctionnalité et preuve obligatoires.',ephemeral=True)
+        if not f or not proof: return await i18n.send(i,'Fonctionnalité et preuve obligatoires.',ephemeral=True)
         with db:
             db.execute('DELETE FROM roadmap WHERE feature=?',(f,))
             db.execute('INSERT INTO roadmap(feature,status,proof) VALUES(?,?,?)',(f,statut.value,proof))
-        await i.response.send_message('État publié.',embed=roadmap_card(),ephemeral=True)
+        await i18n.send(i,'État publié.',embed=roadmap_card(),ephemeral=True)
     @tree.command(name='export',description='Gestion serveur : exporter la configuration sans messages ni secrets')
     @app_commands.default_permissions(manage_guild=True)
     async def export(i:discord.Interaction):
-        if not i.user.guild_permissions.manage_guild: return await i.response.send_message('Réservé à la gestion du serveur.',ephemeral=True)
+        if not i.user.guild_permissions.manage_guild: return await i18n.send(i,'Réservé à la gestion du serveur.',ephemeral=True)
         g=i.guild
         data={'guild_id':str(g.id),'created_at':datetime.now(timezone.utc).isoformat(),'roles':[{'id':str(r.id),'name':r.name,'position':r.position,'color':r.color.value,'permissions':r.permissions.value,'managed':r.managed} for r in g.roles], 'channels':[],'reactions':{'roles':base.REACTIONS,'regions':base.COUNTRY_REACTIONS}}
         for ch in g.channels:
@@ -411,16 +421,16 @@ def install(base):
             row=db.execute(f'SELECT channel_id,message_id FROM {table} WHERE guild_id=?',(g.id,)).fetchone()
             data[table]=[str(x) for x in row] if row else None
         raw=json.dumps(data,ensure_ascii=False,indent=2).encode()
-        await i.response.send_message('Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.',file=discord.File(io.BytesIO(raw),filename='configuration_serveur.json'),ephemeral=True)
+        await i18n.send(i,'Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.',file=discord.File(io.BytesIO(raw),filename='configuration_serveur.json'),ephemeral=True)
     @tree.command(name='sessions',description='Consulter les expéditions ouvertes')
     async def sessions(i:discord.Interaction):
         rows=visible_sessions(i)
-        await i.response.send_message(embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /groupe pour en créer une.')],ephemeral=True)
+        await i18n.send(i,embeds=[session_card(r[0]) for r in rows] or [card('⚔️ Expéditions','Aucune session ouverte. /groupe pour en créer une.')],ephemeral=True)
     async def session_action(i, sid, action):
         if not session_visible(i,sid):
-            return await i.response.send_message('Session inaccessible.',ephemeral=True)
+            return await i18n.send(i,'Session inaccessible.',ephemeral=True)
         result=change_session(db,sid,i.user.id,action,base.staff(i))
-        await i.response.send_message(result,ephemeral=True)
+        await i18n.send(i,result,ephemeral=True)
         # Refresh only the matching existing bot announcement, never a third-party message.
         for mid,cid in db.execute('SELECT message_id,channel_id FROM v3_session_messages WHERE session_id=?',(sid,)).fetchall():
             ch=i.guild.get_channel(cid)
@@ -428,7 +438,7 @@ def install(base):
             try:
                 msg=await ch.fetch_message(mid)
                 if msg.author.id==client.user.id:
-                    await msg.edit(embed=session_card(sid),view=None if session(db,sid)[6] else SessionView())
+                    await msg.edit(embed=session_card(sid),view=closed_view() if session(db,sid)[6] else SessionView())
             except discord.HTTPException: pass
     @tree.command(name='rejoindre',description='Rejoindre une expédition par son numéro')
     async def rejoindre(i:discord.Interaction,id:int): await session_action(i,id,'join')
@@ -454,7 +464,7 @@ def install(base):
                             continue
                         if not claim_reminder(db,sid,uid): continue
                         try:
-                            await member.send(embed=card('🔔 Ton expédition approche',f'Session #{sid} — départ <t:{stamp}:R> ( <t:{stamp}:F> ).\nRetrouve ton annonce dans {ch.mention}.'),allowed_mentions=discord.AllowedMentions.none())
+                            await i18n.dm(member,embed=card('🔔 Ton expédition approche',f'Session #{sid} — départ <t:{stamp}:R> ( <t:{stamp}:F> ).\nRetrouve ton annonce dans {ch.mention}.'),allowed_mentions=discord.AllowedMentions.none())
                         except discord.HTTPException:
                             finish_reminder(db,sid,uid,'failed')
                         else:
@@ -468,7 +478,7 @@ def install(base):
                         try:
                             msg=await ch.fetch_message(mid)
                             if msg.author.id==client.user.id:
-                                await msg.edit(embed=session_card(sid),view=None)
+                                await msg.edit(embed=session_card(sid),view=closed_view())
                             with db: db.execute('INSERT OR IGNORE INTO rebirth_closed_announcements VALUES(?)',(mid,))
                         except discord.NotFound:
                             with db: db.execute('INSERT OR IGNORE INTO rebirth_closed_announcements VALUES(?)',(mid,))
@@ -479,6 +489,10 @@ def install(base):
             await asyncio.sleep(60)
     # Register all persistent views before connecting. Legacy on_ready registers Welcome/Ticket and syncs all commands.
     client.add_view(Portal()); client.add_view(ProfileView()); client.add_view(SessionView())
+    i18n.register_public("portal",Portal)
+    i18n.register_public("session",SessionView)
+    client.add_view(closed_view())
+    i18n.register_public("closed",closed_view)
     print('Rebirth : interfaces et commandes enregistrées ; synchronisation Discord au démarrage.',flush=True)
 
     return expiration_worker

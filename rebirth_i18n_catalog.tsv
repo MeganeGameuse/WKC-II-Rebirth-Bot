@@ -1,0 +1,473 @@
+⚜️ REBIRTH • Le Gardien de GeoNet	⚜️ REBIRTH • Guardian of GeoNet	⚜️ REBIRTH • GeoNetの守護者
+🏰 Bienvenue à Balandor	🏰 Welcome to Balandor	🏰 バランドールへようこそ
+Le portail officiel des aventuriers GeoNet. Choisis une destination dans le menu.	The official GeoNet adventurers’ portal. Choose a destination from the menu.	GeoNet冒険者の公式ポータルです。メニューから項目を選んでください。
+📜 Registre royal	📜 Royal registry	📜 王立名簿
+Fiches RPG et annuaire interactif.	RPG profiles and interactive directory.	RPGプロフィールと冒険者名簿。
+⚔️ Tableau des quêtes	⚔️ Quest board	⚔️ クエスト掲示板
+Organise tes expéditions.	Organize your expeditions.	遠征を企画しましょう。
+Avancement du projet et entraide.	Project progress and mutual assistance.	プロジェクトの進捗と相互支援。
+⚜️ Choisir une destination	⚜️ Choose a destination	⚜️ 項目を選択
+Mon espace personnel	My personal space	マイページ
+Mon profil	My profile	マイプロフィール
+Annuaire	Player directory	冒険者名簿
+Centre multijoueur	Multiplayer center	マルチプレイセンター
+Bibliothèque de builds	Build library	ビルドライブラリ
+Distinctions royales	Royal achievements	王立称号
+Projet Rebirth	Rebirth project	Rebirthプロジェクト
+Assistance	Support	サポート
+Guide des commandes	Command guide	コマンドガイド
+Encyclopédie	Encyclopedia	百科事典
+⚜️ Mon espace aventurier	⚜️ My adventurer dashboard	⚜️ 冒険者マイページ
+Retrouve tes outils dans le menu déroulant.	Find your tools in the drop-down menu.	メニューから機能を選択してください。
+👤 Personnage	👤 Character	👤 キャラクター
+Fiche, armes, version, avatar et présentation	Profile, weapons, version, avatar and introduction	プロフィール・武器・バージョン・アバター・自己紹介
+⚔️ Aventures	⚔️ Adventures	⚔️ 冒険
+Mes sessions et inscriptions	My sessions and registrations	自分の遠征と参加登録
+🗡️ Mes builds	🗡️ My builds	🗡️ マイビルド
+Créations et favoris dans les Archives royales	Creations and favorites in the Royal Archives	王立文書館の作成ビルドとお気に入り
+🏆 Mes distinctions	🏆 My achievements	🏆 マイ称号
+Récompenses et progression communautaire	Community rewards and progress	コミュニティ称号と進捗
+⚙️ Préférences	⚙️ Preferences	⚙️ 設定
+Visibilité, langue souhaitée, fuseau et MP	Visibility, preferred language, time zone and DMs	公開範囲・言語・タイムゾーン・DM
+Choisir une rubrique	Choose a section	項目を選択
+Ma fiche	My profile	マイプロフィール
+Informations avancées	Advanced information	詳細情報
+Mon avatar	My avatar	マイアバター
+Mes expéditions	My expeditions	マイ遠征
+Mes builds	My builds	マイビルド
+Mes favoris	My favorites	お気に入り
+Mes distinctions	My achievements	マイ称号
+Mes préférences	My preferences	個人設定
+Mes notifications	My notifications	通知設定
+⚙️ Préférences personnelles	⚙️ Personal preferences	⚙️ 個人設定
+Fuseau horaire (ex. Europe/Paris)	Time zone (e.g. Asia/Tokyo)	タイムゾーン（例 Asia/Tokyo）
+Langue souhaitée : FR, US ou JP	Preferred language: FR, US or JP	希望言語：FR、US、JP
+Visibilité : public ou prive	Visibility: public or prive	公開範囲：public または prive
+Préférences enregistrées. Ta langue est utilisée pour la lecture des posts multilingues. Aucun rôle Discord n’a changé.	Preferences saved. Your language is used for multilingual posts. No Discord role has changed.	設定を保存しました。多言語投稿の表示に反映されます。Discordロールは変更されていません。
+📜 Créer ou modifier ton profil	📜 Create or edit your profile	📜 プロフィールの作成・編集
+Pseudo en jeu	In-game name	ゲーム内の名前
+Plateforme (PS3 ou RPCS3)	Platform (PS3 or RPCS3)	プラットフォーム（PS3 / RPCS3）
+Rang GR (0–100)	Guild rank GR (0–100)	ギルドランクGR（0～100）
+Niveau (1–100, facultatif)	Level (1–100, optional)	レベル（1～100、任意）
+Arme principale / spécialité	Main weapon / specialty	メイン武器・得意分野
+Modifier mon profil	Edit my profile	プロフィールを編集
+Voir mon profil	View my profile	プロフィールを見る
+Registre royal des aventuriers	Royal adventurer registry	王立冒険者名簿
+Aucun profil publié. Utilise /profil pour créer le tien.	No profile published. Use /profil to create yours.	プロフィールがありません。/profil で作成してください。
+🏆 Rang GR	🏆 Guild rank GR	🏆 ギルドランクGR
+⭐ Niveau	⭐ Level	⭐ レベル
+🎮 Plateforme	🎮 Platform	🎮 プラットフォーム
+🌍 Région	🌍 Region	🌍 地域
+🗡️ Arme / spécialité	🗡️ Weapon / specialty	🗡️ 武器・得意分野
+🕒 Disponibilité	🕒 Availability	🕒 プレイ可能時間
+🤝 Entraide	🤝 Assistance	🤝 助け合い
+Non renseignée	Not specified	未設定
+Non renseigné	Not specified	未設定
+Disponible pour aider	Available to help	お手伝い可能
+Recherche de l’aide	Looking for help	助けを募集中
+⚔️ Informations du personnage	⚔️ Character information	⚔️ キャラクター情報
+Arme secondaire	Secondary weapon	サブ武器
+Réincarnations (nombre)	Reincarnations (count)	転生回数
+Version du jeu (ex. JAP 1.15)	Game version (e.g. JAP 1.15)	ゲームバージョン（例 JAP 1.15）
+Présentation personnelle	Personal introduction	自己紹介
+⚔️ Arme secondaire	⚔️ Secondary weapon	⚔️ サブ武器
+🔄 Réincarnations	🔄 Reincarnations	🔄 転生回数
+🎮 Version du jeu	🎮 Game version	🎮 ゲームバージョン
+🕒 Fuseau horaire	🕒 Time zone	🕒 タイムゾーン
+📜 Présentation	📜 Introduction	📜 自己紹介
+🔒 Confidentialité	🔒 Privacy	🔒 プライバシー
+Profil privé, absent de l’annuaire.	Private profile, hidden from the directory.	非公開プロフィールです。名簿には表示されません。
+📜 Profil privé	📜 Private profile	📜 非公開プロフィール
+Cet aventurier a choisi de masquer sa fiche.	This adventurer has chosen to hide their profile.	この冒険者はプロフィールを非公開にしています。
+Profil enregistré. Tu peux gérer sa visibilité dans /moi.	Profile saved. Manage its visibility in /moi.	プロフィールを保存しました。/moi で公開範囲を設定できます。
+Informations enregistrées.	Information saved.	情報を保存しました。
+Crée d’abord ton profil.	Create your profile first.	先にプロフィールを作成してください。
+Crée d’abord ta fiche avec /profil.	Create your profile with /profil first.	先に /profil でプロフィールを作成してください。
+Crée d’abord ton profil avec `/profil`.	Create your profile with `/profil` first.	先に `/profil` でプロフィールを作成してください。
+🔎 Registre des aventuriers	🔎 Adventurer directory	🔎 冒険者名簿
+🎮 Filtrer par plateforme	🎮 Filter by platform	🎮 プラットフォームで絞り込み
+🌍 Filtrer par région	🌍 Filter by region	🌍 地域で絞り込み
+🏆 GR minimum	🏆 Minimum GR	🏆 最低GR
+Toutes	All	すべて
+Aucun résultat.	No results.	結果がありません。
+Résultats (20 maximum)	Results (up to 20)	検索結果（最大20件）
+⚔️ Centre multijoueur GeoNet	⚔️ GeoNet multiplayer center	⚔️ GeoNetマルチプレイセンター
+⚜️ REBIRTH • Centre multijoueur GeoNet	⚜️ REBIRTH • GeoNet multiplayer center	⚜️ REBIRTH • GeoNetマルチプレイセンター
+Disponibles pour jouer	Available to play	プレイ可能
+Proposent leur aide	Offering help	お手伝い募集中
+Recherchent de l’aide	Looking for help	助けを募集中
+Aucun aventurier pour le moment.	No adventurers at the moment.	現在、冒険者はいません。
+📜 Expéditions ouvertes	📜 Open expeditions	📜 募集中の遠征
+Aucune expédition publiée. Utilise `/groupe` dans ce salon.	No expedition posted. Use `/groupe` in this channel.	遠征の投稿はありません。このチャンネルで `/groupe` を使用してください。
+Disponible 2 h	Available for 2 h	2時間プレイ可能
+Proposer mon aide	Offer my help	手伝いを申し出る
+Chercher de l’aide	Ask for help	助けを求める
+Retirer mon statut	Clear my status	ステータスを解除
+Organiser une expédition	Organize an expedition	遠征を企画
+Actualiser	Refresh	更新
+Ton statut est public dans le Centre multijoueur pendant 2 heures. Tu peux le retirer à tout moment.	Your status is public in the multiplayer center for 2 hours. You can clear it at any time.	ステータスが2時間公開されます。いつでも解除できます。
+Ton statut public a été retiré.	Your public status has been cleared.	公開ステータスを解除しました。
+Actualisation demandée.	Refresh requested.	更新をリクエストしました。
+Le salon des expéditions n’est pas accessible.	The expedition channel is not accessible.	遠征チャンネルにアクセスできません。
+Le salon des expéditions n’est pas accessible. Contacte le staff.	The expedition channel is not accessible. Contact the staff.	遠征チャンネルにアクセスできません。スタッフに連絡してください。
+⚔️ Prépare ton expédition	⚔️ Prepare your expedition	⚔️ 遠征の準備
+📅 Jour de départ	📅 Departure day	📅 出発日
+👥 Nombre de places	👥 Party size	👥 募集人数
+📅 Départ	📅 Departure	📅 出発
+🕒 Départ	🕒 Departure	🕒 出発
+👥 Places	👥 Slots	👥 募集枠
+🔔 Notification multi	🔔 Multiplayer notification	🔔 マルチプレイ通知
+🔔 Notification	🔔 Notification	🔔 通知
+Notification multi : non	Multiplayer notification: off	マルチ通知：オフ
+Notification multi : oui	Multiplayer notification: on	マルチ通知：オン
+Maintenant	Now	今すぐ
+Aujourd’hui	Today	今日
+Demain	Tomorrow	明日
+Autre date	Other date	別の日付
+Oui	Yes	はい
+Non	No	いいえ
+Continuer	Continue	次へ
+Annuler	Cancel	キャンセル
+Confirmer	Confirm	確認
+⚔️ Organiser une expédition	⚔️ Organize an expedition	⚔️ 遠征を企画
+Activité / quête	Activity / quest	活動・クエスト
+Date (JJ/MM/AAAA)	Date (DD/MM/YYYY)	日付（日/月/年）
+Heure locale (21h30 ou 21:30)	Local time (21:30 or 21h30)	現地時刻（21:30 または 21h30）
+GR minimum (0–100)	Minimum GR (0–100)	最低GR（0～100）
+Version requise (facultatif)	Required version (optional)	必要バージョン（任意）
+⚔️ Confirme ton expédition	⚔️ Confirm your expedition	⚔️ 遠征内容を確認
+Publier l’expédition	Publish expedition	遠征を投稿
+🎮 Version	🎮 Version	🎮 バージョン
+🎮 Version déclarée requise	🎮 Required declared version	🎮 必要バージョン
+🕒 Horaire	🕒 Schedule	🕒 日時
+👑 Organisation	👑 Organizer	👑 主催者
+🤝 Places	🤝 Slots	🤝 募集枠
+Aventuriers inscrits	Registered adventurers	参加登録済みの冒険者
+Aucun	None	なし
+🔒 Fermée	🔒 Closed	🔒 締切
+🟠 Complète	🟠 Full	🟠 満員
+🟢 Recrutement ouvert	🟢 Recruiting	🟢 募集中
+🟠 Complet	🟠 Full	🟠 満員
+🟢 Places disponibles	🟢 Slots available	🟢 空きあり
+Rejoindre	Join	参加
+Quitter	Leave	退出
+Fermer	Close	締め切る
+Rappel MP	DM reminder	DMリマインダー
+Session inaccessible.	Session inaccessible.	遠征にアクセスできません。
+Annonce invalide.	Invalid announcement.	無効な募集投稿です。
+Annonce non enregistrée.	Announcement not registered.	募集投稿が登録されていません。
+Expédition annulée. Rien n’a été publié.	Expedition canceled. Nothing was published.	遠征をキャンセルしました。投稿されていません。
+Création annulée.	Creation canceled.	作成をキャンセルしました。
+Ce formulaire a déjà été traité.	This form has already been processed.	このフォームは処理済みです。
+Demande de publication traitée. Résultat ci-dessous.	Publication request processed. See the result below.	投稿リクエストを処理しました。結果は以下のとおりです。
+📚 Bibliothèque publique	📚 Public library	📚 公開ライブラリ
+⭐ Mes favoris	⭐ My favorites	⭐ お気に入り
+Publics	Public	公開
+Favoris	Favorites	お気に入り
+Créer	Create	作成
+Recherche	Search	検索
+Précédent	Previous	前へ
+Suivant	Next	次へ
+Effacer le filtre	Clear filter	絞り込み解除
+Choisir un build	Choose a build	ビルドを選択
+Bibliothèque	Library	ライブラリ
+Nom du build	Build name	ビルド名
+Arme principale	Main weapon	メイン武器
+Spécialité / rôle	Specialty / role	得意分野・役割
+📜 Créer un build	📜 Create a build	📜 ビルドを作成
+📜 Modifier le build	📜 Edit build	📜 ビルドを編集
+🛡️ Équipements et stratégie	🛡️ Equipment and strategy	🛡️ 装備と戦略
+Armes, armures et accessoires	Weapons, armor and accessories	武器・防具・アクセサリー
+Compétences et combos	Skills and combos	スキルとコンボ
+Statistiques du personnage	Character stats	キャラクター能力値
+Stratégie, conseils et variantes	Strategy, tips and variants	戦略・ヒント・バリエーション
+🔎 Rechercher un build	🔎 Find a build	🔎 ビルドを検索
+Nom, arme, spécialité ou version	Name, weapon, specialty or version	名前・武器・役割・バージョン
+Modifier le nom	Edit name	名前を編集
+Équipement et stratégie	Equipment and strategy	装備と戦略
+Publier	Publish	公開
+Publier dans la bibliothèque	Publish to library	ライブラリに公開
+Rendre privé	Make private	非公開にする
+Ajouter aux favoris	Add to favorites	お気に入りに追加
+Retirer des favoris	Remove from favorites	お気に入りから削除
+Supprimer	Delete	削除
+Partager la référence	Share reference	参照番号を共有
+🗡️ Arme	🗡️ Weapon	🗡️ 武器
+🛡️ Spécialité	🛡️ Specialty	🛡️ 得意分野
+✍️ Auteur	✍️ Author	✍️ 作成者
+🛡️ Équipement	🛡️ Equipment	🛡️ 装備
+📜 Compétences et combos	📜 Skills and combos	📜 スキルとコンボ
+📊 Statistiques	📊 Stats	📊 能力値
+🎯 Stratégie	🎯 Strategy	🎯 戦略
+🌍 Publié dans la bibliothèque	🌍 Published in the library	🌍 ライブラリに公開済み
+🔒 Brouillon privé	🔒 Private draft	🔒 非公開の下書き
+⚜️ REBIRTH • Archives royales — builds communautaires, non officiels	⚜️ REBIRTH • Royal Archives — unofficial community builds	⚜️ REBIRTH • 王立文書館 — 非公式コミュニティビルド
+Aucun résultat	No results	結果がありません
+Crée ton premier build ou change le filtre.	Create your first build or change the filter.	ビルドを作成するか絞り込み条件を変更してください。
+Build inaccessible.	Build inaccessible.	ビルドにアクセスできません。
+Build introuvable ou privé.	Build not found or private.	ビルドが見つからないか非公開です。
+Build supprimé.	Build deleted.	ビルドを削除しました。
+Action annulée.	Action canceled.	操作をキャンセルしました。
+Publie le build avant de partager sa référence.	Publish the build before sharing its reference.	参照番号を共有する前にビルドを公開してください。
+Supprimer définitivement ce build et ses favoris associés ?	Permanently delete this build and its associated favorites?	このビルドと関連するお気に入りを完全に削除しますか？
+Publier ce build pour tous les membres autorisés du serveur ? Tu pourras le rendre privé à tout moment. Les informations sont déclaratives.	Publish this build for all authorized members? You can make it private at any time. Information is self-reported.	アクセス権のあるメンバーに公開しますか？いつでも非公開に戻せます。内容は自己申告です。
+🏆 Registre royal des distinctions	🏆 Royal achievement registry	🏆 王立称号名簿
+⚜️ REBIRTH • Récompenses virtuelles, aucun privilège Discord	⚜️ REBIRTH • Virtual rewards, no Discord privileges	⚜️ REBIRTH • 仮想称号、Discord権限の付与なし
+🎖️ Récompenses obtenues	🎖️ Earned rewards	🎖️ 獲得済み称号
+🏆 Distinctions communautaires	🏆 Community achievements	🏆 コミュニティ称号
+📜 Motifs du staff (privés)	📜 Staff reasons (private)	📜 スタッフの授与理由（非公開）
+Progression	Progress	進捗
+Distinctions du staff	Staff awards	スタッフ授与称号
+Aucune pour le moment.	None yet.	まだありません。
+Profil privé ou non créé.	Profile private or not created.	プロフィールが非公開、または未作成です。
+Sur validation du staff	Requires staff approval	スタッフの承認が必要
+Obtenue	Earned	獲得済み
+ℹ️ Calcul	ℹ️ Calculation	ℹ️ 集計方法
+Les distinctions automatiques reflètent les données actuellement présentes. Un build redevenu privé ne compte plus. Une annonce ne prouve pas une victoire en jeu.	Automatic achievements reflect current records. Private builds no longer count. An announcement does not prove a victory in the game.	自動称号は現在の登録データに基づきます。非公開に戻したビルドは集計外です。募集投稿はゲーム内の勝利を証明しません。
+Aventurier de Balandor	Adventurer of Balandor	バランドールの冒険者
+Artisan de GeoNet	GeoNet Artisan	GeoNetの職人
+Gardien du savoir	Keeper of Knowledge	知識の守護者
+Rassembleur de Balandor	Balandor Rally Leader	バランドールの結集者
+Capitaine des aventuriers	Captain of Adventurers	冒険者隊長
+Pionnier de Rebirth	Rebirth Pioneer	Rebirthの先駆者
+Mentor de GeoNet	GeoNet Mentor	GeoNetの師匠
+Chasseur de dragons	Dragon Hunter	竜狩り
+Chevalier vétéran	Veteran Knight	歴戦の騎士
+Explorateur de Rebirth	Rebirth Explorer	Rebirthの探求者
+Pilier de Rebirth	Pillar of Rebirth	Rebirthの支柱
+Protecteur de Balandor	Protector of Balandor	バランドールの守護者
+Légende de GeoNet	Legend of GeoNet	GeoNetの伝説
+Créer sa fiche RPG	Create an RPG profile	RPGプロフィールを作成
+Publier un build dans les Archives royales	Publish a build in the Royal Archives	王立文書館にビルドを公開
+Avoir 5 builds publics	Have 5 public builds	公開ビルドを5件登録
+Publier une annonce d’expédition	Publish an expedition announcement	遠征募集を1件投稿
+Publier 5 annonces d’expédition	Publish 5 expedition announcements	遠征募集を5件投稿
+Participation aux débuts du projet	Participation in the project's early days	プロジェクト初期への参加
+Entraide réellement constatée	Verified assistance to others	確認済みの助け合い活動
+Exploit en jeu vérifié par le staff	In-game achievement verified by staff	スタッフが確認したゲーム内の功績
+Expérience et contribution reconnues	Recognized experience and contributions	認められた経験と貢献
+Participation validée aux bêta-tests	Verified participation in beta tests	確認済みのベータテスト参加
+Contribution remarquable à la communauté	Outstanding community contribution	コミュニティへの顕著な貢献
+Assistance communautaire reconnue	Recognized community assistance	認められたコミュニティ支援
+Distinction exceptionnelle du staff	Exceptional staff award	スタッフによる特別称号
+🏆 Distinction attribuée.	🏆 Award granted.	🏆 称号を授与しました。
+Distinction retirée.	Award revoked.	称号を取り消しました。
+Cette distinction est déjà attribuée. Aucun changement.	This award has already been granted. No change.	この称号は授与済みです。変更はありません。
+Cette distinction n’était pas attribuée.	This award was not granted.	この称号は授与されていません。
+Réservé à la gestion du serveur.	Restricted to server management.	サーバー管理者専用です。
+Interface non accessible.	Interface inaccessible.	この画面にアクセスできません。
+Joueur invalide.	Invalid player.	無効なプレイヤーです。
+🔥 Projet Rebirth	🔥 Rebirth project	🔥 Rebirthプロジェクト
+Statuts renseignés par l’équipe, sans progression inventée.	Statuses provided by the team; no invented progress.	進捗はチームが登録した情報に基づきます。
+Avancement	Progress	進捗
+Aucun statut publié.	No status published.	進捗の投稿はありません。
+📚 Archives royales	📚 Royal Archives	📚 王立文書館
+🎫 Assistance royale	🎫 Royal support	🎫 サポート窓口
+🎫 Ouvrir un ticket	🎫 Open a ticket	🎫 チケットを開く
+🆘 Assistance	🆘 Support	🆘 サポート
+🗡️ Armes et builds	🗡️ Weapons and builds	🗡️ 武器とビルド
+📜 Quêtes	📜 Quests	📜 クエスト
+🐉 Butins	🐉 Loot	🐉 戦利品
+🏡 Géorama	🏡 Georama	🏡 ジオラマ
+Retrouve les guides communautaires dans les forums existants. Les données du jeu restent à vérifier.	Find community guides in the existing forums. Game data still requires verification.	既存のフォーラムでコミュニティガイドを確認できます。ゲームデータは要検証です。
+Consulte les salons accessibles ou utilise /bug pour signaler un problème. Ne partage jamais de données privées.	Browse accessible channels or use /bug to report an issue. Never share private data.	利用可能なチャンネルを確認するか、/bug で問題を報告してください。個人情報を共有しないでください。
+Choisis les paramètres puis clique sur Continuer.\nLe fuseau de `/moi` est utilisé (Europe/Paris par défaut).	Choose your settings and click Continue.\nThe time zone from `/moi` is used (Europe/Paris by default).	設定を選んで「次へ」を押してください。\n`/moi` のタイムゾーンを使用します（初期値 Europe/Paris）。
+**Le rassemblement des aventuriers de Balandor**\nDisponibilités déclarées sur Discord, et non connexions réelles au jeu.\nChoisis un statut public pour 2 heures, ou retire-le à tout moment.	**The meeting place for adventurers of Balandor**\nAvailability is declared on Discord, not actual in-game connections.\nChoose a public status for 2 hours or clear it at any time.	**バランドールの冒険者の集い**\nDiscord上の自己申告であり、ゲーム内の接続状況ではありません。\n2時間の公開ステータスを選ぶか、いつでも解除できます。
+Jusqu’à 8 expéditions ouvertes affichées ; `/sessions` pour les autres annonces.	Up to 8 open expeditions shown; use `/sessions` for the other announcements.	募集中の遠征を最大8件表示します。他の募集は `/sessions` で確認してください。
+Aucun message public ne sera créé avant confirmation.	No public message will be created before confirmation.	確認するまで公開投稿は作成されません。
+Horaire non structuré	Unstructured schedule	日時未設定
+Ouvrir l’annonce	Open announcement	募集投稿を開く
+Version	Version	バージョン
+Session introuvable	Session not found	遠征が見つかりません
+Aucune session ouverte. /groupe pour en créer une.	No open sessions. Use /groupe to create one.	募集中の遠征はありません。/groupe で作成できます。
+⚔️ Expéditions	⚔️ Expeditions	⚔️ 遠征
+📜 Mes expéditions	📜 My expeditions	📜 マイ遠征
+Les dix dernières sessions auxquelles tu es inscrit ou que tu organises.	The last ten sessions you joined or organized.	参加登録または主催した直近10件の遠征。
+Aucune expédition accessible	No accessible expedition	表示可能な遠征はありません
+Utilise /groupe pour en créer une.	Use /groupe to create one.	/groupe で作成できます。
+Fermée	Closed	締切
+Ouverte	Open	募集中
+Toi	You	あなた
+Ancien aventurier	Former adventurer	元冒険者
+⚜️ Nouveautés de Rebirth	⚜️ Rebirth updates	⚜️ Rebirthの新着情報
+Guide	Guide	ガイド
+📖 Le grimoire de GeoNet	📖 GeoNet grimoire	📖 GeoNetのガイド
+Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.	Welcome to Balandor! Use the commands below **in a Discord server channel**, not in this DM. Type `/`, select GeoNetCompanion and choose a command. Accept the rules first. Private responses are only visible to you.	バランドールへようこそ！以下のコマンドはDMではなく **Discordサーバーのチャンネル** で使います。`/` を入力し、GeoNetCompanionとコマンドを選んでください。先にルールに同意してください。非公開の応答は自分だけに表示されます。
+👤 Personnage et navigation	👤 Character and navigation	👤 キャラクターとナビゲーション
+⚔️ Expéditions GeoNet	⚔️ GeoNet expeditions	⚔️ GeoNet遠征
+🗡️ Bibliothèque de builds	🗡️ Build library	🗡️ ビルドライブラリ
+🏰 Communauté et projet	🏰 Community and project	🏰 コミュニティとプロジェクト
+✉️ Guide et notifications	✉️ Guide and notifications	✉️ ガイドと通知
+Autres commandes	Other commands	その他のコマンド
+🧭 Salons utiles	🧭 Useful channels	🧭 便利なチャンネル
+⚜️ Rebirth • MP facultatifs : /notifications	⚜️ Rebirth • Optional DMs: /notifications	⚜️ Rebirth • DMは任意：/notifications
+⚜️ Nouveautés de GeoNet	⚜️ GeoNet updates	⚜️ GeoNetの新着情報
+Le catalogue de commandes a évolué. Utilise-les dans les salons accessibles de Rebirth. Tu peux te désabonner avec `/notifications` → Désactiver.	The command catalog has changed. Use commands in accessible Rebirth channels. Unsubscribe with `/notifications` → Disable.	コマンド一覧が更新されました。アクセス可能なRebirthチャンネルで使用してください。`/notifications` で通知を解除できます。
+🆕 Nouvelles commandes	🆕 New commands	🆕 新しいコマンド
+🔧 Commandes modifiées	🔧 Changed commands	🔧 更新されたコマンド
+🗃️ Commandes retirées	🗃️ Removed commands	🗃️ 廃止されたコマンド
+⚜️ Rebirth • /guide pour le guide complet	⚜️ Rebirth • /guide for the full guide	⚜️ Rebirth • 完全なガイドは /guide
+Guide envoyé en MP. /notifications pour t’abonner aux nouveautés.	Guide sent by DM. Use /notifications to subscribe to updates.	ガイドをDMで送信しました。/notifications で更新通知を登録できます。
+MP indisponible. Voici le guide via /aide ; vérifie tes paramètres Discord.	DM unavailable. Use /aide for the guide; check your Discord settings.	DMを送信できません。/aide でガイドを確認し、Discordの設定を確認してください。
+Notifications privées désactivées. Tu peux toujours utiliser /aide et /guide.	Private notifications disabled. You can still use /aide and /guide.	非公開通知を無効にしました。/aide と /guide は引き続き利用できます。
+Notifications privées : activées.	Private notifications: enabled.	非公開通知：オン。
+Notifications privées : désactivées.	Private notifications: disabled.	非公開通知：オフ。
+Abonnement activé. Guide envoyé en MP.	Subscription enabled. Guide sent by DM.	通知登録を有効にし、ガイドをDMで送信しました。
+Abonnement activé. Tu recevras uniquement les changements du catalogue.	Subscription enabled. You will only receive command catalog updates.	通知登録を有効にしました。コマンド一覧の変更のみ通知されます。
+🔔 Ton expédition approche	🔔 Your expedition is approaching	🔔 遠征の出発が近づいています
+⚜️ Bienvenue à Balandor !	⚜️ Welcome to Balandor!	⚜️ バランドールへようこそ！
+⚜️ Rebirth • Une communauté, une passion, une aventure.	⚜️ Rebirth • One community, one passion, one adventure.	⚜️ Rebirth • 一つのコミュニティ、一つの情熱、一つの冒険。
+📜 Règlement	📜 Rules	📜 ルール
+🎭 Mes rôles	🎭 My roles	🎭 マイロール
+Accepter le règlement	Accept the rules	ルールに同意
+Ouvrir un ticket	Open a ticket	チケットを開く
+Accepte le règlement pour accéder aux commandes.	Accept the rules to access commands.	コマンドを利用するにはルールに同意してください。
+Accepte le règlement.	Accept the rules.	ルールに同意してください。
+Bienvenue à Balandor ! Choisis tes rôles dans le salon dédié.	Welcome to Balandor! Choose your roles in the designated channel.	バランドールへようこそ！専用チャンネルでロールを選んでください。
+Profil supprimé.	Profile deleted.	プロフィールを削除しました。
+Serveur non autorisé.	Unauthorized server.	許可されていないサーバーです。
+Installation incomplète.	Installation incomplete.	設定が完了していません。
+Rôle non sécurisé : contacte le staff.	Unsafe role configuration: contact the staff.	ロール設定に問題があります。スタッフに連絡してください。
+GeoNet de Yuvi : état non vérifié. Ce bot organise les sessions Discord et ne se connecte pas au jeu. Pas de guildes dans le périmètre actuel.	Yuvi's GeoNet: status unverified. This bot organizes Discord sessions and does not connect to the game. Guilds are not currently in scope.	YuviのGeoNet：稼働状況は未確認です。このBotはDiscordで遠征を管理し、ゲームには接続しません。ギルド機能は現在対象外です。
+Ouvre le menu interactif GeoNet depuis un salon accessible.	Open the interactive GeoNet menu in an accessible channel.	アクセス可能なチャンネルでGeoNetのメニューを開きます。
+Affiche ce guide en privé dans Discord, sans envoyer de MP.	Display this guide privately in Discord without a DM.	DMを送らずにこのガイドを非公開表示します。
+Crée ou consulte une fiche RPG. Les fiches privées restent masquées.	Create or view an RPG profile. Private profiles stay hidden.	RPGプロフィールを作成・閲覧します。非公開プロフィールは表示されません。
+Ouvre ton espace personnel : informations avancées, préférences et sessions.	Open your personal dashboard: details, preferences and sessions.	マイページ（詳細情報・設定・遠征）を開きます。
+Ajoute une capture de ton personnage (PNG, JPG, WebP, 2 Mo) ou retire-la.	Add or remove a character screenshot (PNG, JPG, WebP, 2 MB).	キャラクター画像を追加・削除します（PNG、JPG、WebP、2MB）。
+Filtre les profils par plateforme, région et GR.	Filter profiles by platform, region and GR.	プラットフォーム・地域・GRでプロフィールを絞り込みます。
+Renseigne ton horaire et ton statut d’entraide.	Set your availability and help status.	プレイ可能時間と助け合いステータスを設定します。
+Dans le salon des sessions, crée une expédition : maintenant, 21h30, demain 21:30 ou date complète. Confirme avant publication.	Create an expedition in the sessions channel: now, 21:30, tomorrow 21:30 or a full date. Confirm before publishing.	遠征チャンネルで募集を作成します。今すぐ、21:30、明日 21:30、または日付を入力し、公開前に確認します。
+Ouvre le centre : disponibilités pour 2 h, entraide et formulaire Organiser une expédition.	Open the center: 2-hour availability, assistance and expedition form.	2時間の参加可否、助け合い、遠征作成フォームを表示します。
+Ouvre la bibliothèque, crée et publie tes builds ou recherche par arme, rôle ou version.	Open the library; create, publish or search builds by weapon, role or version.	ライブラリを開き、ビルドを作成・公開・検索します。
+Consulte tes récompenses virtuelles et leur progression, sans nouveau rôle Discord.	View virtual achievements and progress without new Discord roles.	Discordロールを追加せず、称号と進捗を確認できます。
+Retrouve tes builds favoris ; les builds privés des autres ne sont pas visibles.	Find your favorite builds; other players’ private builds stay hidden.	お気に入りを表示します。他のプレイヤーの非公開ビルドは表示されません。
+Affiche les dernières expéditions ouvertes et leurs numéros.	List the latest open expeditions and their IDs.	最新の募集中遠征と番号を表示します。
+Inscris-toi à une session par son numéro (ou utilise le bouton de son annonce).	Join a session by ID or its announcement button.	遠征番号または募集ボタンで参加登録します。
+Quitte une session par son numéro ou son bouton.	Leave a session by ID or its button.	遠征番号またはボタンで参加を取り消します。
+Organisateur ou staff : ferme une session par son numéro ou son bouton.	Organizer or staff: close a session by ID or its button.	主催者・スタッフ：遠征番号またはボタンで募集を締め切ります。
+Retrouve le panneau de réactions pour choisir tes rôles.	Find the reaction panel to choose your roles.	リアクションパネルでロールを選びます。
+Consulte les statuts du projet Rebirth renseignés par l’équipe.	View project statuses supplied by the Rebirth team.	Rebirthチームが登録した進捗を確認します。
+Consulte les informations générales sur GeoNet.	View general GeoNet information.	GeoNetの基本情報を確認します。
+Propose une idée dans le forum prévu à cet effet.	Suggest an idea in the designated forum.	専用フォーラムで提案を投稿します。
+Signale un bug avec plateforme, version et reproduction, sans données privées.	Report a bug with platform, version and reproduction steps; no private data.	プラットフォーム・バージョン・再現手順を記載して不具合を報告します。個人情報は記載しないでください。
+Supprime ton profil joueur de l’annuaire.	Remove your player profile from the directory.	冒険者名簿からプロフィールを削除します。
+Demande un exemplaire de ce guide en message privé, sans abonnement automatique.	Request this guide by DM, without automatic subscription.	自動登録せずにガイドをDMで受け取ります。
+Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.	Enable or disable update DMs and check subscription status.	更新DMの有効・無効を設定し、登録状況を確認します。
+Consulte les changements récents, même sans abonnement MP.	View recent changes even without a DM subscription.	DM通知に登録していなくても最近の変更を確認できます。
+📜 Règlement officiel de la communauté Rebirth	📜 Official Rebirth community rules	📜 Rebirthコミュニティ公式ルール
+🆘 Assistance privée	🆘 Private support	🆘 非公開サポート
+🎭 Choisis tes rôles	🎭 Choose your roles	🎭 ロールを選択
+🌍 Choisis ton pays	🌍 Choose your region	🌍 地域を選択
+Retire ta réaction pour retirer le rôle.	Remove your reaction to remove the role.	リアクションを取り消すとロールが解除されます。
+Sélection facultative, sans privilège.	Optional selection; no privileges.	任意選択です。追加権限はありません。
+🎮 Joueur PS3	🎮 PS3 player	🎮 PS3プレイヤー
+💻 Joueur RPCS3	💻 RPCS3 player	💻 RPCS3プレイヤー
+⚔️ Notifications multi	⚔️ Multiplayer notifications	⚔️ マルチプレイ通知
+📢 Notifications Rebirth	📢 Rebirth notifications	📢 Rebirth通知
+🎥 Notifications lives	🎥 Live notifications	🎥 ライブ配信通知
+Session introuvable.	Session not found.	遠征が見つかりません。
+Session fermée.	Session closed.	遠征は締切済みです。
+Session expirée.	Session expired.	遠征の有効期限が切れています。
+Tu es déjà inscrit.	You are already registered.	参加登録済みです。
+Crée ton profil avec /profil avant de rejoindre.	Create your profile with /profil before joining.	参加前に /profil でプロフィールを作成してください。
+Plateforme incompatible avec cette session.	Platform incompatible with this session.	この遠征とプラットフォームが一致しません。
+Version déclarée différente ou manquante. Vérifie /moi.	Declared version missing or different. Check /moi.	ゲームバージョンが未設定または不一致です。/moi を確認してください。
+Session complète.	Session full.	満員です。
+Inscription enregistrée.	Registration saved.	参加登録しました。
+L’organisateur doit fermer la session.	The organizer must close the session.	主催者は遠征を締め切ってください。
+Inscription retirée.	Registration removed.	参加登録を取り消しました。
+Tu n’étais pas inscrit.	You were not registered.	参加登録されていませんでした。
+Action réservée à l’organisateur ou au staff.	Restricted to the organizer or staff.	主催者またはスタッフ専用です。
+Action inconnue.	Unknown action.	不明な操作です。
+Horaire : maintenant, 21h30, demain 21:30, 2026-12-15 21:30 ou horodatage Discord. Vérifie ton fuseau dans /moi.	Schedule: now, 21:30, tomorrow 21:30, 2026-12-15 21:30 or a Discord timestamp. Check your time zone in /moi.	日時：今すぐ、21:30、明日 21:30、2026-12-15 21:30、またはDiscordタイムスタンプ。/moi のタイムゾーンを確認してください。
+Départ passé ou au-delà de 90 jours. Choisis demain ou une autre date.	Departure is in the past or more than 90 days away. Choose another date.	過去または90日より先の日時です。別の日付を選んでください。
+Heure ambiguë ou inexistante (changement d’heure).	Ambiguous or nonexistent time (clock change).	時刻が曖昧、または存在しません（時刻変更）。
+GR : indique un nombre de 0 à 100. Rouvre le formulaire.	GR: enter a number from 0 to 100. Reopen the form.	GRは0～100の数値を入力してください。フォームを開き直してください。
+Salon de sessions introuvable. Contacte le staff.	Session channel not found. Contact staff.	遠征チャンネルが見つかりません。スタッフに連絡してください。
+Tu ne peux pas publier dans le salon des sessions.	You cannot publish in the sessions channel.	遠征チャンネルに投稿できません。
+Le bot ne dispose pas des accès nécessaires. Contacte le staff.	The bot lacks necessary access. Contact staff.	Botに必要なアクセス権がありません。スタッフに連絡してください。
+Vérifie la plateforme, les places (2–6) et le GR (0–100).	Check platform, slots (2–6) and GR (0–100).	プラットフォーム、人数（2～6）、GR（0～100）を確認してください。
+Crée ou actualise ton profil : plateforme et GR doivent correspondre.	Create or update your profile: platform and GR must match.	プロフィールを作成・更新してください。プラットフォームとGRが一致する必要があります。
+Renseigne la même version dans /moi (60 caractères maximum).	Enter the same version in /moi (up to 60 characters).	/moi に同じバージョンを入力してください（最大60文字）。
+Renseigne une activité (1–150 caractères).	Enter an activity (1–150 characters).	活動内容を入力してください（1～150文字）。
+Notification du rôle indisponible. Réessaie sans notifier ; aucun droit modifié.	Role notification unavailable. Try without notifying; no permissions changed.	ロール通知を利用できません。通知なしで再試行してください。権限は変更されていません。
+Un ping multi a déjà été demandé dans les 10 dernières minutes. Réessaie sans notifier.	A multiplayer ping was requested in the last 10 minutes. Try without notifying.	過去10分以内にマルチ通知が行われました。通知なしで再試行してください。
+Le salon des sessions n’est pas accessible en écriture.	The sessions channel is not writable.	遠征チャンネルに書き込めません。
+Utilise `/groupe` dans le salon des sessions, ou le bouton du centre multijoueur.	Use `/groupe` in the sessions channel or the multiplayer center button.	遠征チャンネルで `/groupe` またはマルチプレイセンターのボタンを使用してください。
+Vérifie le pseudo, la plateforme, le GR et le niveau.	Check the name, platform, GR and level.	名前、プラットフォーム、GR、レベルを確認してください。
+Entre un nombre entier positif ou laisse vide.	Enter a nonnegative integer or leave blank.	0以上の整数を入力するか、空欄にしてください。
+Langue : FR, US ou JP ; visibilité : public ou prive.	Language: FR, US or JP; visibility: public or prive.	言語：FR、US、JP。公開範囲：public または prive。
+Fuseau invalide. Exemples : Europe/Paris, America/New_York, Asia/Tokyo.	Invalid time zone. Examples: Europe/Paris, America/New_York, Asia/Tokyo.	無効なタイムゾーンです。例：Europe/Paris、America/New_York、Asia/Tokyo。
+Capture retirée.	Screenshot removed.	画像を削除しました。
+Capture enregistrée.	Screenshot saved.	画像を保存しました。
+Choisis une image OU retirer:True.	Choose an image OR retirer:True.	画像を選択するか retirer:True を指定してください。
+Image trop volumineuse (2 Mo maximum).	Image too large (2 MB maximum).	画像が大きすぎます（最大2MB）。
+Téléchargement de la capture impossible.	Could not download the screenshot.	画像を取得できませんでした。
+Fichier non reconnu : PNG, JPG ou WebP uniquement.	Unsupported file: PNG, JPG or WebP only.	非対応ファイルです。PNG、JPG、WebPのみ対応。
+Ton profil n’existe plus.	Your profile no longer exists.	プロフィールが存在しません。
+Nom et arme obligatoires.	Name and weapon are required.	名前と武器は必須です。
+Vérifie les champs obligatoires et leur longueur.	Check required fields and their length.	必須項目と文字数を確認してください。
+Motif obligatoire (1–300 caractères).	Reason required (1–300 characters).	理由を入力してください（1～300文字）。
+Le joueur doit créer son profil.	The player must create a profile.	プレイヤーはプロフィールを作成してください。
+Distinction manuelle inconnue.	Unknown staff award.	不明なスタッフ称号です。
+🎭 Synchronisation des rôles	🎭 Role synchronization	🎭 ロール同期
+Rattrapage des réactions existantes. Aucun rôle retiré.	Reconcile existing reactions. No roles removed.	既存のリアクションを同期します。ロールは削除されません。
+Membres analysés	Members checked	確認済みメンバー
+Rôles ajoutés	Roles added	追加されたロール
+Rôles déjà présents	Roles already present	付与済みロール
+Membres non validés	Unapproved members	未承認メンバー
+Membres partis	Members who left	退出済みメンバー
+Erreurs	Errors	エラー
+Réservé au propriétaire et aux administrateurs autorisés.	Restricted to owner and authorized administrators.	所有者および許可された管理者専用です。
+🛡️ Audit en lecture seule	🛡️ Read-only audit	🛡️ 読み取り専用監査
+Rôles et panneaux	Roles and panels	ロールとパネル
+Permissions des salons	Channel permissions	チャンネル権限
+Aucun écart détecté sur ces contrôles.	No discrepancies detected in these checks.	確認した項目に相違はありません。
+Sauvegarde impossible ; consulte les logs et le volume Railway.	Backup failed; check logs and the Railway volume.	バックアップに失敗しました。ログとRailwayボリュームを確認してください。
+Rappel indisponible : départ passé, non daté ou session fermée.	Reminder unavailable: departure passed, unscheduled or session closed.	リマインダーを設定できません。出発済み、日時未設定、または締切済みです。
+Inscris-toi à cette expédition avant de programmer un rappel.	Join this expedition before setting a reminder.	リマインダーを設定する前に遠征に参加してください。
+Ce rappel a déjà été traité.	This reminder has already been processed.	このリマインダーは処理済みです。
+Rappel privé désactivé.	Private reminder disabled.	非公開リマインダーを無効にしました。
+Rappel privé activé pour cette expédition (15 min avant le départ). Clique à nouveau pour l’annuler.	Private reminder enabled for this expedition (15 min before departure). Click again to cancel.	遠征の非公開リマインダーを設定しました（出発15分前）。再度クリックすると解除します。
+Publication impossible ; session fermée.	Publication failed; session closed.	投稿できませんでした。遠征は締切済みです。
+Publication impossible ; session fermée. Consulte les logs.	Publication failed; session closed. Check logs.	投稿できませんでした。遠征は締切済みです。ログを確認してください。
+Réservé au staff, dans le salon des sessions configuré.	Staff only, in the configured sessions channel.	指定の遠征チャンネルでのみ使用できるスタッフ専用機能です。
+Tu ne peux pas publier dans ce salon.	You cannot publish in this channel.	このチャンネルには投稿できません。
+Le bot ne dispose pas des accès nécessaires. Aucun droit modifié.	The bot lacks necessary access. No permissions changed.	Botに必要なアクセス権がありません。権限は変更されていません。
+Publication réservée à la gestion du serveur, dans un salon textuel accessible.	Publishing is restricted to server management in an accessible text channel.	アクセス可能なテキストチャンネルで管理者のみ投稿できます。
+Publication impossible. Consulte les logs Railway ; aucune permission n’a été modifiée.	Publication failed. Check Railway logs; no permissions changed.	投稿できませんでした。Railwayのログを確認してください。権限は変更されていません。
+Identifié	Identified	確認済み
+Analyse	Analysis	分析中
+En cours	In progress	進行中
+En test	Testing	テスト中
+Validé	Validated	検証済み
+Bloqué	Blocked	保留中
+Réservé aux responsables projet.	Restricted to project managers.	プロジェクト担当者専用です。
+Fonctionnalité et preuve obligatoires.	Feature and evidence required.	機能名と証拠が必要です。
+État publié.	Status published.	進捗を投稿しました。
+Export privé de la configuration (identifiants et droits inclus). Ne publie pas ce fichier sur GitHub.	Private configuration export (IDs and permissions included). Do not publish this file on GitHub.	設定の非公開エクスポート（IDと権限を含む）です。GitHubで公開しないでください。
+Réservé à la direction et aux responsables projet.	Restricted to leadership and project managers.	運営およびプロジェクト担当者専用です。
+Forum inaccessible.	Forum inaccessible.	フォーラムにアクセスできません。
+Le registre royal des distinctions est ouvert. Retrouve tes récompenses et ta progression avec /distinctions ; les fiches RPG visibles affichent aussi les distinctions. Aucun rôle Discord supplémentaire.	The royal achievement registry is open. View rewards and progress with /distinctions; visible RPG profiles also display awards. No additional Discord roles.	王立称号名簿が利用可能です。/distinctions で称号と進捗を確認できます。公開RPGプロフィールにも称号が表示されます。Discordロールは追加されません。
+`/aide` : consulter • `/guide` : recevoir en MP • `/notifications` : gérer tes préférences.	`/aide`: view • `/guide`: receive by DM • `/notifications`: manage preferences.	`/aide`：表示 • `/guide`：DMで受信 • `/notifications`：設定管理。
+Abonnement activé, mais MP inaccessible. Consulte /aide et réessaie avec /guide après avoir vérifié tes paramètres.	Subscription enabled, but DMs unavailable. Use /aide and retry /guide after checking settings.	通知登録を有効にしましたがDMを送信できません。/aide を使用し、設定を確認して /guide を再試行してください。
+🆘 Assistance privée	🆘 Private support	🆘 非公開サポート
+Utilise `/avatar` avec une capture PNG, JPG ou WebP de 2 Mo maximum. `/avatar retirer:True` la supprime.	Use `/avatar` with a PNG, JPG or WebP screenshot up to 2 MB. `/avatar retirer:True` removes it.	`/avatar` で2MB以下のPNG、JPG、WebP画像を登録できます。`/avatar retirer:True` で削除できます。
+Utilise `/notifications` pour gérer tes MP et `/guide` pour demander le guide.	Use `/notifications` to manage DMs and `/guide` to request the guide.	`/notifications` でDMを設定し、`/guide` でガイドを受け取れます。
+Synchronisation interrompue. Consulte les logs Railway. Aucun retrait de rôle effectué.	Synchronization interrupted. Check Railway logs. No roles removed.	同期が中断されました。Railwayのログを確認してください。ロールは削除されていません。
+Commande réservée aux administrateurs du serveur Rebirth.	Restricted to Rebirth server administrators.	Rebirthサーバー管理者専用です。
+Discord a refusé la publication ou la vérification des sujets. Aucun nouvel essai automatique. Vérifie les permissions et relance la commande.	Discord refused publishing or checking threads. No automatic retry. Check permissions and rerun the command.	Discordが投稿またはスレッドの確認を拒否しました。自動再試行は行いません。権限を確認して再実行してください。
+Action non autorisée.	Unauthorized action.	許可されていない操作です。
+Commande réservée aux administrateurs Rebirth.	Restricted to Rebirth administrators.	Rebirth管理者専用です。
+Discord a refusé la mise à jour. Relance la commande après vérification.	Discord refused the update. Check and run the command again.	Discordが更新を拒否しました。確認して再実行してください。
+Message introuvable dans ce salon.	Message not found in this channel.	このチャンネルにメッセージが見つかりません。
+Post statique du bot uniquement, sans pièce jointe ni boutons existants autres que les langues.	Only static bot posts without attachments or existing controls other than languages.	添付ファイルや言語以外の操作ボタンがないBotの固定投稿のみ対象です。
+Utilise cette commande dans le salon du post avec son identifiant numérique.	Use this command in the post's channel with its numeric ID.	投稿のチャンネル内で数値IDを指定して使用してください。
+✅ Traductions enregistrées et boutons ajoutés au post existant.	✅ Translations saved and buttons added to the existing post.	✅ 翻訳を保存し、既存投稿にボタンを追加しました。
+Commande réservée aux administrateurs dans le salon du message.	Administrators only, in the message's channel.	メッセージのチャンネル内でのみ使用できる管理者専用機能です。
+Message introuvable.	Message not found.	メッセージが見つかりません。
+Message non publié par GeoNetCompanion.	Message was not posted by GeoNetCompanion.	GeoNetCompanionによる投稿ではありません。
+Langues déjà présentes.	Language controls already present.	言語ボタンは追加済みです。
+Discord a refusé la mise à jour.	Discord refused the update.	Discordが更新を拒否しました。
+Boutons de langue ajoutés. Message et commentaires conservés.	Language buttons added. Message and comments preserved.	言語ボタンを追加しました。投稿とコメントは保持されています。
+Interface non reconnue. Aucune modification. Pour un post statique, utilise /traductions_post.	Unrecognized interface. No changes. For a static post, use /traductions_post.	未対応の画面です。変更はありません。固定投稿は /traductions_post を使用してください。

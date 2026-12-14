@@ -2,6 +2,7 @@
 No Discord server configuration changes are performed by this module.
 """
 import discord
+import rebirth_i18n as i18n
 from discord import app_commands
 import rebirth_builds_data as data
 
@@ -23,7 +24,7 @@ def embed(title, description=''):
 
 async def allowed(base,i,uid=None):
     if i.guild_id != base.GID or (uid is not None and i.user.id!=uid):
-        if not i.response.is_done(): await i.response.send_message('Interface non accessible.',ephemeral=True)
+        if not i.response.is_done(): await i18n.send(i,'Interface non accessible.',ephemeral=True)
         return False
     return await base.tree.interaction_check(i)
 
@@ -44,10 +45,10 @@ def build_embed(base,i,b):
 
 async def detail(base,i,bid,edit=False):
     b=data.get(base.db,i.guild_id,i.user.id,bid)
-    if not b: return await i.response.send_message('Build introuvable ou privé.',ephemeral=True)
+    if not b: return await i18n.send(i,'Build introuvable ou privé.',ephemeral=True)
     kw={'embed':build_embed(base,i,b),'view':Detail(base,i.user.id,b),'allowed_mentions':NONE}
-    if edit: await i.response.edit_message(**kw)
-    else: await i.response.send_message(**kw,ephemeral=True)
+    if edit: await i18n.edit(i,**kw)
+    else: await i18n.send(i,**kw,ephemeral=True)
 
 
 class Meta(discord.ui.Modal):
@@ -64,7 +65,7 @@ class Meta(discord.ui.Modal):
         try:
             if self.bid is None: self.bid=data.create(self.base.db,i.guild_id,self.uid,values)
             elif not data.update(self.base.db,i.guild_id,self.uid,self.bid,values): raise ValueError('Build inaccessible.')
-        except ValueError as exc: return await i.response.send_message(str(exc),ephemeral=True)
+        except ValueError as exc: return await i18n.send(i,str(exc),ephemeral=True)
         await detail(self.base,i,self.bid)
 
 
@@ -78,7 +79,7 @@ class Content(discord.ui.Modal):
     async def on_submit(self,i):
         if not await allowed(self.base,i,self.uid): return
         if not data.update(self.base.db,i.guild_id,self.uid,self.bid,{k:t.value for k,t in self.inputs.items()}):
-            return await i.response.send_message('Build inaccessible.',ephemeral=True)
+            return await i18n.send(i,'Build inaccessible.',ephemeral=True)
         await detail(self.base,i,self.bid)
 
 
@@ -90,15 +91,15 @@ class Confirm(discord.ui.View):
     async def confirm(self,i,button):
         if self.action=='delete':
             ok=data.delete(self.base.db,i.guild_id,self.uid,self.bid)
-            await i.response.edit_message(content='Build supprimé.' if ok else 'Build inaccessible.',embed=None,view=None)
+            await i18n.edit(i,content='Build supprimé.' if ok else 'Build inaccessible.',embed=None,view=None)
         else:
             if not data.visibility(self.base.db,i.guild_id,self.uid,self.bid,True):
-                return await i.response.edit_message(content='Build inaccessible.',view=None)
+                return await i18n.edit(i,content='Build inaccessible.',view=None)
             await detail(self.base,i,self.bid,edit=True)
         self.stop()
     @discord.ui.button(label='Annuler',style=discord.ButtonStyle.secondary)
     async def cancel(self,i,button):
-        await i.response.edit_message(content='Action annulée.',view=None); self.stop()
+        await i18n.edit(i,content='Action annulée.',view=None); self.stop()
 
 
 class Detail(discord.ui.View):
@@ -116,36 +117,36 @@ class Detail(discord.ui.View):
     @discord.ui.button(label='Modifier le nom',emoji='✏️',row=0)
     async def meta(self,i,button):
         b=self.own(i)
-        if b: await i.response.send_modal(Meta(self.base,self.uid,b))
-        else: await i.response.send_message('Build inaccessible.',ephemeral=True)
+        if b: await i18n.modal(i,Meta(self.base,self.uid,b))
+        else: await i18n.send(i,'Build inaccessible.',ephemeral=True)
     @discord.ui.button(label='Équipement et stratégie',emoji='🛡️',row=0)
     async def content(self,i,button):
         b=self.own(i)
-        if b: await i.response.send_modal(Content(self.base,self.uid,b))
-        else: await i.response.send_message('Build inaccessible.',ephemeral=True)
+        if b: await i18n.modal(i,Content(self.base,self.uid,b))
+        else: await i18n.send(i,'Build inaccessible.',ephemeral=True)
     @discord.ui.button(label='Publier',emoji='📚',style=discord.ButtonStyle.primary,row=1)
     async def publish(self,i,button):
         b=self.own(i)
-        if not b: return await i.response.send_message('Build inaccessible.',ephemeral=True)
+        if not b: return await i18n.send(i,'Build inaccessible.',ephemeral=True)
         if b['public']:
             data.visibility(self.base.db,i.guild_id,self.uid,self.bid,False)
             return await detail(self.base,i,self.bid,edit=True)
-        await i.response.send_message('Publier ce build pour tous les membres autorisés du serveur ? Tu pourras le rendre privé à tout moment. Les informations sont déclaratives.',view=Confirm(self.base,self.uid,self.bid,'publish'),ephemeral=True)
+        await i18n.send(i,'Publier ce build pour tous les membres autorisés du serveur ? Tu pourras le rendre privé à tout moment. Les informations sont déclaratives.',view=Confirm(self.base,self.uid,self.bid,'publish'),ephemeral=True)
     @discord.ui.button(label='Favoris',emoji='⭐',row=1)
     async def fav(self,i,button):
         try: data.toggle_favorite(self.base.db,i.guild_id,self.uid,self.bid)
-        except ValueError: return await i.response.send_message('Build inaccessible.',ephemeral=True)
+        except ValueError: return await i18n.send(i,'Build inaccessible.',ephemeral=True)
         await detail(self.base,i,self.bid,edit=True)
     @discord.ui.button(label='Supprimer',emoji='🗑️',style=discord.ButtonStyle.danger,row=1)
     async def delete(self,i,button):
-        if not self.own(i): return await i.response.send_message('Build inaccessible.',ephemeral=True)
-        await i.response.send_message('Supprimer définitivement ce build et ses favoris associés ?',view=Confirm(self.base,self.uid,self.bid,'delete'),ephemeral=True)
+        if not self.own(i): return await i18n.send(i,'Build inaccessible.',ephemeral=True)
+        await i18n.send(i,'Supprimer définitivement ce build et ses favoris associés ?',view=Confirm(self.base,self.uid,self.bid,'delete'),ephemeral=True)
     @discord.ui.button(label='Partager la référence',emoji='📤',row=2)
     async def share(self,i,button):
         b=data.get(self.base.db,i.guild_id,self.uid,self.bid)
         if not b or not b['public']:
-            return await i.response.send_message('Publie le build avant de partager sa référence.',ephemeral=True)
-        await i.response.send_message(f"Copie cette référence dans un salon approprié : **{text(b['title'],160)}** — build #{self.bid}. Pour le consulter, utilise `/build numero:{self.bid}`.",allowed_mentions=NONE,ephemeral=True)
+            return await i18n.send(i,'Publie le build avant de partager sa référence.',ephemeral=True)
+        await i18n.send(i,f"Copie cette référence dans un salon approprié : **{text(b['title'],160)}** — build #{self.bid}. Pour le consulter, utilise `/build numero:{self.bid}`.",allowed_mentions=NONE,ephemeral=True)
     @discord.ui.button(label='Bibliothèque',emoji='↩️',row=2)
     async def back(self,i,button): await send_library(self.base,i,edit=True)
 
@@ -176,9 +177,9 @@ class Library(discord.ui.View):
     @discord.ui.button(label='Favoris',emoji='⭐',row=1)
     async def favorites(self,i,button): await send_library(self.base,i,'favorites',edit=True)
     @discord.ui.button(label='Créer',emoji='➕',style=discord.ButtonStyle.success,row=1)
-    async def create(self,i,button): await i.response.send_modal(Meta(self.base,self.uid))
+    async def create(self,i,button): await i18n.modal(i,Meta(self.base,self.uid))
     @discord.ui.button(label='Recherche',emoji='🔎',row=2)
-    async def search(self,i,button): await i.response.send_modal(Search(self.base,self.uid,self.mode))
+    async def search(self,i,button): await i18n.modal(i,Search(self.base,self.uid,self.mode))
     @discord.ui.button(label='Précédent',row=2)
     async def prev(self,i,button): await send_library(self.base,i,self.mode,self.query,self.page-1,True)
     @discord.ui.button(label='Suivant',row=2)
@@ -194,8 +195,8 @@ async def send_library(base,i,mode='public',query='',page=0,edit=False):
         e.add_field(name=f'#{r[0]} · {text(r[1],160)}',value=f'{text(r[2],100)} • {text(r[3],100)} • {text(r[4],100)}'+(' • 🔒 Privé' if not r[5] else ''),inline=False)
     if not rows: e.add_field(name='Aucun résultat',value='Crée ton premier build ou change le filtre.',inline=False)
     kw={'embed':e,'view':Library(base,i.user.id,mode,query,page,last,rows),'allowed_mentions':NONE}
-    if edit: await i.response.edit_message(**kw)
-    else: await i.response.send_message(**kw,ephemeral=True)
+    if edit: await i18n.edit(i,**kw)
+    else: await i18n.send(i,**kw,ephemeral=True)
 
 
 def install(base):

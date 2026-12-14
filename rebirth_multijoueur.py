@@ -4,6 +4,7 @@ import logging
 import time
 
 import discord
+import rebirth_i18n as i18n
 from discord import app_commands
 from rebirth_community import resolve_channel
 import rebirth_multijoueur_data as data
@@ -75,9 +76,9 @@ async def send_center(base, interaction):
     """Portal and /multijoueur use the same presentation and access checks."""
     channel = destination(base, interaction.guild)
     if not can_read(channel, interaction.user):
-        return await interaction.response.send_message('Le salon des expéditions n’est pas accessible. Contacte le staff.', ephemeral=True)
-    await interaction.response.send_message(embed=render(base, interaction.guild, channel),
-        view=base.rebirth_center_view(), ephemeral=True, allowed_mentions=NONE)
+        return await i18n.send(interaction,'Le salon des expéditions n’est pas accessible. Contacte le staff.', ephemeral=True)
+    await i18n.send(interaction,embed=render(base, interaction.guild, channel),
+        view=base.rebirth_center_view(public=False), ephemeral=True, allowed_mentions=NONE)
 
 
 def install(base):
@@ -127,15 +128,16 @@ def install(base):
             log.exception('Centre multijoueur : tableau non actualisé ; aucune configuration modifiée.')
 
     class CenterView(discord.ui.View):
-        def __init__(self):
+        def __init__(self,public=True):
             super().__init__(timeout=None)
+            if public: i18n.add_public_buttons(base,self,"center")
 
         async def interaction_check(self, i):
             if not await tree.interaction_check(i):
                 return False
             ch = destination(base, i.guild)
             if not can_read(ch, i.user):
-                await i.response.send_message('Le salon des expéditions n’est pas accessible.', ephemeral=True)
+                await i18n.send(i,'Le salon des expéditions n’est pas accessible.', ephemeral=True)
                 return False
             return True
 
@@ -147,10 +149,10 @@ def install(base):
             else:
                 text = 'Ton statut public a été retiré.'
             if i.message and i.message.flags.ephemeral:
-                await i.response.edit_message(embed=render(base, i.guild, ch), view=CenterView(), allowed_mentions=NONE)
-                await i.followup.send(text, ephemeral=True)
+                await i18n.edit(i,embed=render(base, i.guild, ch), view=CenterView(public=not i.message.flags.ephemeral), allowed_mentions=NONE)
+                await i18n.followup(i,text, ephemeral=True)
             else:
-                await i.response.send_message(text, ephemeral=True)
+                await i18n.send(i,text, ephemeral=True)
             await refresh_safely(i.guild)
 
         @discord.ui.button(label='Disponible 2 h', emoji='🟢', style=discord.ButtonStyle.success, custom_id='wkc:multi:play')
@@ -182,13 +184,14 @@ def install(base):
             if ref and i.message and i.message.id == ref[1] and i.channel_id == ref[0]:
                 await i.response.defer(ephemeral=True, thinking=True)
                 await refresh_safely(i.guild)
-                await i.followup.send('Actualisation demandée.', ephemeral=True)
+                await i18n.followup(i,'Actualisation demandée.', ephemeral=True)
             else:
-                await i.response.edit_message(embed=render(base, i.guild, ch), view=CenterView(), allowed_mentions=NONE)
+                await i18n.edit(i,embed=render(base, i.guild, ch), view=CenterView(public=not i.message.flags.ephemeral), allowed_mentions=NONE)
 
     base.rebirth_refresh_center = refresh_safely
     base.rebirth_center_view = CenterView
     client.add_view(CenterView())
+    i18n.register_public("center",CenterView)
 
     @tree.command(name='multijoueur', description='Ouvrir le centre des disponibilités, de l’entraide et des expéditions')
     async def multijoueur(i: discord.Interaction):
@@ -199,12 +202,12 @@ def install(base):
     async def publier(i: discord.Interaction):
         ch = destination(base, i.guild)
         if not i.user.guild_permissions.manage_guild or not can_read(ch, i.user) or i.channel_id != ch.id:
-            return await i.response.send_message('Réservé au staff, dans le salon des sessions configuré.', ephemeral=True)
+            return await i18n.send(i,'Réservé au staff, dans le salon des sessions configuré.', ephemeral=True)
         if not ch.permissions_for(i.user).send_messages:
-            return await i.response.send_message('Tu ne peux pas publier dans ce salon.', ephemeral=True)
+            return await i18n.send(i,'Tu ne peux pas publier dans ce salon.', ephemeral=True)
         bot_perms = ch.permissions_for(i.guild.me)
         if not (bot_perms.view_channel and bot_perms.read_message_history and bot_perms.send_messages and bot_perms.embed_links):
-            return await i.response.send_message('Le bot ne dispose pas des accès nécessaires. Aucun droit modifié.', ephemeral=True)
+            return await i18n.send(i,'Le bot ne dispose pas des accès nécessaires. Aucun droit modifié.', ephemeral=True)
         await i.response.defer(ephemeral=True, thinking=True)
         try:
             async with lock:
@@ -215,10 +218,10 @@ def install(base):
                     data.save_board(db, i.guild.id, ch.id, msg.id)
                 else:
                     await msg.edit(embed=embed, view=CenterView(), allowed_mentions=NONE)
-            await i.followup.send(f'Tableau disponible : {msg.jump_url}\nTu peux l’épingler manuellement.', ephemeral=True, allowed_mentions=NONE)
+            await i18n.followup(i,f'Tableau disponible : {msg.jump_url}\nTu peux l’épingler manuellement.', ephemeral=True, allowed_mentions=NONE)
         except Exception:
             log.exception('Publication du Centre multijoueur impossible')
-            await i.followup.send('Publication impossible. Consulte les logs Railway ; aucune permission n’a été modifiée.', ephemeral=True)
+            await i18n.followup(i,'Publication impossible. Consulte les logs Railway ; aucune permission n’a été modifiée.', ephemeral=True)
 
     async def worker():
         while not client.is_closed():

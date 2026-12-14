@@ -27,6 +27,7 @@ if actual!=expected.resolve():
     legacy.db.close()
     raise SystemExit(f'V3 : le bot V2.8 ouvre {actual}, et non {expected}. Corriger le chemin SQLite avant de continuer.')
 migrate(legacy.db)
+import rebirth_i18n as i18n
 from rebirth_v3_ui import install
 from rebirth_notifications import install as install_notifications
 import asyncio
@@ -57,11 +58,18 @@ deliver_updates = None
 async def setup_v3():
     global deliver_updates, expiration_worker, center_worker
     await original_setup()
+    i18n.configure(legacy)
     expiration_worker = install(legacy)
     center_worker = install_center(legacy)
     deliver_updates = install_notifications(legacy)
     install_sync_command(legacy, reaction_lock)
     install_tutoriels(legacy)
+    i18n.install_retrofit(legacy)
+    i18n.install_legacy_views(legacy)
+    # Localize legacy command replies without replacing bot.py or the Railway storage path.
+    async def localized_reply(i,t,private=True):
+        return await i18n.send(i,t[:1900],ephemeral=private,allowed_mentions=legacy.discord.AllowedMentions.none())
+    legacy.reply=localized_reply
 async def ready_v3():
     global notification_task, expiration_task, reaction_sync_done, center_task
     await original_ready()

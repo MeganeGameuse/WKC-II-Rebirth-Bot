@@ -2,6 +2,7 @@
 import os
 import logging
 import discord
+import rebirth_i18n as i18n
 
 log = logging.getLogger(__name__)
 
@@ -55,7 +56,11 @@ async def welcome(base, member):
         log.warning('Salon de bienvenue absent ou ambigu ; aucun salon créé.')
         return
     view = links(base, member.guild, member, [('reglement-rules','📜 Règlement'),('choisir-ses-roles','🎭 Mes rôles')])
-    kwargs = {'view': view} if view else {}
+    # URL-only buttons have no callbacks; language buttons are persistent.
+    if view is None: view=discord.ui.View(timeout=None)
+    view.timeout=None
+    i18n.add_public_buttons(base,view,"welcome")
+    kwargs={"view":view}
     try:
         await ch.send(content=member.mention, embed=welcome_embed(member),
                       allowed_mentions=discord.AllowedMentions(users=[member], roles=False, everyone=False), **kwargs)

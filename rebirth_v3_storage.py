@@ -52,7 +52,7 @@ def parse_departure(text, tz_name, now=None):
     """Accept immediate, local clock, today/tomorrow, absolute date or Discord timestamp."""
     text = text.strip().casefold()
     now = time.time() if now is None else now
-    if text in ('maintenant', 'now', 'immédiat', 'immediat'):
+    if text in ('maintenant', 'now', 'immédiat', 'immediat', 'immediately', '今すぐ'):
         return int(now)
     try:
         if re.fullmatch(r'<t:[0-9]{1,12}(?::[tTdDfFR])?>', text, re.IGNORECASE):
@@ -61,9 +61,9 @@ def parse_departure(text, tz_name, now=None):
             zone = ZoneInfo(tz_name or 'Europe/Paris')
             current = datetime.fromtimestamp(now, zone)
             clock = r'([0-9]{1,2})\s*[:h]\s*([0-9]{2})'
-            m = re.fullmatch(r"(?:(aujourd'hui|aujourd’hui|demain)\s+)?" + clock, text)
+            m = re.fullmatch(r"(?:(aujourd'hui|aujourd’hui|demain|today|tomorrow|今日|明日)\s*)?" + clock, text)
             if m:
-                day = current.date() + timedelta(days=int(m[1] == 'demain'))
+                day = current.date() + timedelta(days=int(m[1] in ('demain','tomorrow','明日')))
                 local = datetime.combine(day, datetime.min.time()).replace(hour=int(m[2]), minute=int(m[3]))
             else:
                 m = re.fullmatch(r'([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4})\s+' + clock, text)

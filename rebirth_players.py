@@ -4,8 +4,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import discord
+import rebirth_i18n as i18n
 from discord import app_commands
 from rebirth_v3_storage import backup
+from rebirth_langues_data import migrate_preferences, preferred
 
 MAX_IMAGE = 2 * 1024 * 1024
 REGIONS = ('FR','US','JP')
@@ -20,6 +22,7 @@ def migrate(db):
           avatar BLOB, avatar_ext TEXT)''')
         db.execute('''CREATE TRIGGER IF NOT EXISTS rebirth_player_cleanup AFTER DELETE ON profiles
           BEGIN DELETE FROM rebirth_player_extra WHERE uid=OLD.uid; END''')
+    migrate_preferences(db)
 
 def extra(db, uid):
     row = db.execute('SELECT secondary,reincarnations,game_version,biography,timezone,language,private,avatar,avatar_ext FROM rebirth_player_extra WHERE uid=?',(uid,)).fetchone()
@@ -35,8 +38,8 @@ def update_details(db,uid,secondary,reincarnations,version,bio):
 
 def update_preferences(db,uid,tz,language,hidden):
     with db:
-        db.execute('''INSERT INTO rebirth_player_extra(uid,timezone,language,private) VALUES(?,?,?,?)
-        ON CONFLICT(uid) DO UPDATE SET timezone=excluded.timezone,language=excluded.language,private=excluded.private''',(uid,tz,language,int(hidden)))
+        db.execute('''INSERT INTO rebirth_player_extra(uid,timezone,language,private,language_explicit) VALUES(?,?,?,?,1)
+        ON CONFLICT(uid) DO UPDATE SET timezone=excluded.timezone,language=excluded.language,private=excluded.private,language_explicit=1''',(uid,tz,language,int(hidden)))
 
 def image_type(data):
     if len(data)>MAX_IMAGE: return None
@@ -60,6 +63,8 @@ def profile_kwargs(db, member, embed, viewer_id):
         if value is not None and value!='': embed.add_field(name=name,value=discord.utils.escape_markdown(str(value))[:1024],inline=True)
     if x[3]: embed.add_field(name='📜 Présentation',value=discord.utils.escape_markdown(x[3])[:1000],inline=False)
     if viewer_id==member.id and x[6]: embed.add_field(name='🔒 Confidentialité',value='Profil privé, absent de l’annuaire.',inline=False)
+    from rebirth_distinctions import add_profile_badges
+    add_profile_badges(db,member,embed,viewer_id)
     if x[7] and x[8] in ('png','jpg','webp'):
         name='avatar.'+x[8]; embed.set_thumbnail(url='attachment://'+name)
         return {'embed':embed,'file':discord.File(io.BytesIO(x[7]),filename=name)}
@@ -72,7 +77,7 @@ def install(base, card, profile, profile_card, ProfileView):
     def exists(uid): return profile(uid) is not None
     async def require_profile(i):
         if exists(i.user.id): return True
-        await i.response.send_message('Crée d’abord ta fiche avec /profil.',ephemeral=True); return False
+        await i18n.send(i,'Crée d’abord ta fiche avec /profil.',ephemeral=True); return False
     class Details(discord.ui.Modal,title='⚔️ Informations du personnage'):
         def __init__(self,uid):
             super().__init__(timeout=300); self.uid=uid; x=extra(db,uid)
@@ -86,49 +91,53 @@ def install(base, card, profile, profile_card, ProfileView):
             try:
                 n=int(self.reinc.value) if self.reinc.value.strip() else None
                 if n is not None and not 0<=n<=999: raise ValueError
-            except ValueError: return await i.response.send_message('Entre un nombre entier positif ou laisse vide.',ephemeral=True)
+            except ValueError: return await i18n.send(i,'Entre un nombre entier positif ou laisse vide.',ephemeral=True)
             update_details(db,self.uid,self.weapon.value.strip(),n,self.version.value.strip(),self.bio.value.strip())
-            await i.response.send_message('Informations enregistrées.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+            await i18n.send(i,'Informations enregistrées.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     class Preferences(discord.ui.Modal,title='⚙️ Préférences personnelles'):
-        def __init__(self,uid):
+        def __init__(self,uid,language=None):
             super().__init__(timeout=300); self.uid=uid; x=extra(db,uid)
             self.tz=discord.ui.TextInput(label='Fuseau horaire (ex. Europe/Paris)',required=False,max_length=60,default=x[4] or None)
-            self.lang=discord.ui.TextInput(label='Langue souhaitée : FR, US ou JP',max_length=2,default=x[5])
+            self.lang=discord.ui.TextInput(label='Langue souhaitée : FR, US ou JP',max_length=2,default=language or x[5])
             self.visibility=discord.ui.TextInput(label='Visibilité : public ou prive',max_length=6,default='prive' if x[6] else 'public')
             for field in (self.tz,self.lang,self.visibility): self.add_item(field)
         async def on_submit(self,i):
             if i.user.id!=self.uid or not await allowed(i) or not await require_profile(i): return
             lang=self.lang.value.strip().upper(); vis=self.visibility.value.strip().lower().replace('é','e')
-            if lang not in REGIONS or vis not in ('public','prive'): return await i.response.send_message('Langue : FR, US ou JP ; visibilité : public ou prive.',ephemeral=True)
+            if lang not in REGIONS or vis not in ('public','prive'): return await i18n.send(i,'Langue : FR, US ou JP ; visibilité : public ou prive.',ephemeral=True)
             tz=self.tz.value.strip()
             if tz:
                 try: ZoneInfo(tz)
-                except (KeyError,ValueError): return await i.response.send_message('Fuseau invalide. Exemples : Europe/Paris, America/New_York, Asia/Tokyo.',ephemeral=True)
+                except (KeyError,ValueError): return await i18n.send(i,'Fuseau invalide. Exemples : Europe/Paris, America/New_York, Asia/Tokyo.',ephemeral=True)
             update_preferences(db,self.uid,tz,lang,vis=='prive')
-            await i.response.send_message('Préférences enregistrées. La langue est mémorisée ; les interfaces restent en français pour le moment. Aucun rôle Discord n’a changé.',ephemeral=True)
+            await i18n.send(i,'Préférences enregistrées. Ta langue est utilisée pour la lecture des posts multilingues. Aucun rôle Discord n’a changé.',ephemeral=True)
     def dashboard(member):
         e=card('⚜️ Mon espace aventurier','Retrouve tes outils dans le menu déroulant.',0x203C61)
         e.set_thumbnail(url=member.display_avatar.url)
         e.add_field(name='👤 Personnage',value='Fiche, armes, version, avatar et présentation',inline=False)
         e.add_field(name='⚔️ Aventures',value='Mes sessions et inscriptions',inline=False)
         e.add_field(name='🗡️ Mes builds',value='Créations et favoris dans les Archives royales',inline=False)
+        e.add_field(name='🏆 Mes distinctions',value='Récompenses et progression communautaire',inline=False)
         e.add_field(name='⚙️ Préférences',value='Visibilité, langue souhaitée, fuseau et MP',inline=False)
         return e
     class Personal(discord.ui.View):
         def __init__(self,uid): super().__init__(timeout=300); self.uid=uid
         async def interaction_check(self,i): return i.user.id==self.uid and await allowed(i)
-        @discord.ui.select(placeholder='Choisir une rubrique',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Ma fiche','profile','👤'),('Informations avancées','details','⚔️'),('Mon avatar','avatar','📸'),('Mes expéditions','sessions','📜'),('Mes builds','builds','🗡️'),('Mes favoris','favorites','⭐'),('Mes préférences','preferences','⚙️'),('Mes notifications','notifications','✉️')]])
+        @discord.ui.select(placeholder='Choisir une rubrique',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Ma fiche','profile','👤'),('Informations avancées','details','⚔️'),('Mon avatar','avatar','📸'),('Mes expéditions','sessions','📜'),('Mes builds','builds','🗡️'),('Mes favoris','favorites','⭐'),('Mes distinctions','awards','🏆'),('Mes préférences','preferences','⚙️'),('Mes notifications','notifications','✉️')]])
         async def select(self,i,menu):
             val=menu.values[0]
             if val in ('builds','favorites'):
                 from rebirth_builds import send_library
                 return await send_library(base,i,'mine' if val=='builds' else 'favorites')
-            if val=='profile': return await i.response.send_message(**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
+            if val=='awards':
+                from rebirth_distinctions import send_awards
+                return await send_awards(base,i)
+            if val=='profile': return await i18n.send(i,**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),view=ProfileView(),ephemeral=True)
             if val=='details' or val=='preferences':
                 if not await require_profile(i): return
-                return await i.response.send_modal(Details(self.uid) if val=='details' else Preferences(self.uid))
-            if val=='avatar': return await i.response.send_message('Utilise `/avatar` avec une capture PNG, JPG ou WebP de 2 Mo maximum. `/avatar retirer:True` la supprime.',ephemeral=True)
-            if val=='notifications': return await i.response.send_message('Utilise `/notifications` pour gérer tes MP et `/guide` pour demander le guide.',ephemeral=True)
+                return await i18n.modal(i,Details(self.uid) if val=='details' else Preferences(self.uid,preferred(db,self.uid,[r.id for r in i.user.roles],i.locale)))
+            if val=='avatar': return await i18n.send(i,'Utilise `/avatar` avec une capture PNG, JPG ou WebP de 2 Mo maximum. `/avatar retirer:True` la supprime.',ephemeral=True)
+            if val=='notifications': return await i18n.send(i,'Utilise `/notifications` pour gérer tes MP et `/guide` pour demander le guide.',ephemeral=True)
             rows=db.execute('''SELECT DISTINCT s.id,s.activity,s.horaire,s.closed FROM sessions s LEFT JOIN members m ON s.id=m.sid WHERE s.owner=? OR m.uid=? ORDER BY s.id DESC LIMIT 10''',(self.uid,self.uid)).fetchall()
             e=card('📜 Mes expéditions','Les dix dernières sessions auxquelles tu es inscrit ou que tu organises.',0x203C61)
             for sid,activity,horaire,closed in rows:
@@ -137,28 +146,28 @@ def install(base, card, profile, profile_card, ProfileView):
                 if chans and not any((ch:=i.guild.get_channel(cid)) and ch.permissions_for(i.user).view_channel for cid, in chans): continue
                 e.add_field(name=f'#{sid} · {discord.utils.escape_markdown(activity)[:180]}',value=f'{discord.utils.escape_markdown(horaire)[:100]} · '+('Fermée' if closed else 'Ouverte'),inline=False)
             if not e.fields: e.add_field(name='Aucune expédition accessible',value='Utilise /groupe pour en créer une.',inline=False)
-            await i.response.send_message(embed=e,ephemeral=True)
+            await i18n.send(i,embed=e,ephemeral=True)
     @tree.command(name='moi',description='Ouvrir mon espace personnel GeoNet')
-    async def moi(i:discord.Interaction): await i.response.send_message(embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
+    async def moi(i:discord.Interaction): await i18n.send(i,embed=dashboard(i.user),view=Personal(i.user.id),ephemeral=True)
     @tree.command(name='avatar',description='Ajouter ou retirer une capture de mon personnage')
     async def avatar(i:discord.Interaction, image:discord.Attachment=None, retirer:bool=False):
         if not await require_profile(i): return
-        if (image is None)==(not retirer): return await i.response.send_message('Choisis une image OU retirer:True.',ephemeral=True)
+        if (image is None)==(not retirer): return await i18n.send(i,'Choisis une image OU retirer:True.',ephemeral=True)
         if retirer:
-            set_avatar(db,i.user.id,None,None); return await i.response.send_message('Capture retirée.',ephemeral=True)
-        if image.size>MAX_IMAGE: return await i.response.send_message('Image trop volumineuse (2 Mo maximum).',ephemeral=True)
+            set_avatar(db,i.user.id,None,None); return await i18n.send(i,'Capture retirée.',ephemeral=True)
+        if image.size>MAX_IMAGE: return await i18n.send(i,'Image trop volumineuse (2 Mo maximum).',ephemeral=True)
         await i.response.defer(ephemeral=True)
         try: data=await image.read()
-        except discord.HTTPException: return await i.followup.send('Téléchargement de la capture impossible.',ephemeral=True)
+        except discord.HTTPException: return await i18n.followup(i,'Téléchargement de la capture impossible.',ephemeral=True)
         ext=image_type(data)
-        if not ext: return await i.followup.send('Fichier non reconnu : PNG, JPG ou WebP uniquement.',ephemeral=True)
-        if not exists(i.user.id): return await i.followup.send('Ton profil n’existe plus.',ephemeral=True)
+        if not ext: return await i18n.followup(i,'Fichier non reconnu : PNG, JPG ou WebP uniquement.',ephemeral=True)
+        if not exists(i.user.id): return await i18n.followup(i,'Ton profil n’existe plus.',ephemeral=True)
         set_avatar(db,i.user.id,data,ext)
-        await i.followup.send('Capture enregistrée.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
+        await i18n.followup(i,'Capture enregistrée.',**profile_kwargs(db,i.user,profile_card(i.user),i.user.id),ephemeral=True)
     @tree.command(name='audit',description='Gestion serveur : contrôler les rôles sans rien modifier')
     @app_commands.default_permissions(manage_guild=True)
     async def audit(i:discord.Interaction):
-        if not i.user.guild_permissions.manage_guild: return await i.response.send_message('Réservé à la gestion du serveur.',ephemeral=True)
+        if not i.user.guild_permissions.manage_guild: return await i18n.send(i,'Réservé à la gestion du serveur.',ephemeral=True)
         await i.response.defer(ephemeral=True)
         g=i.guild; roles=await g.fetch_roles(); byname={}
         for r in roles: byname.setdefault(r.name,[]).append(r)
@@ -187,16 +196,16 @@ def install(base, card, profile, profile_card, ProfileView):
         e.add_field(name='Rôles et panneaux',value=('\n'.join(issues)[:1000] or 'Aucun écart détecté sur ces contrôles.'),inline=False)
         e.add_field(name='Permissions des salons',value='Utilise /export pour comparer les droits réels et identifier les personnalisations. Aucun droit n’est modifié.',inline=False)
         if len('\n'.join(issues))>1000: e.add_field(name='Rapport',value='Liste abrégée ; /export donne la configuration complète.',inline=False)
-        await i.followup.send(embed=e,ephemeral=True)
+        await i18n.followup(i,embed=e,ephemeral=True)
     @tree.command(name='backup',description='Gestion serveur : sauvegarder SQLite sur le volume persistant')
     @app_commands.default_permissions(manage_guild=True)
     async def sauvegarde(i:discord.Interaction):
-        if not i.user.guild_permissions.manage_guild: return await i.response.send_message('Réservé à la gestion du serveur.',ephemeral=True)
+        if not i.user.guild_permissions.manage_guild: return await i18n.send(i,'Réservé à la gestion du serveur.',ephemeral=True)
         await i.response.defer(ephemeral=True)
         import asyncio
         try:
             path=Path(db.execute('PRAGMA database_list').fetchone()[2]); saved=await asyncio.to_thread(backup,path)
         except Exception:
-            return await i.followup.send('Sauvegarde impossible ; consulte les logs et le volume Railway.',ephemeral=True)
-        await i.followup.send(f'Sauvegarde manuelle conservée sur le volume : `{saved.name}`. Aucun fichier privé envoyé sur Discord.',ephemeral=True)
+            return await i18n.followup(i,'Sauvegarde impossible ; consulte les logs et le volume Railway.',ephemeral=True)
+        await i18n.followup(i,f'Sauvegarde manuelle conservée sur le volume : `{saved.name}`. Aucun fichier privé envoyé sur Discord.',ephemeral=True)
     return Details, Preferences, Personal, dashboard
