@@ -471,3 +471,9 @@ Langues déjà présentes.	Language controls already present.	言語ボタンは
 Discord a refusé la mise à jour.	Discord refused the update.	Discordが更新を拒否しました。
 Boutons de langue ajoutés. Message et commentaires conservés.	Language buttons added. Message and comments preserved.	言語ボタンを追加しました。投稿とコメントは保持されています。
 Interface non reconnue. Aucune modification. Pour un post statique, utilise /traductions_post.	Unrecognized interface. No changes. For a static post, use /traductions_post.	未対応の画面です。変更はありません。固定投稿は /traductions_post を使用してください。
+Recherche les monstres et objets de Balastor en FR, EN ou JP.	Search Balastor monsters and items in French, English or Japanese.	Balastorのモンスターやアイテムを仏語・英語・日本語で検索できます。
+Consulte les butins référencés et les PV de base par niveau.	View referenced drops and base HP by level.	ドロップ参照とレベル別の基礎HPを確認できます。
+Recherche un objet et ses sources référencées.	Find an item and its referenced sources.	アイテムと参照されている入手候補を検索できます。
+Retrouve les monstres associés à un matériau, sans taux de drop supposé.	Find monsters associated with a material, without assumed drop rates.	素材に関連するモンスターを検索できます。未確認のドロップ確率は表示しません。
+L’Encyclopédie royale est ouverte : recherche multilingue dans le premier lot de Balastor, fiches monstres, PV de base et sources de butin. Les taux de drop et les conditions d’apparition restent à confirmer. Les identifiants techniques sont masqués dans les fiches.	The Royal Encyclopedia is open: multilingual search in the first Balastor dataset, monster entries, base HP and drop references. Drop rates and spawn conditions remain unconfirmed. Technical IDs are hidden in the entries.	王立百科事典が利用可能です。Balastorの初回データを多言語で検索し、モンスター情報、基礎HP、ドロップ参照を確認できます。ドロップ確率と出現条件は未確認です。内部IDは非表示です。
+📖 Encyclopédie royale	📖 Royal Encyclopedia	📖 王立百科事典

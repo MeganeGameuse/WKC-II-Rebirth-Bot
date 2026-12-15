@@ -61,7 +61,7 @@ SYSTEM_VALUES={
  '👤 Personnage','⚔️ Aventures','🗡️ Mes builds','🏆 Mes distinctions','⚙️ Préférences','📜 Registre royal','⚔️ Tableau des quêtes','🔥 Rebirth','Avancement','ℹ️ Calcul',
  'Guide','✍️ Auteur',
 }
-GUIDE_FIELDS={'👤 Personnage et navigation','⚔️ Expéditions GeoNet','🗡️ Bibliothèque de builds','🏰 Communauté et projet','✉️ Guide et notifications','Autres commandes','🆕 Nouvelles commandes','🔧 Commandes modifiées'}
+GUIDE_FIELDS={'👤 Personnage et navigation','⚔️ Expéditions GeoNet','🗡️ Bibliothèque de builds','🏰 Communauté et projet','✉️ Guide et notifications','Autres commandes','📖 Encyclopédie royale','🆕 Nouvelles commandes','🔧 Commandes modifiées'}
 
 
 def badge_line(s,lang):
@@ -124,6 +124,7 @@ def embed_copy(embed,lang):
             state,proof=val[2:].split('**\n',1)
             f['value']='**'+tr(state,lang)+'**\n'+proof
         if name in GUIDE_FIELDS:
+            val=tr(val,lang)
             lines=[]
             for line in val.split('\n'):
                 m=re.fullmatch(r'(\*\*/[a-z_]+\*\* — )(.*)',line)

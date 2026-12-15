@@ -16,6 +16,45 @@ TEXT={
 
 def tx(lang): return TEXT.get(lang,TEXT['FR'])
 
+# Player-facing labels. Internal identifiers remain in select values and the database.
+DISPLAY = {
+ 'FR': dict(kinds=('Monstre','Objet','Zone'), zone='Plaine de Balastor', version='BLUS30784 1.01 / BCJS30042 1.15 — données comparées identiques pour ce lot.', scenario='Scénario', local='Carte (conditions à confirmer)', partial='certains groupes', hp='PV de base', covered='Niveaux couverts par les profils', variants='Selon le profil', caveat='PV de profil : le niveau réel de rencontre peut différer.', drops='Butins référencés', sources='Sources référencées', unknown='Taux et quantités de butin non confirmés.', missing='Aucun PV disponible à ce niveau.'),
+ 'US': dict(kinds=('Monster','Item','Area'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — matching data for this dataset.', scenario='Scenario', local='Map (activation unconfirmed)', partial='some groups', hp='Base HP', covered='Levels covered by profiles', variants='Depending on profile', caveat='Profile HP: actual encounter level may differ.', drops='Referenced drops', sources='Referenced sources', unknown='Drop rates and quantities are unconfirmed.', missing='No HP data at this level.'),
+ 'JP': dict(kinds=('モンスター','アイテム','エリア'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — このデータセットの比較結果は一致。', scenario='シナリオ', local='マップ（出現条件未確認）', partial='一部のグループ', hp='基礎HP', covered='プロファイルの収録レベル', variants='プロファイルによる', caveat='プロファイルのHP：実際の出現レベルとは異なる場合があります。', drops='ドロップ参照', sources='参照されている入手候補', unknown='ドロップ確率・個数は未確認です。', missing='このレベルのHPデータはありません。'),
+}
+
+def display(lang): return DISPLAY.get(lang, DISPLAY['FR'])
+
+def display_name(row,lang):
+    value=display(lang)['zone'] if row['kind']=='zone' else name(row,lang)
+    return value[:1].upper()+value[1:]
+
+def category(row,lang): return display(lang)['kinds'][('monster','item','zone').index(row['kind'])]
+
+def context_label(context, count, total, lang):
+    d=display(lang)
+    return d['scenario' if context=='scenario' else 'local'] + (f" ({d['partial']})" if count<total else '')
+
+def drop_contexts(groups, tables, lang):
+    labels=[]
+    for context in ('scenario','local'):
+        relevant=[g for g in groups if g['context']==context]
+        count=sum(g['table_id'] in tables for g in relevant)
+        if count: labels.append(context_label(context,count,len(relevant),lang))
+    return ' / '.join(labels)
+
+def hp_text(hp,level,lang):
+    d=display(lang)
+    if level is not None:
+        values=sorted({x['base_hp'] for x in hp})
+        if not values: return d['missing']
+        return (d['variants']+' : ' if len(values)>1 else '')+' / '.join(str(v) for v in values)
+    ranges={}
+    for x in hp: ranges.setdefault(x['profile_id'],[]).append(x['level'])
+    # Distinct coverage only; never imply that two identical ranges are distinct encounter levels.
+    return ' / '.join(f'{a}–{b}' for a,b in sorted({(min(v),max(v)) for v in ranges.values()})) or d['missing']
+
+
 def esc(s): return discord.utils.escape_markdown(str(s))
 
 def embed(title,desc,lang):
@@ -53,7 +92,7 @@ class EncyclopediaView(discord.ui.View):
     def select_entries(self,rows):
         t=tx(self.lang)
         if not rows:return
-        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=name(r,self.lang)[:100],value=r['id'],description=r['id'][:100],emoji={'monster':'🐉','item':'💎','zone':'🗺️'}[r['kind']]) for r in rows])
+        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️'}[r['kind']]) for r in rows])
         async def chosen(i): await self.switch(i,mode='detail',key=s.values[0],page=0,level=self.level if self.mode=='results' else None)
         s.callback=chosen;self.add_item(s)
 
@@ -66,15 +105,15 @@ class EncyclopediaView(discord.ui.View):
         return chunk,f'{self.page+1}/{max(1,(len(rows)+14)//15)}'
 
     def render(self):
-        t=tx(self.lang)
+        t=tx(self.lang);d=display(self.lang)
         async def home(i): await self.switch(i,mode='home',key=None,level=None,page=0,query='',kind=None)
         self.btn(t[22],home,row=3)
         for code,flag in [('FR','🇫🇷'),('US','🇺🇸'),('JP','🇯🇵'),('auto','🌐')]:
             async def lng(i,code=code):await self.switch(i,lang=language_for(self.base,i) if code=='auto' else code)
             self.btn(t[23] if code=='auto' else code,lng,row=3,emoji=flag)
         if self.mode=='home':
-            st=DB.stats();e=embed('📖 '+t[0],t[7]+'\n'+t[29],self.lang)
-            e.add_field(name=t[8],value=f"`f02` • {st['monsters']} {t[1]} • {st['items']} {t[2]}",inline=False)
+            st=DB.stats();e=embed('📖 '+t[0],d['version']+'\n'+t[29],self.lang)
+            e.add_field(name=d['zone'],value=f"{st['monsters']} {t[1]} • {st['items']} {t[2]}",inline=False)
             e.add_field(name=t[4],value='`/encyclopedie nom:` • `/monstre nom: niveau:` • `/objet nom:` • `/materiau nom:`',inline=False)
             for k,label,emoji in [('monster',t[1],'🐉'),('item',t[2],'💎'),('zone',t[3],'🗺️')]:
                 async def show(i,k=k):await self.switch(i,mode='results',kind=k,query='',page=0)
@@ -82,31 +121,39 @@ class EncyclopediaView(discord.ui.View):
             return e
         if self.mode=='results':
             rows=DB.search(self.query,self.kind,limit=1000);chunk,pages=self.paginate(rows)
-            e=embed('🔎 '+t[27],t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(name(r,self.lang))+' `'+r['id']+'`' for r in chunk),self.lang)
+            e=embed('🔎 '+t[27],t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
             return e
         r=DB.entity(self.key)
         if not r:return embed(t[0],t[5],self.lang)
         if r['kind']=='zone':
             rows=DB.search('', 'monster',limit=1000);self.select_entries(rows)
-            e=embed('🗺️ '+t[8],t[7]+'\n'+t[6],self.lang)
-            e.add_field(name=t[1],value='\n'.join(esc(name(x,self.lang)) for x in rows),inline=False);return e
+            e=embed('🗺️ '+d['zone'],d['version'],self.lang)
+            e.add_field(name=t[1],value='\n'.join(esc(display_name(x,self.lang)) for x in rows),inline=False);return e
         if r['kind']=='monster':
             g=DB.groups(r['id']);hp=DB.hp(r['id'],self.level);items=DB.monster_items(r['id']);unique={x['id']:x for x in items}
-            chunk,pages=self.paginate(list(unique.values()));e=embed('🐉 '+name(r,self.lang),f"`{r['id']}` • {t[8]} (`f02`)\n{t[7]}",self.lang)
-            e.add_field(name=t[9],value=str(sum(x['context']=='scenario' for x in g)));e.add_field(name=t[10],value=str(sum(x['context']=='local' for x in g)))
+            chunk,pages=self.paginate(list(unique.values()))
+            e=embed('🐉 '+display_name(r,self.lang),f"🗺️ {d['zone']}\n{d['version']}",self.lang)
             if self.level is not None:
-                val='\n'.join(f"`{x['profile_id']}`: {x['base_hp']}" for x in hp) or t[17];label=f'{t[11]} — {t[12]} {self.level}'
+                label=f"❤️ {d['hp']} — {t[12]} {self.level}"
             else:
-                ranges={}
-                for x in hp:ranges.setdefault(x['profile_id'],[]).append(x['level'])
-                val='\n'.join(f'`{p}`: {min(v)}–{max(v)}' for p,v in ranges.items());label=t[24]
-            e.add_field(name=label,value=(val+'\n'+t[25])[:1024],inline=False)
-            e.add_field(name=f'{t[13]} ({len(unique)}) • {pages}',value=('\n'.join(esc(name(x,self.lang))+' — '+', '.join(z['table_id'] for z in items if z['id']==x['id']) for x in chunk) or t[5])[:1024],inline=False)
-            e.add_field(name='ℹ️',value=t[18],inline=False);return e
+                label='❤️ '+d['covered']
+            e.add_field(name=label,value=(hp_text(hp,self.level,self.lang)+'\n'+d['caveat'])[:1024],inline=False)
+            lines=[]
+            for x in chunk:
+                tables={z['table_id'] for z in items if z['id']==x['id']}
+                context=drop_contexts(g,tables,self.lang)
+                lines.append('• '+esc(display_name(x,self.lang))+(' — '+context if context else ''))
+            e.add_field(name=f"💎 {d['drops']} ({len(unique)}) • {pages}",value=('\n'.join(lines) or t[5])[:1024],inline=False)
+            e.add_field(name='ℹ️',value=d['unknown'],inline=False);return e
         sources=DB.item_sources(r['id']);self.select_entries(list({x['id']:x for x in sources}.values()))
-        e=embed('💎 '+name(r,self.lang),f"`{r['id']}` • {t[8]} (`f02`)\n{t[7]}",self.lang)
-        e.add_field(name=t[14],value=('\n'.join(f"• {esc(name(x,self.lang))} — `{x['table_id']}` — {t[15] if x['context']=='scenario' else t[16]}" for x in sources) or t[5])[:1024],inline=False)
-        e.add_field(name='ℹ️',value=t[18]+'\n'+t[6],inline=False);return e
+        e=embed('💎 '+display_name(r,self.lang),f"🗺️ {d['zone']}\n{d['version']}",self.lang)
+        lines=[]
+        for monster in {x['id']:x for x in sources}.values():
+            tables={x['table_id'] for x in sources if x['id']==monster['id']}
+            context=drop_contexts(DB.groups(monster['id']),tables,self.lang)
+            lines.append('• '+esc(display_name(monster,self.lang))+' — '+context)
+        e.add_field(name='🐉 '+d['sources'],value=('\n'.join(lines) or t[5])[:1024],inline=False)
+        e.add_field(name='ℹ️',value=d['unknown'],inline=False);return e
 
 
 async def send_encyclopedia(base,i,query='',kind=None,level=None):
@@ -127,7 +174,7 @@ def install(base):
             if i.guild_id!=base.GID or not (i.user.guild_permissions.manage_guild or base.has_any(i.user,[base.MEMBER]+base.MOD+base.PROJECT+[base.ORDER[7]])):return []
             try:
                 lang=language_for(base,i)
-                return [app_commands.Choice(name=(name(r,lang)+' • '+r['id'])[:100],value=r['id']) for r in DB.search(current,kind,25)]
+                return [app_commands.Choice(name=(display_name(r,lang)+' • '+category(r,lang))[:100],value=r['id']) for r in DB.search(current,kind,25)]
             except (sqlite3.Error,OSError):return []
         return complete
     @app_commands.command(name='encyclopedie',description='Encyclopédie royale : rechercher par nom / Search / 検索')

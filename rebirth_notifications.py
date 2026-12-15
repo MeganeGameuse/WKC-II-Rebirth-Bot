@@ -35,9 +35,13 @@ CATALOG = {
     'supprimer_profil': 'Supprime ton profil joueur de l’annuaire.',
     'guide': 'Demande un exemplaire de ce guide en message privé, sans abonnement automatique.',
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
+    'encyclopedie': 'Recherche les monstres et objets de Balastor en FR, EN ou JP.',
+    'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
+    'objet': 'Recherche un objet et ses sources référencées.',
+    'materiau': 'Retrouve les monstres associés à un matériau, sans taux de drop supposé.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = ('Le registre royal des distinctions est ouvert. Retrouve tes récompenses et ta progression avec /distinctions ; les fiches RPG visibles affichent aussi les distinctions. Aucun rôle Discord supplémentaire.')
+RELEASE_NOTES = 'L’Encyclopédie royale est ouverte : recherche multilingue dans le premier lot de Balastor, fiches monstres, PV de base et sources de butin. Les taux de drop et les conditions d’apparition restent à confirmer. Les identifiants techniques sont masqués dans les fiches.'
 
 
 def migrate(db):
@@ -114,6 +118,7 @@ def guide_embed(base,member):
     groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
             ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
+            ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
     seen=set()
@@ -144,6 +149,8 @@ def updates_embed(before,after):
                 e.add_field(name=name,value=buf,inline=False); buf=''
             buf+=(('\n' if buf else '')+line)
         if buf: e.add_field(name=name,value=buf,inline=False)
+    if any(n in after and before.get(n)!=after[n] for n in ('encyclopedie','monstre','objet','materiau')):
+        e.add_field(name='📖 Encyclopédie royale',value=RELEASE_NOTES,inline=False)
     e.set_footer(text='⚜️ Rebirth • /guide pour le guide complet')
     return e
 
@@ -203,6 +210,7 @@ def install(base):
         commands=catalogue(base); key=fingerprint(commands)
         # Only members who explicitly subscribed and already received a guide.
         rows=db.execute('SELECT uid FROM rebirth_dm_preferences WHERE guild_id=? AND enabled=1 AND known IS NOT NULL',(g.id,)).fetchall()
+        counts={'sent':0,'blocked':0,'failed':0}
         for (uid,) in rows:
             member=g.get_member(uid)
             if member is None or member.bot: continue
@@ -214,12 +222,12 @@ def install(base):
                 try:
                     await i18n.dm(member,embed=updates_embed(known,commands),allowed_mentions=discord.AllowedMentions.none())
                 except discord.Forbidden:
-                    finish(db,g.id,uid,key,'blocked')
+                    finish(db,g.id,uid,key,'blocked'); counts['blocked']+=1
                 except discord.HTTPException:
-                    finish(db,g.id,uid,key,'failed')
+                    finish(db,g.id,uid,key,'failed'); counts['failed']+=1
                 else:
-                    finish(db,g.id,uid,key,'sent',commands)
+                    finish(db,g.id,uid,key,'sent',commands); counts['sent']+=1
             await asyncio.sleep(2)
-        print('Rebirth : vérification des notifications terminée.',flush=True)
+        print(f'Rebirth : notifications — {counts}',flush=True)
 
     return deliver_updates
