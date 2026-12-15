@@ -1,0 +1,12 @@
+{
+  "monsters": 8,
+  "scenario_groups": 22,
+  "map_local_groups": 5,
+  "profiles": 8,
+  "hp_curves": 92,
+  "hp_rows": 570,
+  "drop_tables": 7,
+  "drop_reference_rows": 162,
+  "new_staging_records": 89,
+  "payload_identity_checks": 3
+}

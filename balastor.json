@@ -1,0 +1,6959 @@
+{
+  "map_id": "f02",
+  "names": {
+    "en": "Balastor Plain",
+    "fr": "Plaine de Balastor"
+  },
+  "monsters": [
+    {
+      "id": "base_e0030",
+      "names": {
+        "ja": "ポルカ族",
+        "fr": "polkan",
+        "en": "Polkan"
+      },
+      "text_key_u32": 1596200392,
+      "scenario_group_count": 6,
+      "map_local_group_count": 0,
+      "profile_ids": [
+        "40856996"
+      ],
+      "drop_table_ids": [
+        "463396A6"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e0031",
+      "names": {
+        "ja": "バケット族",
+        "fr": "kibble",
+        "en": "Kibble"
+      },
+      "text_key_u32": 673391966,
+      "scenario_group_count": 8,
+      "map_local_group_count": 0,
+      "profile_ids": [
+        "40856996",
+        "7DE54026"
+      ],
+      "drop_table_ids": [
+        "7B53BF16",
+        "DF1DE540"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e0042",
+      "names": {
+        "ja": "ジャイアントビー",
+        "fr": "vespide géante",
+        "en": "Giant Vespid"
+      },
+      "text_key_u32": 4268483107,
+      "scenario_group_count": 8,
+      "map_local_group_count": 0,
+      "profile_ids": [
+        "27400A4E"
+      ],
+      "drop_table_ids": [
+        "21F6F57E"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e0118",
+      "names": {
+        "ja": "カゼコグモ",
+        "fr": "jeune araign. de vent",
+        "en": "Windspider Sprog"
+      },
+      "text_key_u32": 1644926287,
+      "scenario_group_count": 0,
+      "map_local_group_count": 1,
+      "profile_ids": [
+        "9B4A88E8"
+      ],
+      "drop_table_ids": [
+        "9DFC77D8"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e901",
+      "names": {
+        "ja": "ポポ",
+        "fr": "Popo",
+        "en": "Popo"
+      },
+      "text_key_u32": 3475565196,
+      "scenario_group_count": 0,
+      "map_local_group_count": 1,
+      "profile_ids": [
+        "1518776C"
+      ],
+      "drop_table_ids": [
+        "463396A6"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e902",
+      "names": {
+        "ja": "トト",
+        "fr": "Toto",
+        "en": "Toto"
+      },
+      "text_key_u32": 1445051190,
+      "scenario_group_count": 0,
+      "map_local_group_count": 1,
+      "profile_ids": [
+        "8C1126D6"
+      ],
+      "drop_table_ids": [
+        "7B53BF16"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e912",
+      "names": {
+        "ja": "ブリアレオス",
+        "fr": "Briareus",
+        "en": "Briareus"
+      },
+      "text_key_u32": 1329236599,
+      "scenario_group_count": 0,
+      "map_local_group_count": 1,
+      "profile_ids": [
+        "950A1797"
+      ],
+      "drop_table_ids": [
+        "369B1E1D"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    },
+    {
+      "id": "base_e932",
+      "names": {
+        "ja": "ウェールド",
+        "fr": "Weald",
+        "en": "Weald"
+      },
+      "text_key_u32": 2097998069,
+      "scenario_group_count": 0,
+      "map_local_group_count": 1,
+      "profile_ids": [
+        "A73C7515"
+      ],
+      "drop_table_ids": [
+        "22CCC9B9"
+      ],
+      "runtime_activation": "not established",
+      "names_source": "official US FR/EN catalogs; native JP catalog"
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "qs1001:f02:0x40",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x40",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x74",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x74",
+      "monster_base_id": "base_e0031",
+      "profile_id": "7DE54026",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0xb8",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0xb8",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 2,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0xec",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0xec",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x130",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x130",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 2,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x164",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x164",
+      "monster_base_id": "base_e0031",
+      "profile_id": "40856996",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x1a8",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x1a8",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 1,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x1dc",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x1dc",
+      "monster_base_id": "base_e0031",
+      "profile_id": "7DE54026",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x210",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x210",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 2,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x254",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x254",
+      "monster_base_id": "base_e0031",
+      "profile_id": "40856996",
+      "drop_table_id": "7B53BF16",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x298",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x298",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x2cc",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x2cc",
+      "monster_base_id": "base_e0031",
+      "profile_id": "7DE54026",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x300",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x300",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x344",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x344",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x378",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x378",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x3bc",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x3bc",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x3f0",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x3f0",
+      "monster_base_id": "base_e0031",
+      "profile_id": "40856996",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x434",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x434",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 4,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x468",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x468",
+      "monster_base_id": "base_e0031",
+      "profile_id": "7DE54026",
+      "drop_table_id": "DF1DE540",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 2,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x49c",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x49c",
+      "monster_base_id": "base_e0030",
+      "profile_id": "40856996",
+      "drop_table_id": "463396A6",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 2,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x4e0",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x4e0",
+      "monster_base_id": "base_e0042",
+      "profile_id": "27400A4E",
+      "drop_table_id": "21F6F57E",
+      "raw_scalar_20": 7,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "qs1001:f02:0x524",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "source_pointer": "quest_qs1001_f02_ene_grp.cfg.bin@0x524",
+      "monster_base_id": "base_e0031",
+      "profile_id": "7DE54026",
+      "drop_table_id": "7B53BF16",
+      "raw_scalar_20": 5,
+      "raw_scalar_24": 5,
+      "raw_scalar_28": 0,
+      "version_id": "BCJS30042@01.15:original",
+      "source_revision": "01.12 inherited unchanged after last indexed mount",
+      "context": "qs1001 map f02; live progression activation not established"
+    },
+    {
+      "group_id": "f02:0x40",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "source_pointer": "map_f02_ene_grp.cfg.bin@0x40",
+      "monster_base_id": "base_e901",
+      "profile_id": "1518776C",
+      "drop_table_id": "463396A6",
+      "context": "map-local definition; progression activation unresolved",
+      "raw_scalar_20": 6,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 1
+    },
+    {
+      "group_id": "f02:0x84",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "source_pointer": "map_f02_ene_grp.cfg.bin@0x84",
+      "monster_base_id": "base_e902",
+      "profile_id": "8C1126D6",
+      "drop_table_id": "7B53BF16",
+      "context": "map-local definition; progression activation unresolved",
+      "raw_scalar_20": 6,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 1
+    },
+    {
+      "group_id": "f02:0xc8",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "source_pointer": "map_f02_ene_grp.cfg.bin@0xc8",
+      "monster_base_id": "base_e912",
+      "profile_id": "950A1797",
+      "drop_table_id": "369B1E1D",
+      "context": "map-local definition; progression activation unresolved",
+      "raw_scalar_20": 26,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 1
+    },
+    {
+      "group_id": "f02:0x10c",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "source_pointer": "map_f02_ene_grp.cfg.bin@0x10c",
+      "monster_base_id": "base_e932",
+      "profile_id": "A73C7515",
+      "drop_table_id": "22CCC9B9",
+      "context": "map-local definition; progression activation unresolved",
+      "raw_scalar_20": 51,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 1
+    },
+    {
+      "group_id": "f02:0x16c",
+      "source_path": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "source_pointer": "map_f02_ene_grp.cfg.bin@0x16c",
+      "monster_base_id": "base_e0118",
+      "profile_id": "9B4A88E8",
+      "drop_table_id": "9DFC77D8",
+      "context": "map-local definition; progression activation unresolved",
+      "raw_scalar_20": 50,
+      "raw_scalar_24": 3,
+      "raw_scalar_28": 0
+    }
+  ],
+  "profiles": {
+    "1518776C": {
+      "id": "1518776C",
+      "curves": [
+        {
+          "profile_id": "1518776C",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 607,
+          "hp_max_at_level_max": 875,
+          "unlabeled_stat_arguments": [
+            66,
+            90,
+            0,
+            0,
+            31,
+            45,
+            25,
+            35,
+            10,
+            16,
+            25,
+            30,
+            10,
+            12,
+            10,
+            12
+          ]
+        }
+      ],
+      "source": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "pointer": "map_f02_ene_btl_param.cfg.bin@0x30"
+    },
+    "8C1126D6": {
+      "id": "8C1126D6",
+      "curves": [
+        {
+          "profile_id": "8C1126D6",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 607,
+          "hp_max_at_level_max": 875,
+          "unlabeled_stat_arguments": [
+            66,
+            90,
+            0,
+            0,
+            31,
+            45,
+            25,
+            35,
+            10,
+            16,
+            25,
+            30,
+            10,
+            12,
+            10,
+            12
+          ]
+        }
+      ],
+      "source": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "pointer": "map_f02_ene_btl_param.cfg.bin@0x16C"
+    },
+    "950A1797": {
+      "id": "950A1797",
+      "curves": [
+        {
+          "profile_id": "950A1797",
+          "level_min": 26,
+          "level_max": 30,
+          "hp_max_at_level_min": 4864,
+          "hp_max_at_level_max": 5760,
+          "unlabeled_stat_arguments": [
+            186,
+            210,
+            0,
+            0,
+            120,
+            138,
+            82,
+            92,
+            72,
+            86,
+            54,
+            60,
+            21,
+            25,
+            20,
+            24
+          ]
+        }
+      ],
+      "source": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "pointer": "map_f02_ene_btl_param.cfg.bin@0x2A8"
+    },
+    "A73C7515": {
+      "id": "A73C7515",
+      "curves": [
+        {
+          "profile_id": "A73C7515",
+          "level_min": 51,
+          "level_max": 55,
+          "hp_max_at_level_min": 22680,
+          "hp_max_at_level_max": 28000,
+          "unlabeled_stat_arguments": [
+            336,
+            360,
+            0,
+            0,
+            271,
+            301,
+            175,
+            194,
+            157,
+            180,
+            111,
+            125,
+            45,
+            49,
+            46,
+            50
+          ]
+        }
+      ],
+      "source": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "pointer": "map_f02_ene_btl_param.cfg.bin@0x570"
+    },
+    "40856996": {
+      "id": "40856996",
+      "curves": [
+        {
+          "profile_id": "40856996",
+          "level_min": 1,
+          "level_max": 5,
+          "hp_max_at_level_min": 35,
+          "hp_max_at_level_max": 60,
+          "unlabeled_stat_arguments": [
+            5,
+            10,
+            0,
+            0,
+            10,
+            18,
+            10,
+            16,
+            6,
+            8,
+            8,
+            12,
+            7,
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 63,
+          "hp_max_at_level_max": 74,
+          "unlabeled_stat_arguments": [
+            11,
+            15,
+            0,
+            0,
+            21,
+            31,
+            18,
+            28,
+            10,
+            16,
+            13,
+            15,
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 11,
+          "level_max": 15,
+          "hp_max_at_level_min": 78,
+          "hp_max_at_level_max": 95,
+          "unlabeled_stat_arguments": [
+            16,
+            20,
+            0,
+            0,
+            34,
+            44,
+            30,
+            40,
+            18,
+            27,
+            16,
+            18,
+            12,
+            14,
+            13,
+            15
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 16,
+          "level_max": 20,
+          "hp_max_at_level_min": 99,
+          "hp_max_at_level_max": 117,
+          "unlabeled_stat_arguments": [
+            21,
+            25,
+            0,
+            0,
+            47,
+            57,
+            42,
+            48,
+            29,
+            38,
+            19,
+            22,
+            15,
+            17,
+            15,
+            17
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 21,
+          "level_max": 25,
+          "hp_max_at_level_min": 125,
+          "hp_max_at_level_max": 157,
+          "unlabeled_stat_arguments": [
+            26,
+            30,
+            0,
+            0,
+            60,
+            70,
+            50,
+            60,
+            41,
+            51,
+            23,
+            28,
+            17,
+            19,
+            18,
+            20
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 26,
+          "level_max": 30,
+          "hp_max_at_level_min": 166,
+          "hp_max_at_level_max": 200,
+          "unlabeled_stat_arguments": [
+            31,
+            35,
+            0,
+            0,
+            73,
+            85,
+            62,
+            68,
+            53,
+            63,
+            29,
+            33,
+            21,
+            25,
+            20,
+            24
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 31,
+          "level_max": 35,
+          "hp_max_at_level_min": 204,
+          "hp_max_at_level_max": 222,
+          "unlabeled_stat_arguments": [
+            36,
+            40,
+            0,
+            0,
+            88,
+            99,
+            70,
+            80,
+            66,
+            77,
+            34,
+            40,
+            25,
+            29,
+            26,
+            30
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 36,
+          "level_max": 40,
+          "hp_max_at_level_min": 235,
+          "hp_max_at_level_max": 289,
+          "unlabeled_stat_arguments": [
+            41,
+            45,
+            0,
+            0,
+            103,
+            121,
+            82,
+            92,
+            79,
+            89,
+            41,
+            43,
+            31,
+            35,
+            30,
+            34
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 41,
+          "level_max": 45,
+          "hp_max_at_level_min": 303,
+          "hp_max_at_level_max": 361,
+          "unlabeled_stat_arguments": [
+            46,
+            50,
+            0,
+            0,
+            125,
+            141,
+            96,
+            110,
+            92,
+            103,
+            44,
+            49,
+            35,
+            39,
+            36,
+            40
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 46,
+          "level_max": 50,
+          "hp_max_at_level_min": 376,
+          "hp_max_at_level_max": 437,
+          "unlabeled_stat_arguments": [
+            51,
+            55,
+            0,
+            0,
+            145,
+            163,
+            112,
+            122,
+            106,
+            116,
+            50,
+            53,
+            41,
+            45,
+            40,
+            44
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 51,
+          "level_max": 55,
+          "hp_max_at_level_min": 455,
+          "hp_max_at_level_max": 526,
+          "unlabeled_stat_arguments": [
+            56,
+            60,
+            0,
+            0,
+            167,
+            184,
+            125,
+            137,
+            119,
+            132,
+            54,
+            60,
+            45,
+            49,
+            46,
+            50
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 56,
+          "level_max": 60,
+          "hp_max_at_level_min": 541,
+          "hp_max_at_level_max": 602,
+          "unlabeled_stat_arguments": [
+            61,
+            65,
+            0,
+            0,
+            189,
+            207,
+            140,
+            153,
+            135,
+            148,
+            61,
+            67,
+            51,
+            55,
+            50,
+            54
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 61,
+          "level_max": 65,
+          "hp_max_at_level_min": 617,
+          "hp_max_at_level_max": 677,
+          "unlabeled_stat_arguments": [
+            66,
+            70,
+            0,
+            0,
+            211,
+            229,
+            156,
+            168,
+            151,
+            164,
+            69,
+            75,
+            55,
+            59,
+            56,
+            60
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 66,
+          "level_max": 70,
+          "hp_max_at_level_min": 691,
+          "hp_max_at_level_max": 746,
+          "unlabeled_stat_arguments": [
+            71,
+            75,
+            0,
+            0,
+            234,
+            253,
+            170,
+            179,
+            167,
+            180,
+            76,
+            80,
+            61,
+            65,
+            60,
+            64
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 71,
+          "level_max": 75,
+          "hp_max_at_level_min": 763,
+          "hp_max_at_level_max": 829,
+          "unlabeled_stat_arguments": [
+            76,
+            80,
+            0,
+            0,
+            258,
+            277,
+            181,
+            191,
+            183,
+            197,
+            81,
+            86,
+            65,
+            69,
+            66,
+            70
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 76,
+          "level_max": 80,
+          "hp_max_at_level_min": 843,
+          "hp_max_at_level_max": 899,
+          "unlabeled_stat_arguments": [
+            81,
+            85,
+            0,
+            0,
+            282,
+            302,
+            193,
+            202,
+            200,
+            213,
+            87,
+            92,
+            72,
+            78,
+            70,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 81,
+          "level_max": 85,
+          "hp_max_at_level_min": 912,
+          "hp_max_at_level_max": 965,
+          "unlabeled_stat_arguments": [
+            86,
+            90,
+            0,
+            0,
+            307,
+            326,
+            207,
+            226,
+            214,
+            217,
+            95,
+            105,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 86,
+          "level_max": 90,
+          "hp_max_at_level_min": 985,
+          "hp_max_at_level_max": 1065,
+          "unlabeled_stat_arguments": [
+            91,
+            95,
+            0,
+            0,
+            331,
+            349,
+            228,
+            238,
+            217,
+            217,
+            106,
+            109,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 91,
+          "level_max": 95,
+          "hp_max_at_level_min": 1085,
+          "hp_max_at_level_max": 1165,
+          "unlabeled_stat_arguments": [
+            96,
+            100,
+            0,
+            0,
+            354,
+            373,
+            240,
+            250,
+            218,
+            221,
+            110,
+            114,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 96,
+          "level_max": 100,
+          "hp_max_at_level_min": 1185,
+          "hp_max_at_level_max": 1265,
+          "unlabeled_stat_arguments": [
+            101,
+            105,
+            0,
+            0,
+            378,
+            397,
+            252,
+            262,
+            221,
+            221,
+            115,
+            119,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 101,
+          "level_max": 105,
+          "hp_max_at_level_min": 1285,
+          "hp_max_at_level_max": 1365,
+          "unlabeled_stat_arguments": [
+            106,
+            110,
+            0,
+            0,
+            402,
+            421,
+            264,
+            274,
+            222,
+            225,
+            120,
+            123,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "40856996",
+          "level_min": 106,
+          "level_max": 110,
+          "hp_max_at_level_min": 1385,
+          "hp_max_at_level_max": 1465,
+          "unlabeled_stat_arguments": [
+            111,
+            115,
+            0,
+            0,
+            426,
+            445,
+            276,
+            286,
+            225,
+            225,
+            124,
+            128,
+            78,
+            78,
+            76,
+            76
+          ]
+        }
+      ],
+      "source": "reference/output/reverse-jp115/0112_gd_game_quest_common_0_29f.hpk",
+      "pointer": "common_ene_btl_param.cfg.bin@0x30"
+    },
+    "7DE54026": {
+      "id": "7DE54026",
+      "curves": [
+        {
+          "profile_id": "7DE54026",
+          "level_min": 1,
+          "level_max": 5,
+          "hp_max_at_level_min": 35,
+          "hp_max_at_level_max": 60,
+          "unlabeled_stat_arguments": [
+            5,
+            10,
+            0,
+            0,
+            10,
+            18,
+            10,
+            16,
+            6,
+            8,
+            8,
+            12,
+            7,
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 63,
+          "hp_max_at_level_max": 74,
+          "unlabeled_stat_arguments": [
+            11,
+            15,
+            0,
+            0,
+            21,
+            31,
+            18,
+            28,
+            10,
+            16,
+            13,
+            15,
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 11,
+          "level_max": 15,
+          "hp_max_at_level_min": 78,
+          "hp_max_at_level_max": 95,
+          "unlabeled_stat_arguments": [
+            16,
+            20,
+            0,
+            0,
+            34,
+            44,
+            30,
+            40,
+            18,
+            27,
+            16,
+            18,
+            12,
+            14,
+            13,
+            15
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 16,
+          "level_max": 20,
+          "hp_max_at_level_min": 99,
+          "hp_max_at_level_max": 117,
+          "unlabeled_stat_arguments": [
+            21,
+            25,
+            0,
+            0,
+            47,
+            57,
+            42,
+            48,
+            29,
+            38,
+            19,
+            22,
+            15,
+            17,
+            15,
+            17
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 21,
+          "level_max": 25,
+          "hp_max_at_level_min": 125,
+          "hp_max_at_level_max": 157,
+          "unlabeled_stat_arguments": [
+            26,
+            30,
+            0,
+            0,
+            60,
+            70,
+            50,
+            60,
+            41,
+            51,
+            23,
+            28,
+            17,
+            19,
+            18,
+            20
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 26,
+          "level_max": 30,
+          "hp_max_at_level_min": 166,
+          "hp_max_at_level_max": 200,
+          "unlabeled_stat_arguments": [
+            31,
+            35,
+            0,
+            0,
+            73,
+            85,
+            62,
+            68,
+            53,
+            63,
+            29,
+            33,
+            21,
+            25,
+            20,
+            24
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 31,
+          "level_max": 35,
+          "hp_max_at_level_min": 204,
+          "hp_max_at_level_max": 222,
+          "unlabeled_stat_arguments": [
+            36,
+            40,
+            0,
+            0,
+            88,
+            99,
+            70,
+            80,
+            66,
+            77,
+            34,
+            40,
+            25,
+            29,
+            26,
+            30
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 36,
+          "level_max": 40,
+          "hp_max_at_level_min": 235,
+          "hp_max_at_level_max": 289,
+          "unlabeled_stat_arguments": [
+            41,
+            45,
+            0,
+            0,
+            103,
+            121,
+            82,
+            92,
+            79,
+            89,
+            41,
+            43,
+            31,
+            35,
+            30,
+            34
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 41,
+          "level_max": 45,
+          "hp_max_at_level_min": 303,
+          "hp_max_at_level_max": 361,
+          "unlabeled_stat_arguments": [
+            46,
+            50,
+            0,
+            0,
+            125,
+            141,
+            96,
+            110,
+            92,
+            103,
+            44,
+            49,
+            35,
+            39,
+            36,
+            40
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 46,
+          "level_max": 50,
+          "hp_max_at_level_min": 376,
+          "hp_max_at_level_max": 437,
+          "unlabeled_stat_arguments": [
+            51,
+            55,
+            0,
+            0,
+            145,
+            163,
+            112,
+            122,
+            106,
+            116,
+            50,
+            53,
+            41,
+            45,
+            40,
+            44
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 51,
+          "level_max": 55,
+          "hp_max_at_level_min": 455,
+          "hp_max_at_level_max": 526,
+          "unlabeled_stat_arguments": [
+            56,
+            60,
+            0,
+            0,
+            167,
+            184,
+            125,
+            137,
+            119,
+            132,
+            54,
+            60,
+            45,
+            49,
+            46,
+            50
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 56,
+          "level_max": 60,
+          "hp_max_at_level_min": 541,
+          "hp_max_at_level_max": 602,
+          "unlabeled_stat_arguments": [
+            61,
+            65,
+            0,
+            0,
+            189,
+            207,
+            140,
+            153,
+            135,
+            148,
+            61,
+            67,
+            51,
+            55,
+            50,
+            54
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 61,
+          "level_max": 65,
+          "hp_max_at_level_min": 617,
+          "hp_max_at_level_max": 677,
+          "unlabeled_stat_arguments": [
+            66,
+            70,
+            0,
+            0,
+            211,
+            229,
+            156,
+            168,
+            151,
+            164,
+            69,
+            75,
+            55,
+            59,
+            56,
+            60
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 66,
+          "level_max": 70,
+          "hp_max_at_level_min": 691,
+          "hp_max_at_level_max": 746,
+          "unlabeled_stat_arguments": [
+            71,
+            75,
+            0,
+            0,
+            234,
+            253,
+            170,
+            179,
+            167,
+            180,
+            76,
+            80,
+            61,
+            65,
+            60,
+            64
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 71,
+          "level_max": 75,
+          "hp_max_at_level_min": 763,
+          "hp_max_at_level_max": 829,
+          "unlabeled_stat_arguments": [
+            76,
+            80,
+            0,
+            0,
+            258,
+            277,
+            181,
+            191,
+            183,
+            197,
+            81,
+            86,
+            65,
+            69,
+            66,
+            70
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 76,
+          "level_max": 80,
+          "hp_max_at_level_min": 843,
+          "hp_max_at_level_max": 899,
+          "unlabeled_stat_arguments": [
+            81,
+            85,
+            0,
+            0,
+            282,
+            302,
+            193,
+            202,
+            200,
+            213,
+            87,
+            92,
+            72,
+            78,
+            70,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 81,
+          "level_max": 85,
+          "hp_max_at_level_min": 912,
+          "hp_max_at_level_max": 965,
+          "unlabeled_stat_arguments": [
+            86,
+            90,
+            0,
+            0,
+            307,
+            326,
+            207,
+            226,
+            214,
+            217,
+            95,
+            105,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 86,
+          "level_max": 90,
+          "hp_max_at_level_min": 985,
+          "hp_max_at_level_max": 1065,
+          "unlabeled_stat_arguments": [
+            91,
+            95,
+            0,
+            0,
+            331,
+            349,
+            228,
+            238,
+            217,
+            217,
+            106,
+            109,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 91,
+          "level_max": 95,
+          "hp_max_at_level_min": 1085,
+          "hp_max_at_level_max": 1165,
+          "unlabeled_stat_arguments": [
+            96,
+            100,
+            0,
+            0,
+            354,
+            373,
+            240,
+            250,
+            218,
+            221,
+            110,
+            114,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 96,
+          "level_max": 100,
+          "hp_max_at_level_min": 1185,
+          "hp_max_at_level_max": 1265,
+          "unlabeled_stat_arguments": [
+            101,
+            105,
+            0,
+            0,
+            378,
+            397,
+            252,
+            262,
+            221,
+            221,
+            115,
+            119,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 101,
+          "level_max": 105,
+          "hp_max_at_level_min": 1285,
+          "hp_max_at_level_max": 1365,
+          "unlabeled_stat_arguments": [
+            106,
+            110,
+            0,
+            0,
+            402,
+            421,
+            264,
+            274,
+            222,
+            225,
+            120,
+            123,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "7DE54026",
+          "level_min": 106,
+          "level_max": 110,
+          "hp_max_at_level_min": 1385,
+          "hp_max_at_level_max": 1465,
+          "unlabeled_stat_arguments": [
+            111,
+            115,
+            0,
+            0,
+            426,
+            445,
+            276,
+            286,
+            225,
+            225,
+            124,
+            128,
+            78,
+            78,
+            76,
+            76
+          ]
+        }
+      ],
+      "source": "reference/output/reverse-jp115/0112_gd_game_quest_common_0_29f.hpk",
+      "pointer": "common_ene_btl_param.cfg.bin@0x1030"
+    },
+    "9B4A88E8": {
+      "id": "9B4A88E8",
+      "curves": [
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 1,
+          "level_max": 5,
+          "hp_max_at_level_min": 25,
+          "hp_max_at_level_max": 43,
+          "unlabeled_stat_arguments": [
+            5,
+            10,
+            0,
+            0,
+            10,
+            18,
+            10,
+            16,
+            6,
+            8,
+            8,
+            12,
+            7,
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 45,
+          "hp_max_at_level_max": 53,
+          "unlabeled_stat_arguments": [
+            11,
+            15,
+            0,
+            0,
+            21,
+            31,
+            18,
+            28,
+            10,
+            16,
+            13,
+            15,
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 11,
+          "level_max": 15,
+          "hp_max_at_level_min": 56,
+          "hp_max_at_level_max": 68,
+          "unlabeled_stat_arguments": [
+            16,
+            20,
+            0,
+            0,
+            34,
+            44,
+            30,
+            40,
+            18,
+            27,
+            16,
+            18,
+            12,
+            14,
+            13,
+            15
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 16,
+          "level_max": 20,
+          "hp_max_at_level_min": 71,
+          "hp_max_at_level_max": 84,
+          "unlabeled_stat_arguments": [
+            21,
+            25,
+            0,
+            0,
+            47,
+            57,
+            42,
+            48,
+            29,
+            38,
+            19,
+            22,
+            15,
+            17,
+            15,
+            17
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 21,
+          "level_max": 25,
+          "hp_max_at_level_min": 91,
+          "hp_max_at_level_max": 118,
+          "unlabeled_stat_arguments": [
+            26,
+            30,
+            0,
+            0,
+            60,
+            70,
+            50,
+            60,
+            41,
+            51,
+            23,
+            28,
+            17,
+            19,
+            18,
+            20
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 26,
+          "level_max": 30,
+          "hp_max_at_level_min": 126,
+          "hp_max_at_level_max": 156,
+          "unlabeled_stat_arguments": [
+            31,
+            35,
+            0,
+            0,
+            73,
+            85,
+            62,
+            68,
+            53,
+            63,
+            29,
+            33,
+            21,
+            25,
+            20,
+            24
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 31,
+          "level_max": 35,
+          "hp_max_at_level_min": 159,
+          "hp_max_at_level_max": 173,
+          "unlabeled_stat_arguments": [
+            36,
+            40,
+            0,
+            0,
+            88,
+            99,
+            70,
+            80,
+            66,
+            77,
+            34,
+            40,
+            25,
+            29,
+            26,
+            30
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 36,
+          "level_max": 40,
+          "hp_max_at_level_min": 184,
+          "hp_max_at_level_max": 228,
+          "unlabeled_stat_arguments": [
+            41,
+            45,
+            0,
+            0,
+            103,
+            121,
+            82,
+            92,
+            79,
+            89,
+            41,
+            43,
+            31,
+            35,
+            30,
+            34
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 41,
+          "level_max": 45,
+          "hp_max_at_level_min": 240,
+          "hp_max_at_level_max": 288,
+          "unlabeled_stat_arguments": [
+            46,
+            50,
+            0,
+            0,
+            125,
+            141,
+            96,
+            110,
+            92,
+            103,
+            44,
+            49,
+            35,
+            39,
+            36,
+            40
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 46,
+          "level_max": 50,
+          "hp_max_at_level_min": 301,
+          "hp_max_at_level_max": 352,
+          "unlabeled_stat_arguments": [
+            51,
+            55,
+            0,
+            0,
+            145,
+            163,
+            112,
+            122,
+            106,
+            116,
+            50,
+            53,
+            41,
+            45,
+            40,
+            44
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 51,
+          "level_max": 55,
+          "hp_max_at_level_min": 367,
+          "hp_max_at_level_max": 428,
+          "unlabeled_stat_arguments": [
+            56,
+            60,
+            0,
+            0,
+            167,
+            184,
+            125,
+            137,
+            119,
+            132,
+            54,
+            60,
+            45,
+            49,
+            46,
+            50
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 56,
+          "level_max": 60,
+          "hp_max_at_level_min": 441,
+          "hp_max_at_level_max": 493,
+          "unlabeled_stat_arguments": [
+            61,
+            65,
+            0,
+            0,
+            189,
+            207,
+            140,
+            153,
+            135,
+            148,
+            61,
+            67,
+            51,
+            55,
+            50,
+            54
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 61,
+          "level_max": 65,
+          "hp_max_at_level_min": 505,
+          "hp_max_at_level_max": 555,
+          "unlabeled_stat_arguments": [
+            66,
+            70,
+            0,
+            0,
+            211,
+            229,
+            156,
+            168,
+            151,
+            164,
+            69,
+            75,
+            55,
+            59,
+            56,
+            60
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 66,
+          "level_max": 70,
+          "hp_max_at_level_min": 566,
+          "hp_max_at_level_max": 611,
+          "unlabeled_stat_arguments": [
+            71,
+            75,
+            0,
+            0,
+            234,
+            253,
+            170,
+            179,
+            167,
+            180,
+            76,
+            80,
+            61,
+            65,
+            60,
+            64
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 71,
+          "level_max": 75,
+          "hp_max_at_level_min": 625,
+          "hp_max_at_level_max": 680,
+          "unlabeled_stat_arguments": [
+            76,
+            80,
+            0,
+            0,
+            258,
+            277,
+            181,
+            191,
+            183,
+            197,
+            81,
+            86,
+            65,
+            69,
+            66,
+            70
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 76,
+          "level_max": 80,
+          "hp_max_at_level_min": 691,
+          "hp_max_at_level_max": 737,
+          "unlabeled_stat_arguments": [
+            81,
+            85,
+            0,
+            0,
+            282,
+            302,
+            193,
+            202,
+            200,
+            213,
+            87,
+            92,
+            72,
+            78,
+            70,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 81,
+          "level_max": 85,
+          "hp_max_at_level_min": 748,
+          "hp_max_at_level_max": 791,
+          "unlabeled_stat_arguments": [
+            86,
+            90,
+            0,
+            0,
+            307,
+            326,
+            207,
+            226,
+            214,
+            217,
+            95,
+            105,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 86,
+          "level_max": 90,
+          "hp_max_at_level_min": 807,
+          "hp_max_at_level_max": 873,
+          "unlabeled_stat_arguments": [
+            91,
+            95,
+            0,
+            0,
+            331,
+            349,
+            228,
+            238,
+            217,
+            217,
+            106,
+            109,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 91,
+          "level_max": 95,
+          "hp_max_at_level_min": 889,
+          "hp_max_at_level_max": 955,
+          "unlabeled_stat_arguments": [
+            96,
+            100,
+            0,
+            0,
+            354,
+            373,
+            240,
+            250,
+            218,
+            221,
+            110,
+            114,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 96,
+          "level_max": 100,
+          "hp_max_at_level_min": 971,
+          "hp_max_at_level_max": 1037,
+          "unlabeled_stat_arguments": [
+            101,
+            105,
+            0,
+            0,
+            378,
+            397,
+            252,
+            262,
+            221,
+            221,
+            115,
+            119,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 101,
+          "level_max": 105,
+          "hp_max_at_level_min": 1053,
+          "hp_max_at_level_max": 1119,
+          "unlabeled_stat_arguments": [
+            106,
+            110,
+            0,
+            0,
+            402,
+            421,
+            264,
+            274,
+            222,
+            225,
+            120,
+            123,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "9B4A88E8",
+          "level_min": 106,
+          "level_max": 110,
+          "hp_max_at_level_min": 1135,
+          "hp_max_at_level_max": 1201,
+          "unlabeled_stat_arguments": [
+            111,
+            115,
+            0,
+            0,
+            426,
+            445,
+            276,
+            286,
+            225,
+            225,
+            124,
+            128,
+            78,
+            78,
+            76,
+            76
+          ]
+        }
+      ],
+      "source": "reference/output/reverse-jp115/0112_gd_game_quest_common_0_29f.hpk",
+      "pointer": "common_ene_btl_param.cfg.bin@0x6930"
+    },
+    "27400A4E": {
+      "id": "27400A4E",
+      "curves": [
+        {
+          "profile_id": "27400A4E",
+          "level_min": 1,
+          "level_max": 5,
+          "hp_max_at_level_min": 35,
+          "hp_max_at_level_max": 60,
+          "unlabeled_stat_arguments": [
+            5,
+            10,
+            0,
+            0,
+            10,
+            18,
+            10,
+            16,
+            6,
+            8,
+            8,
+            12,
+            7,
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 6,
+          "level_max": 10,
+          "hp_max_at_level_min": 63,
+          "hp_max_at_level_max": 74,
+          "unlabeled_stat_arguments": [
+            11,
+            15,
+            0,
+            0,
+            21,
+            31,
+            18,
+            28,
+            10,
+            16,
+            13,
+            15,
+            10,
+            12,
+            10,
+            12
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 11,
+          "level_max": 15,
+          "hp_max_at_level_min": 78,
+          "hp_max_at_level_max": 95,
+          "unlabeled_stat_arguments": [
+            16,
+            20,
+            0,
+            0,
+            34,
+            44,
+            30,
+            40,
+            18,
+            27,
+            16,
+            18,
+            12,
+            14,
+            13,
+            15
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 16,
+          "level_max": 20,
+          "hp_max_at_level_min": 99,
+          "hp_max_at_level_max": 117,
+          "unlabeled_stat_arguments": [
+            21,
+            25,
+            0,
+            0,
+            47,
+            57,
+            42,
+            48,
+            29,
+            38,
+            19,
+            22,
+            15,
+            17,
+            15,
+            17
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 21,
+          "level_max": 25,
+          "hp_max_at_level_min": 125,
+          "hp_max_at_level_max": 157,
+          "unlabeled_stat_arguments": [
+            26,
+            30,
+            0,
+            0,
+            60,
+            70,
+            50,
+            60,
+            41,
+            51,
+            23,
+            28,
+            17,
+            19,
+            18,
+            20
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 26,
+          "level_max": 30,
+          "hp_max_at_level_min": 166,
+          "hp_max_at_level_max": 200,
+          "unlabeled_stat_arguments": [
+            31,
+            35,
+            0,
+            0,
+            73,
+            85,
+            62,
+            68,
+            53,
+            63,
+            29,
+            33,
+            21,
+            25,
+            20,
+            24
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 31,
+          "level_max": 35,
+          "hp_max_at_level_min": 204,
+          "hp_max_at_level_max": 222,
+          "unlabeled_stat_arguments": [
+            36,
+            40,
+            0,
+            0,
+            88,
+            99,
+            70,
+            80,
+            66,
+            77,
+            34,
+            40,
+            25,
+            29,
+            26,
+            30
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 36,
+          "level_max": 40,
+          "hp_max_at_level_min": 235,
+          "hp_max_at_level_max": 289,
+          "unlabeled_stat_arguments": [
+            41,
+            45,
+            0,
+            0,
+            103,
+            121,
+            82,
+            92,
+            79,
+            89,
+            41,
+            43,
+            31,
+            35,
+            30,
+            34
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 41,
+          "level_max": 45,
+          "hp_max_at_level_min": 303,
+          "hp_max_at_level_max": 361,
+          "unlabeled_stat_arguments": [
+            46,
+            50,
+            0,
+            0,
+            125,
+            141,
+            96,
+            110,
+            92,
+            103,
+            44,
+            49,
+            35,
+            39,
+            36,
+            40
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 46,
+          "level_max": 50,
+          "hp_max_at_level_min": 376,
+          "hp_max_at_level_max": 437,
+          "unlabeled_stat_arguments": [
+            51,
+            55,
+            0,
+            0,
+            145,
+            163,
+            112,
+            122,
+            106,
+            116,
+            50,
+            53,
+            41,
+            45,
+            40,
+            44
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 51,
+          "level_max": 55,
+          "hp_max_at_level_min": 455,
+          "hp_max_at_level_max": 526,
+          "unlabeled_stat_arguments": [
+            56,
+            60,
+            0,
+            0,
+            167,
+            184,
+            125,
+            137,
+            119,
+            132,
+            54,
+            60,
+            45,
+            49,
+            46,
+            50
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 56,
+          "level_max": 60,
+          "hp_max_at_level_min": 541,
+          "hp_max_at_level_max": 602,
+          "unlabeled_stat_arguments": [
+            61,
+            65,
+            0,
+            0,
+            189,
+            207,
+            140,
+            153,
+            135,
+            148,
+            61,
+            67,
+            51,
+            55,
+            50,
+            54
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 61,
+          "level_max": 65,
+          "hp_max_at_level_min": 617,
+          "hp_max_at_level_max": 677,
+          "unlabeled_stat_arguments": [
+            66,
+            70,
+            0,
+            0,
+            211,
+            229,
+            156,
+            168,
+            151,
+            164,
+            69,
+            75,
+            55,
+            59,
+            56,
+            60
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 66,
+          "level_max": 70,
+          "hp_max_at_level_min": 691,
+          "hp_max_at_level_max": 746,
+          "unlabeled_stat_arguments": [
+            71,
+            75,
+            0,
+            0,
+            234,
+            253,
+            170,
+            179,
+            167,
+            180,
+            76,
+            80,
+            61,
+            65,
+            60,
+            64
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 71,
+          "level_max": 75,
+          "hp_max_at_level_min": 763,
+          "hp_max_at_level_max": 829,
+          "unlabeled_stat_arguments": [
+            76,
+            80,
+            0,
+            0,
+            258,
+            277,
+            181,
+            191,
+            183,
+            197,
+            81,
+            86,
+            65,
+            69,
+            66,
+            70
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 76,
+          "level_max": 80,
+          "hp_max_at_level_min": 843,
+          "hp_max_at_level_max": 899,
+          "unlabeled_stat_arguments": [
+            81,
+            85,
+            0,
+            0,
+            282,
+            302,
+            193,
+            202,
+            200,
+            213,
+            87,
+            92,
+            72,
+            78,
+            70,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 81,
+          "level_max": 85,
+          "hp_max_at_level_min": 912,
+          "hp_max_at_level_max": 965,
+          "unlabeled_stat_arguments": [
+            86,
+            90,
+            0,
+            0,
+            307,
+            326,
+            207,
+            226,
+            214,
+            217,
+            95,
+            105,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 86,
+          "level_max": 90,
+          "hp_max_at_level_min": 985,
+          "hp_max_at_level_max": 1065,
+          "unlabeled_stat_arguments": [
+            91,
+            95,
+            0,
+            0,
+            331,
+            349,
+            228,
+            238,
+            217,
+            217,
+            106,
+            109,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 91,
+          "level_max": 95,
+          "hp_max_at_level_min": 1085,
+          "hp_max_at_level_max": 1165,
+          "unlabeled_stat_arguments": [
+            96,
+            100,
+            0,
+            0,
+            354,
+            373,
+            240,
+            250,
+            218,
+            221,
+            110,
+            114,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 96,
+          "level_max": 100,
+          "hp_max_at_level_min": 1185,
+          "hp_max_at_level_max": 1265,
+          "unlabeled_stat_arguments": [
+            101,
+            105,
+            0,
+            0,
+            378,
+            397,
+            252,
+            262,
+            221,
+            221,
+            115,
+            119,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 101,
+          "level_max": 105,
+          "hp_max_at_level_min": 1285,
+          "hp_max_at_level_max": 1365,
+          "unlabeled_stat_arguments": [
+            106,
+            110,
+            0,
+            0,
+            402,
+            421,
+            264,
+            274,
+            222,
+            225,
+            120,
+            123,
+            78,
+            78,
+            76,
+            76
+          ]
+        },
+        {
+          "profile_id": "27400A4E",
+          "level_min": 106,
+          "level_max": 110,
+          "hp_max_at_level_min": 1385,
+          "hp_max_at_level_max": 1465,
+          "unlabeled_stat_arguments": [
+            111,
+            115,
+            0,
+            0,
+            426,
+            445,
+            276,
+            286,
+            225,
+            225,
+            124,
+            128,
+            78,
+            78,
+            76,
+            76
+          ]
+        }
+      ],
+      "source": "reference/output/reverse-jp115/0112_gd_game_quest_common_0_29f.hpk",
+      "pointer": "common_ene_btl_param.cfg.bin@0x8930"
+    }
+  },
+  "drop_tables": {
+    "21F6F57E": {
+      "serialized_subgroup_count": 5,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 3912,
+          "raw_bounds_pair": [
+            1,
+            19
+          ],
+          "raw_params_dd": [
+            1,
+            2
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3352857234,
+              "raw_value": 25,
+              "record_offset": 44,
+              "source_offset": 3944,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_020101",
+              "names": {
+                "ja": "黄色い花粉",
+                "fr": "Pollen jaune",
+                "en": "Yellow Pollen Grain"
+              }
+            },
+            {
+              "numeric_id": 1298877040,
+              "raw_value": 10,
+              "record_offset": 56,
+              "source_offset": 3956,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_005001",
+              "names": {
+                "ja": "風印の欠片",
+                "fr": "Éclat de vent",
+                "en": "Wind Shard"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 3976,
+          "raw_bounds_pair": [
+            20,
+            35
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3352857234,
+              "raw_value": 30,
+              "record_offset": 108,
+              "source_offset": 4008,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_020101",
+              "names": {
+                "ja": "黄色い花粉",
+                "fr": "Pollen jaune",
+                "en": "Yellow Pollen Grain"
+              }
+            },
+            {
+              "numeric_id": 1590811432,
+              "raw_value": 25,
+              "record_offset": 120,
+              "source_offset": 4020,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_020102",
+              "names": {
+                "ja": "蜂の外殻",
+                "fr": "Carapace de vespide",
+                "en": "Vespid Exoskeleton"
+              }
+            },
+            {
+              "numeric_id": 701950910,
+              "raw_value": 15,
+              "record_offset": 132,
+              "source_offset": 4032,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_020103",
+              "names": {
+                "ja": "蜂の針",
+                "fr": "Dard de vespide",
+                "en": "Vespid Stinger"
+              }
+            },
+            {
+              "numeric_id": 2741316444,
+              "raw_value": 10,
+              "record_offset": 144,
+              "source_offset": 4044,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_005003",
+              "names": {
+                "ja": "風印の小輝石",
+                "fr": "Mini-cristal vent",
+                "en": "Mini Wind Crystal"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 4064,
+          "raw_bounds_pair": [
+            36,
+            50
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3233107595,
+              "raw_value": 20,
+              "record_offset": 196,
+              "source_offset": 4096,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020105",
+              "names": {
+                "ja": "ハチミツ",
+                "fr": "Rayon de miel",
+                "en": "Honeycomb"
+              }
+            },
+            {
+              "numeric_id": 1505500977,
+              "raw_value": 15,
+              "record_offset": 208,
+              "source_offset": 4108,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020106",
+              "names": {
+                "ja": "兵隊蜂の殻",
+                "fr": "Carapace de soldat",
+                "en": "Soldier Exoskeleton"
+              }
+            },
+            {
+              "numeric_id": 784019367,
+              "raw_value": 10,
+              "record_offset": 220,
+              "source_offset": 4120,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020107",
+              "names": {
+                "ja": "兵隊蜂の針",
+                "fr": "Dard de soldat",
+                "en": "Soldier Stinger"
+              }
+            },
+            {
+              "numeric_id": 3187946038,
+              "raw_value": 5,
+              "record_offset": 232,
+              "source_offset": 4132,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020108",
+              "names": {
+                "ja": "兵隊蜂の顎",
+                "fr": "Mâchoire de soldat",
+                "en": "Soldier Jaw"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 4152,
+          "raw_bounds_pair": [
+            51,
+            80
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3372417696,
+              "raw_value": 17,
+              "record_offset": 284,
+              "source_offset": 4184,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020109",
+              "names": {
+                "ja": "白い花粉",
+                "fr": "Pollen blanc",
+                "en": "White Pollen Grain"
+              }
+            },
+            {
+              "numeric_id": 2848230213,
+              "raw_value": 12,
+              "record_offset": 296,
+              "source_offset": 4196,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020110",
+              "names": {
+                "ja": "兵隊蜂の堅殻",
+                "fr": "Carapace dure",
+                "en": "Hard Exoskeleton"
+              }
+            },
+            {
+              "numeric_id": 3737369555,
+              "raw_value": 7,
+              "record_offset": 308,
+              "source_offset": 4208,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020111",
+              "names": {
+                "ja": "兵隊蜂のしびれ針",
+                "fr": "Dard paralysant",
+                "en": "Paralyzing Stinger"
+              }
+            },
+            {
+              "numeric_id": 1204480617,
+              "raw_value": 2,
+              "record_offset": 320,
+              "source_offset": 4220,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020112",
+              "names": {
+                "ja": "兵隊蜂の堅顎",
+                "fr": "Mâchoire de soldat dure",
+                "en": "Hard Soldier Jaw"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 4240,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3132063447,
+              "raw_value": 17,
+              "record_offset": 372,
+              "source_offset": 4272,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020151",
+              "names": {
+                "ja": "輝く花粉",
+                "fr": "graine pollen brillant",
+                "en": "Shiny Pollen Grain"
+              }
+            },
+            {
+              "numeric_id": 598093677,
+              "raw_value": 12,
+              "record_offset": 384,
+              "source_offset": 4284,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020152",
+              "names": {
+                "ja": "隊長蜂の堅殻",
+                "fr": "exosquelette d'élite",
+                "en": "Elite Exoskeleton"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 3352857234,
+          "raw_value": 25,
+          "record_offset": 44,
+          "source_offset": 3944,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_020101"
+        },
+        {
+          "numeric_id": 1298877040,
+          "raw_value": 10,
+          "record_offset": 56,
+          "source_offset": 3956,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_005001"
+        },
+        {
+          "numeric_id": 3352857234,
+          "raw_value": 30,
+          "record_offset": 108,
+          "source_offset": 4008,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_020101"
+        },
+        {
+          "numeric_id": 1590811432,
+          "raw_value": 25,
+          "record_offset": 120,
+          "source_offset": 4020,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_020102"
+        },
+        {
+          "numeric_id": 701950910,
+          "raw_value": 15,
+          "record_offset": 132,
+          "source_offset": 4032,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_020103"
+        },
+        {
+          "numeric_id": 2741316444,
+          "raw_value": 10,
+          "record_offset": 144,
+          "source_offset": 4044,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_005003"
+        },
+        {
+          "numeric_id": 3233107595,
+          "raw_value": 20,
+          "record_offset": 196,
+          "source_offset": 4096,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020105"
+        },
+        {
+          "numeric_id": 1505500977,
+          "raw_value": 15,
+          "record_offset": 208,
+          "source_offset": 4108,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020106"
+        },
+        {
+          "numeric_id": 784019367,
+          "raw_value": 10,
+          "record_offset": 220,
+          "source_offset": 4120,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020107"
+        },
+        {
+          "numeric_id": 3187946038,
+          "raw_value": 5,
+          "record_offset": 232,
+          "source_offset": 4132,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020108"
+        },
+        {
+          "numeric_id": 3372417696,
+          "raw_value": 17,
+          "record_offset": 284,
+          "source_offset": 4184,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020109"
+        },
+        {
+          "numeric_id": 2848230213,
+          "raw_value": 12,
+          "record_offset": 296,
+          "source_offset": 4196,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020110"
+        },
+        {
+          "numeric_id": 3737369555,
+          "raw_value": 7,
+          "record_offset": 308,
+          "source_offset": 4208,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020111"
+        },
+        {
+          "numeric_id": 1204480617,
+          "raw_value": 2,
+          "record_offset": 320,
+          "source_offset": 4220,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020112"
+        },
+        {
+          "numeric_id": 3132063447,
+          "raw_value": 17,
+          "record_offset": 372,
+          "source_offset": 4272,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020151"
+        },
+        {
+          "numeric_id": 598093677,
+          "raw_value": 12,
+          "record_offset": 384,
+          "source_offset": 4284,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020152"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "22CCC9B9": {
+      "serialized_subgroup_count": 8,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 69516,
+          "raw_bounds_pair": [
+            1,
+            19
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3215233828,
+              "raw_value": 20,
+              "record_offset": 44,
+              "source_offset": 69548,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_340004",
+              "names": {
+                "ja": "大蜘蛛の爪",
+                "fr": "Griffe d'araignée+",
+                "en": "Spider Claw+"
+              }
+            },
+            {
+              "numeric_id": 3368537975,
+              "raw_value": 5,
+              "record_offset": 56,
+              "source_offset": 69560,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_340401",
+              "names": {
+                "ja": "大風蜘蛛の顎",
+                "fr": "mand. araign. vent",
+                "en": "Windspider Jaw"
+              }
+            },
+            {
+              "numeric_id": 3486410667,
+              "raw_value": 20,
+              "record_offset": 68,
+              "source_offset": 69572,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_340001",
+              "names": {
+                "ja": "大蜘蛛の殻",
+                "fr": "Cadavre d'araignée",
+                "en": "Spider Corpse"
+              }
+            },
+            {
+              "numeric_id": 1372495565,
+              "raw_value": 5,
+              "record_offset": 80,
+              "source_offset": 69584,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_340402",
+              "names": {
+                "ja": "大風蜘蛛の卵殻",
+                "fr": "carapace araign. vent",
+                "en": "Windspider Shell"
+              }
+            },
+            {
+              "numeric_id": 1455896081,
+              "raw_value": 25,
+              "record_offset": 92,
+              "source_offset": 69596,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_340002",
+              "names": {
+                "ja": "大蜘蛛の糸",
+                "fr": "Fil d'araignée",
+                "en": "Spider Thread"
+              }
+            },
+            {
+              "numeric_id": 3255426343,
+              "raw_value": 10,
+              "record_offset": 104,
+              "source_offset": 69608,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_001001",
+              "names": {
+                "ja": "刃金の珠玉【九級】",
+                "fr": "Perle de chrome I",
+                "en": "Chromium Pearl Lv. 1"
+              }
+            },
+            {
+              "numeric_id": 3502011081,
+              "raw_value": 10,
+              "record_offset": 116,
+              "source_offset": 69620,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_002001",
+              "names": {
+                "ja": "守護の珠玉【九級】",
+                "fr": "Perle de gardien I",
+                "en": "Guardian Pearl Lv. 1"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 69640,
+          "raw_bounds_pair": [
+            20,
+            35
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3215233828,
+              "raw_value": 20,
+              "record_offset": 168,
+              "source_offset": 69672,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_340004",
+              "names": {
+                "ja": "大蜘蛛の爪",
+                "fr": "Griffe d'araignée+",
+                "en": "Spider Claw+"
+              }
+            },
+            {
+              "numeric_id": 3368537975,
+              "raw_value": 5,
+              "record_offset": 180,
+              "source_offset": 69684,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_340401",
+              "names": {
+                "ja": "大風蜘蛛の顎",
+                "fr": "mand. araign. vent",
+                "en": "Windspider Jaw"
+              }
+            },
+            {
+              "numeric_id": 3486410667,
+              "raw_value": 20,
+              "record_offset": 192,
+              "source_offset": 69696,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_340001",
+              "names": {
+                "ja": "大蜘蛛の殻",
+                "fr": "Cadavre d'araignée",
+                "en": "Spider Corpse"
+              }
+            },
+            {
+              "numeric_id": 1372495565,
+              "raw_value": 5,
+              "record_offset": 204,
+              "source_offset": 69708,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_340402",
+              "names": {
+                "ja": "大風蜘蛛の卵殻",
+                "fr": "carapace araign. vent",
+                "en": "Windspider Shell"
+              }
+            },
+            {
+              "numeric_id": 1455896081,
+              "raw_value": 25,
+              "record_offset": 216,
+              "source_offset": 69720,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_340002",
+              "names": {
+                "ja": "大蜘蛛の糸",
+                "fr": "Fil d'araignée",
+                "en": "Spider Thread"
+              }
+            },
+            {
+              "numeric_id": 1526762653,
+              "raw_value": 10,
+              "record_offset": 228,
+              "source_offset": 69732,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_001002",
+              "names": {
+                "ja": "刃金の珠玉【八級】",
+                "fr": "Perle de chrome II",
+                "en": "Chromium Pearl Lv. 2"
+              }
+            },
+            {
+              "numeric_id": 1236607859,
+              "raw_value": 10,
+              "record_offset": 240,
+              "source_offset": 69744,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_002002",
+              "names": {
+                "ja": "守護の珠玉【八級】",
+                "fr": "Perle de gardien II",
+                "en": "Guardian Pearl Lv. 2"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 69764,
+          "raw_bounds_pair": [
+            36,
+            40
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 650751579,
+              "raw_value": 21,
+              "record_offset": 292,
+              "source_offset": 69796,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_340403",
+              "names": {
+                "ja": "大風蜘蛛の足",
+                "fr": "patte araign. vent",
+                "en": "Windspider Leg"
+              }
+            },
+            {
+              "numeric_id": 3098360824,
+              "raw_value": 18,
+              "record_offset": 304,
+              "source_offset": 69808,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_340404",
+              "names": {
+                "ja": "大風蜘蛛のかぎ爪",
+                "fr": "griffe araign. vent",
+                "en": "Windspider Claw"
+              }
+            },
+            {
+              "numeric_id": 3484027758,
+              "raw_value": 12,
+              "record_offset": 316,
+              "source_offset": 69820,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_340405",
+              "names": {
+                "ja": "大風蜘蛛の毒針",
+                "fr": "croc araign. vent",
+                "en": "Windspider Fang"
+              }
+            },
+            {
+              "numeric_id": 1453546196,
+              "raw_value": 5,
+              "record_offset": 328,
+              "source_offset": 69832,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_340406",
+              "names": {
+                "ja": "大風蜘蛛の甲殻",
+                "fr": "corps araign. vent",
+                "en": "Windspider Body"
+              }
+            },
+            {
+              "numeric_id": 564423234,
+              "raw_value": 1,
+              "record_offset": 340,
+              "source_offset": 69844,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_340407",
+              "names": {
+                "ja": "大風蜘蛛の卵",
+                "fr": "œuf araign. vent",
+                "en": "Windspider Egg"
+              }
+            },
+            {
+              "numeric_id": 3311671614,
+              "raw_value": 21,
+              "record_offset": 352,
+              "source_offset": 69856,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_001005",
+              "names": {
+                "ja": "刃金の珠玉【五級】",
+                "fr": "Perle de chrome V",
+                "en": "Chromium Pearl Lv. 5"
+              }
+            },
+            {
+              "numeric_id": 3620845264,
+              "raw_value": 21,
+              "record_offset": 364,
+              "source_offset": 69868,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_002005",
+              "names": {
+                "ja": "守護の珠玉【五級】",
+                "fr": "Perle de gardien V",
+                "en": "Guardian Pearl Lv. 5"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 69888,
+          "raw_bounds_pair": [
+            41,
+            45
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 650751579,
+              "raw_value": 21,
+              "record_offset": 416,
+              "source_offset": 69920,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_340403",
+              "names": {
+                "ja": "大風蜘蛛の足",
+                "fr": "patte araign. vent",
+                "en": "Windspider Leg"
+              }
+            },
+            {
+              "numeric_id": 3098360824,
+              "raw_value": 18,
+              "record_offset": 428,
+              "source_offset": 69932,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_340404",
+              "names": {
+                "ja": "大風蜘蛛のかぎ爪",
+                "fr": "griffe araign. vent",
+                "en": "Windspider Claw"
+              }
+            },
+            {
+              "numeric_id": 3484027758,
+              "raw_value": 12,
+              "record_offset": 440,
+              "source_offset": 69944,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_340405",
+              "names": {
+                "ja": "大風蜘蛛の毒針",
+                "fr": "croc araign. vent",
+                "en": "Windspider Fang"
+              }
+            },
+            {
+              "numeric_id": 1453546196,
+              "raw_value": 5,
+              "record_offset": 452,
+              "source_offset": 69956,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_340406",
+              "names": {
+                "ja": "大風蜘蛛の甲殻",
+                "fr": "corps araign. vent",
+                "en": "Windspider Body"
+              }
+            },
+            {
+              "numeric_id": 564423234,
+              "raw_value": 1,
+              "record_offset": 464,
+              "source_offset": 69968,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_340407",
+              "names": {
+                "ja": "大風蜘蛛の卵",
+                "fr": "œuf araign. vent",
+                "en": "Windspider Egg"
+              }
+            },
+            {
+              "numeric_id": 1550665860,
+              "raw_value": 21,
+              "record_offset": 476,
+              "source_offset": 69980,
+              "subgroup_index": 3,
+              "resolved_item": "itm15_001006",
+              "names": {
+                "ja": "刃金の珠玉【四級】",
+                "fr": "Perle de chrome VI",
+                "en": "Chromium Pearl Lv. 6"
+              }
+            },
+            {
+              "numeric_id": 1322837866,
+              "raw_value": 21,
+              "record_offset": 488,
+              "source_offset": 69992,
+              "subgroup_index": 3,
+              "resolved_item": "itm15_002006",
+              "names": {
+                "ja": "守護の珠玉【四級】",
+                "fr": "Perle de gardien VI",
+                "en": "Guardian Pearl Lv. 6"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 70012,
+          "raw_bounds_pair": [
+            46,
+            50
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 650751579,
+              "raw_value": 21,
+              "record_offset": 540,
+              "source_offset": 70044,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_340403",
+              "names": {
+                "ja": "大風蜘蛛の足",
+                "fr": "patte araign. vent",
+                "en": "Windspider Leg"
+              }
+            },
+            {
+              "numeric_id": 3098360824,
+              "raw_value": 18,
+              "record_offset": 552,
+              "source_offset": 70056,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_340404",
+              "names": {
+                "ja": "大風蜘蛛のかぎ爪",
+                "fr": "griffe araign. vent",
+                "en": "Windspider Claw"
+              }
+            },
+            {
+              "numeric_id": 3484027758,
+              "raw_value": 12,
+              "record_offset": 564,
+              "source_offset": 70068,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_340405",
+              "names": {
+                "ja": "大風蜘蛛の毒針",
+                "fr": "croc araign. vent",
+                "en": "Windspider Fang"
+              }
+            },
+            {
+              "numeric_id": 1453546196,
+              "raw_value": 5,
+              "record_offset": 576,
+              "source_offset": 70080,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_340406",
+              "names": {
+                "ja": "大風蜘蛛の甲殻",
+                "fr": "corps araign. vent",
+                "en": "Windspider Body"
+              }
+            },
+            {
+              "numeric_id": 564423234,
+              "raw_value": 1,
+              "record_offset": 588,
+              "source_offset": 70092,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_340407",
+              "names": {
+                "ja": "大風蜘蛛の卵",
+                "fr": "œuf araign. vent",
+                "en": "Windspider Egg"
+              }
+            },
+            {
+              "numeric_id": 728397842,
+              "raw_value": 21,
+              "record_offset": 600,
+              "source_offset": 70104,
+              "subgroup_index": 4,
+              "resolved_item": "itm15_001007",
+              "names": {
+                "ja": "刃金の珠玉【三級】",
+                "fr": "Perle de chrome VII",
+                "en": "Chromium Pearl Lv. 7"
+              }
+            },
+            {
+              "numeric_id": 970971132,
+              "raw_value": 21,
+              "record_offset": 612,
+              "source_offset": 70116,
+              "subgroup_index": 4,
+              "resolved_item": "itm15_002007",
+              "names": {
+                "ja": "守護の珠玉【三級】",
+                "fr": "Perle de gardien VII",
+                "en": "Guardian Pearl Lv. 7"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 5,
+          "source_offset": 70136,
+          "raw_bounds_pair": [
+            51,
+            55
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2971367379,
+              "raw_value": 45,
+              "record_offset": 664,
+              "source_offset": 70168,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_340408",
+              "names": {
+                "ja": "大風蜘蛛の長足",
+                "fr": "patte araign. vent+",
+                "en": "Windspider Leg+"
+              }
+            },
+            {
+              "numeric_id": 3323742021,
+              "raw_value": 18,
+              "record_offset": 676,
+              "source_offset": 70180,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_340409",
+              "names": {
+                "ja": "大風蜘蛛の鋭爪",
+                "fr": "griffe araign. vent+",
+                "en": "Windspider Claw+"
+              }
+            },
+            {
+              "numeric_id": 2799423136,
+              "raw_value": 12,
+              "record_offset": 688,
+              "source_offset": 70192,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_340410",
+              "names": {
+                "ja": "大風蜘蛛の猛毒針",
+                "fr": "croc araign. vent+",
+                "en": "Windspider Fang+"
+              }
+            },
+            {
+              "numeric_id": 3520921142,
+              "raw_value": 3,
+              "record_offset": 700,
+              "source_offset": 70204,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_340411",
+              "names": {
+                "ja": "大風蜘蛛の堅甲殻",
+                "fr": "corps araign. vent+",
+                "en": "Windspider Body+"
+              }
+            },
+            {
+              "numeric_id": 3151324547,
+              "raw_value": 10,
+              "record_offset": 724,
+              "source_offset": 70228,
+              "subgroup_index": 5,
+              "resolved_item": "itm15_001008",
+              "names": {
+                "ja": "刃金の珠玉【二級】",
+                "fr": "Perle de chrome VIII",
+                "en": "Chromium Pearl Lv. 8"
+              }
+            },
+            {
+              "numeric_id": 2841692781,
+              "raw_value": 10,
+              "record_offset": 736,
+              "source_offset": 70240,
+              "subgroup_index": 5,
+              "resolved_item": "itm15_002008",
+              "names": {
+                "ja": "守護の珠玉【二級】",
+                "fr": "Perle de gardien VIII",
+                "en": "Guardian Pearl Lv. 8"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 6,
+          "source_offset": 70260,
+          "raw_bounds_pair": [
+            56,
+            80
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2971367379,
+              "raw_value": 45,
+              "record_offset": 788,
+              "source_offset": 70292,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_340408",
+              "names": {
+                "ja": "大風蜘蛛の長足",
+                "fr": "patte araign. vent+",
+                "en": "Windspider Leg+"
+              }
+            },
+            {
+              "numeric_id": 3323742021,
+              "raw_value": 18,
+              "record_offset": 800,
+              "source_offset": 70304,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_340409",
+              "names": {
+                "ja": "大風蜘蛛の鋭爪",
+                "fr": "griffe araign. vent+",
+                "en": "Windspider Claw+"
+              }
+            },
+            {
+              "numeric_id": 2799423136,
+              "raw_value": 12,
+              "record_offset": 812,
+              "source_offset": 70316,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_340410",
+              "names": {
+                "ja": "大風蜘蛛の猛毒針",
+                "fr": "croc araign. vent+",
+                "en": "Windspider Fang+"
+              }
+            },
+            {
+              "numeric_id": 3520921142,
+              "raw_value": 3,
+              "record_offset": 824,
+              "source_offset": 70328,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_340411",
+              "names": {
+                "ja": "大風蜘蛛の堅甲殻",
+                "fr": "corps araign. vent+",
+                "en": "Windspider Body+"
+              }
+            },
+            {
+              "numeric_id": 3436336405,
+              "raw_value": 10,
+              "record_offset": 848,
+              "source_offset": 70352,
+              "subgroup_index": 6,
+              "resolved_item": "itm15_001009",
+              "names": {
+                "ja": "刃金の珠玉【一級】",
+                "fr": "Perle de chrome IX",
+                "en": "Chromium Pearl Lv. 9"
+              }
+            },
+            {
+              "numeric_id": 3731356411,
+              "raw_value": 10,
+              "record_offset": 860,
+              "source_offset": 70364,
+              "subgroup_index": 6,
+              "resolved_item": "itm15_002009",
+              "names": {
+                "ja": "守護の珠玉【一級】",
+                "fr": "Perle de gardien IX",
+                "en": "Guardian Pearl Lv. 9"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 7,
+          "source_offset": 70384,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            2,
+            10
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1070767898,
+              "raw_value": 50,
+              "record_offset": 912,
+              "source_offset": 70416,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_340413",
+              "names": {
+                "ja": "大風蜘蛛の剛爪",
+                "fr": "griffe araign. vent acier",
+                "en": "Steel Windspider Claw"
+              }
+            },
+            {
+              "numeric_id": 2713062073,
+              "raw_value": 32,
+              "record_offset": 924,
+              "source_offset": 70428,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_340414",
+              "names": {
+                "ja": "大風蜘蛛の剛顎",
+                "fr": "mand. ar. vent acier",
+                "en": "Steel Windspider Jaw"
+              }
+            },
+            {
+              "numeric_id": 3601938991,
+              "raw_value": 3,
+              "record_offset": 936,
+              "source_offset": 70440,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_340415",
+              "names": {
+                "ja": "大風蜘蛛の糸袋",
+                "fr": "poche araign. vent",
+                "en": "Windspider Sac"
+              }
+            },
+            {
+              "numeric_id": 1337486229,
+              "raw_value": 1,
+              "record_offset": 948,
+              "source_offset": 70452,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_340416",
+              "names": {
+                "ja": "大風蜘蛛の尻子玉",
+                "fr": "glande araign. vent",
+                "en": "Windspider Gland"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 3215233828,
+          "raw_value": 20,
+          "record_offset": 44,
+          "source_offset": 69548,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_340004"
+        },
+        {
+          "numeric_id": 3368537975,
+          "raw_value": 5,
+          "record_offset": 56,
+          "source_offset": 69560,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_340401"
+        },
+        {
+          "numeric_id": 3486410667,
+          "raw_value": 20,
+          "record_offset": 68,
+          "source_offset": 69572,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_340001"
+        },
+        {
+          "numeric_id": 1372495565,
+          "raw_value": 5,
+          "record_offset": 80,
+          "source_offset": 69584,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_340402"
+        },
+        {
+          "numeric_id": 1455896081,
+          "raw_value": 25,
+          "record_offset": 92,
+          "source_offset": 69596,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_340002"
+        },
+        {
+          "numeric_id": 3255426343,
+          "raw_value": 10,
+          "record_offset": 104,
+          "source_offset": 69608,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_001001"
+        },
+        {
+          "numeric_id": 3502011081,
+          "raw_value": 10,
+          "record_offset": 116,
+          "source_offset": 69620,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_002001"
+        },
+        {
+          "numeric_id": 3215233828,
+          "raw_value": 20,
+          "record_offset": 168,
+          "source_offset": 69672,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_340004"
+        },
+        {
+          "numeric_id": 3368537975,
+          "raw_value": 5,
+          "record_offset": 180,
+          "source_offset": 69684,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_340401"
+        },
+        {
+          "numeric_id": 3486410667,
+          "raw_value": 20,
+          "record_offset": 192,
+          "source_offset": 69696,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_340001"
+        },
+        {
+          "numeric_id": 1372495565,
+          "raw_value": 5,
+          "record_offset": 204,
+          "source_offset": 69708,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_340402"
+        },
+        {
+          "numeric_id": 1455896081,
+          "raw_value": 25,
+          "record_offset": 216,
+          "source_offset": 69720,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_340002"
+        },
+        {
+          "numeric_id": 1526762653,
+          "raw_value": 10,
+          "record_offset": 228,
+          "source_offset": 69732,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_001002"
+        },
+        {
+          "numeric_id": 1236607859,
+          "raw_value": 10,
+          "record_offset": 240,
+          "source_offset": 69744,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_002002"
+        },
+        {
+          "numeric_id": 650751579,
+          "raw_value": 21,
+          "record_offset": 292,
+          "source_offset": 69796,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_340403"
+        },
+        {
+          "numeric_id": 3098360824,
+          "raw_value": 18,
+          "record_offset": 304,
+          "source_offset": 69808,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_340404"
+        },
+        {
+          "numeric_id": 3484027758,
+          "raw_value": 12,
+          "record_offset": 316,
+          "source_offset": 69820,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_340405"
+        },
+        {
+          "numeric_id": 1453546196,
+          "raw_value": 5,
+          "record_offset": 328,
+          "source_offset": 69832,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_340406"
+        },
+        {
+          "numeric_id": 564423234,
+          "raw_value": 1,
+          "record_offset": 340,
+          "source_offset": 69844,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_340407"
+        },
+        {
+          "numeric_id": 3311671614,
+          "raw_value": 21,
+          "record_offset": 352,
+          "source_offset": 69856,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_001005"
+        },
+        {
+          "numeric_id": 3620845264,
+          "raw_value": 21,
+          "record_offset": 364,
+          "source_offset": 69868,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_002005"
+        },
+        {
+          "numeric_id": 650751579,
+          "raw_value": 21,
+          "record_offset": 416,
+          "source_offset": 69920,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_340403"
+        },
+        {
+          "numeric_id": 3098360824,
+          "raw_value": 18,
+          "record_offset": 428,
+          "source_offset": 69932,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_340404"
+        },
+        {
+          "numeric_id": 3484027758,
+          "raw_value": 12,
+          "record_offset": 440,
+          "source_offset": 69944,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_340405"
+        },
+        {
+          "numeric_id": 1453546196,
+          "raw_value": 5,
+          "record_offset": 452,
+          "source_offset": 69956,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_340406"
+        },
+        {
+          "numeric_id": 564423234,
+          "raw_value": 1,
+          "record_offset": 464,
+          "source_offset": 69968,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_340407"
+        },
+        {
+          "numeric_id": 1550665860,
+          "raw_value": 21,
+          "record_offset": 476,
+          "source_offset": 69980,
+          "subgroup_index": 3,
+          "resolved_item": "itm15_001006"
+        },
+        {
+          "numeric_id": 1322837866,
+          "raw_value": 21,
+          "record_offset": 488,
+          "source_offset": 69992,
+          "subgroup_index": 3,
+          "resolved_item": "itm15_002006"
+        },
+        {
+          "numeric_id": 650751579,
+          "raw_value": 21,
+          "record_offset": 540,
+          "source_offset": 70044,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_340403"
+        },
+        {
+          "numeric_id": 3098360824,
+          "raw_value": 18,
+          "record_offset": 552,
+          "source_offset": 70056,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_340404"
+        },
+        {
+          "numeric_id": 3484027758,
+          "raw_value": 12,
+          "record_offset": 564,
+          "source_offset": 70068,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_340405"
+        },
+        {
+          "numeric_id": 1453546196,
+          "raw_value": 5,
+          "record_offset": 576,
+          "source_offset": 70080,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_340406"
+        },
+        {
+          "numeric_id": 564423234,
+          "raw_value": 1,
+          "record_offset": 588,
+          "source_offset": 70092,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_340407"
+        },
+        {
+          "numeric_id": 728397842,
+          "raw_value": 21,
+          "record_offset": 600,
+          "source_offset": 70104,
+          "subgroup_index": 4,
+          "resolved_item": "itm15_001007"
+        },
+        {
+          "numeric_id": 970971132,
+          "raw_value": 21,
+          "record_offset": 612,
+          "source_offset": 70116,
+          "subgroup_index": 4,
+          "resolved_item": "itm15_002007"
+        },
+        {
+          "numeric_id": 2971367379,
+          "raw_value": 45,
+          "record_offset": 664,
+          "source_offset": 70168,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_340408"
+        },
+        {
+          "numeric_id": 3323742021,
+          "raw_value": 18,
+          "record_offset": 676,
+          "source_offset": 70180,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_340409"
+        },
+        {
+          "numeric_id": 2799423136,
+          "raw_value": 12,
+          "record_offset": 688,
+          "source_offset": 70192,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_340410"
+        },
+        {
+          "numeric_id": 3520921142,
+          "raw_value": 3,
+          "record_offset": 700,
+          "source_offset": 70204,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_340411"
+        },
+        {
+          "numeric_id": 3151324547,
+          "raw_value": 10,
+          "record_offset": 724,
+          "source_offset": 70228,
+          "subgroup_index": 5,
+          "resolved_item": "itm15_001008"
+        },
+        {
+          "numeric_id": 2841692781,
+          "raw_value": 10,
+          "record_offset": 736,
+          "source_offset": 70240,
+          "subgroup_index": 5,
+          "resolved_item": "itm15_002008"
+        },
+        {
+          "numeric_id": 2971367379,
+          "raw_value": 45,
+          "record_offset": 788,
+          "source_offset": 70292,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_340408"
+        },
+        {
+          "numeric_id": 3323742021,
+          "raw_value": 18,
+          "record_offset": 800,
+          "source_offset": 70304,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_340409"
+        },
+        {
+          "numeric_id": 2799423136,
+          "raw_value": 12,
+          "record_offset": 812,
+          "source_offset": 70316,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_340410"
+        },
+        {
+          "numeric_id": 3520921142,
+          "raw_value": 3,
+          "record_offset": 824,
+          "source_offset": 70328,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_340411"
+        },
+        {
+          "numeric_id": 3436336405,
+          "raw_value": 10,
+          "record_offset": 848,
+          "source_offset": 70352,
+          "subgroup_index": 6,
+          "resolved_item": "itm15_001009"
+        },
+        {
+          "numeric_id": 3731356411,
+          "raw_value": 10,
+          "record_offset": 860,
+          "source_offset": 70364,
+          "subgroup_index": 6,
+          "resolved_item": "itm15_002009"
+        },
+        {
+          "numeric_id": 1070767898,
+          "raw_value": 50,
+          "record_offset": 912,
+          "source_offset": 70416,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_340413"
+        },
+        {
+          "numeric_id": 2713062073,
+          "raw_value": 32,
+          "record_offset": 924,
+          "source_offset": 70428,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_340414"
+        },
+        {
+          "numeric_id": 3601938991,
+          "raw_value": 3,
+          "record_offset": 936,
+          "source_offset": 70440,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_340415"
+        },
+        {
+          "numeric_id": 1337486229,
+          "raw_value": 1,
+          "record_offset": 948,
+          "source_offset": 70452,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_340416"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "369B1E1D": {
+      "serialized_subgroup_count": 8,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 50628,
+          "raw_bounds_pair": [
+            1,
+            19
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2644733199,
+              "raw_value": 12,
+              "record_offset": 44,
+              "source_offset": 50660,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_310202",
+              "names": {
+                "ja": "トロルキングの腕輪",
+                "fr": "Bracelet roi troll",
+                "en": "Troll-King Bangle"
+              }
+            },
+            {
+              "numeric_id": 78265525,
+              "raw_value": 12,
+              "record_offset": 56,
+              "source_offset": 50672,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_310201",
+              "names": {
+                "ja": "ひびわれた鎧片",
+                "fr": "Frag. armure fendue",
+                "en": "Cracked Armor Piece"
+              }
+            },
+            {
+              "numeric_id": 1236607859,
+              "raw_value": 18,
+              "record_offset": 68,
+              "source_offset": 50684,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_002002",
+              "names": {
+                "ja": "守護の珠玉【八級】",
+                "fr": "Perle de gardien II",
+                "en": "Guardian Pearl Lv. 2"
+              }
+            },
+            {
+              "numeric_id": 1526762653,
+              "raw_value": 15,
+              "record_offset": 80,
+              "source_offset": 50696,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_001002",
+              "names": {
+                "ja": "刃金の珠玉【八級】",
+                "fr": "Perle de chrome II",
+                "en": "Chromium Pearl Lv. 2"
+              }
+            },
+            {
+              "numeric_id": 2741316444,
+              "raw_value": 20,
+              "record_offset": 92,
+              "source_offset": 50708,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_005003",
+              "names": {
+                "ja": "風印の小輝石",
+                "fr": "Mini-cristal vent",
+                "en": "Mini Wind Crystal"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 50728,
+          "raw_bounds_pair": [
+            20,
+            35
+          ],
+          "raw_params_dd": [
+            2,
+            5
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2644733199,
+              "raw_value": 12,
+              "record_offset": 144,
+              "source_offset": 50760,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_310202",
+              "names": {
+                "ja": "トロルキングの腕輪",
+                "fr": "Bracelet roi troll",
+                "en": "Troll-King Bangle"
+              }
+            },
+            {
+              "numeric_id": 78265525,
+              "raw_value": 12,
+              "record_offset": 156,
+              "source_offset": 50772,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_310201",
+              "names": {
+                "ja": "ひびわれた鎧片",
+                "fr": "Frag. armure fendue",
+                "en": "Cracked Armor Piece"
+              }
+            },
+            {
+              "numeric_id": 3998043630,
+              "raw_value": 10,
+              "record_offset": 168,
+              "source_offset": 50784,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_310007",
+              "names": {
+                "ja": "古代白銀貨",
+                "fr": "Pièce argentée",
+                "en": "Old Argent Coin"
+              }
+            },
+            {
+              "numeric_id": 3911223799,
+              "raw_value": 10,
+              "record_offset": 180,
+              "source_offset": 50796,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_310003",
+              "names": {
+                "ja": "巨人の血",
+                "fr": "Globule géant",
+                "en": "Giant Blooddrop"
+              }
+            },
+            {
+              "numeric_id": 1051857893,
+              "raw_value": 18,
+              "record_offset": 192,
+              "source_offset": 50808,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_002003",
+              "names": {
+                "ja": "守護の珠玉【七級】",
+                "fr": "Perle de gardien III",
+                "en": "Guardian Pearl Lv. 3"
+              }
+            },
+            {
+              "numeric_id": 738704395,
+              "raw_value": 15,
+              "record_offset": 204,
+              "source_offset": 50820,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_001003",
+              "names": {
+                "ja": "刃金の珠玉【七級】",
+                "fr": "Perle de chrome III",
+                "en": "Chromium Pearl Lv. 3"
+              }
+            },
+            {
+              "numeric_id": 1023524607,
+              "raw_value": 20,
+              "record_offset": 216,
+              "source_offset": 50832,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_005004",
+              "names": {
+                "ja": "風印の小星石",
+                "fr": "Mini-pierre de vent",
+                "en": "Mini Wind Stone"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 50852,
+          "raw_bounds_pair": [
+            36,
+            40
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 837917230,
+              "raw_value": 18,
+              "record_offset": 268,
+              "source_offset": 50884,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_310225",
+              "names": {
+                "ja": "トロルキングの盾片",
+                "fr": "bout bouclier roi troll",
+                "en": "Troll-King Shield Bit"
+              }
+            },
+            {
+              "numeric_id": 3936640409,
+              "raw_value": 15,
+              "record_offset": 280,
+              "source_offset": 50896,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_310203",
+              "names": {
+                "ja": "トロルキングの鎧片",
+                "fr": "Casque de roi troll",
+                "en": "Troll-King Helm"
+              }
+            },
+            {
+              "numeric_id": 1958791226,
+              "raw_value": 10,
+              "record_offset": 292,
+              "source_offset": 50908,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_310204",
+              "names": {
+                "ja": "トロルキングのかぎ爪",
+                "fr": "Griffe de roi troll",
+                "en": "Troll-King Claw"
+              }
+            },
+            {
+              "numeric_id": 63436972,
+              "raw_value": 10,
+              "record_offset": 304,
+              "source_offset": 50920,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_310205",
+              "names": {
+                "ja": "巨人のメイス",
+                "fr": "Masse de roi troll",
+                "en": "Troll-King Mace"
+              }
+            },
+            {
+              "numeric_id": 2597234966,
+              "raw_value": 5,
+              "record_offset": 316,
+              "source_offset": 50932,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_310206",
+              "names": {
+                "ja": "トロルキングの仮面",
+                "fr": "Masque de roi troll",
+                "en": "Troll-King Mask"
+              }
+            },
+            {
+              "numeric_id": 3311671614,
+              "raw_value": 21,
+              "record_offset": 328,
+              "source_offset": 50944,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_001005",
+              "names": {
+                "ja": "刃金の珠玉【五級】",
+                "fr": "Perle de chrome V",
+                "en": "Chromium Pearl Lv. 5"
+              }
+            },
+            {
+              "numeric_id": 3620845264,
+              "raw_value": 21,
+              "record_offset": 340,
+              "source_offset": 50956,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_002005",
+              "names": {
+                "ja": "守護の珠玉【五級】",
+                "fr": "Perle de gardien V",
+                "en": "Guardian Pearl Lv. 5"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 50976,
+          "raw_bounds_pair": [
+            41,
+            45
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 837917230,
+              "raw_value": 18,
+              "record_offset": 392,
+              "source_offset": 51008,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_310225",
+              "names": {
+                "ja": "トロルキングの盾片",
+                "fr": "bout bouclier roi troll",
+                "en": "Troll-King Shield Bit"
+              }
+            },
+            {
+              "numeric_id": 3936640409,
+              "raw_value": 15,
+              "record_offset": 404,
+              "source_offset": 51020,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_310203",
+              "names": {
+                "ja": "トロルキングの鎧片",
+                "fr": "Casque de roi troll",
+                "en": "Troll-King Helm"
+              }
+            },
+            {
+              "numeric_id": 1958791226,
+              "raw_value": 10,
+              "record_offset": 416,
+              "source_offset": 51032,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_310204",
+              "names": {
+                "ja": "トロルキングのかぎ爪",
+                "fr": "Griffe de roi troll",
+                "en": "Troll-King Claw"
+              }
+            },
+            {
+              "numeric_id": 63436972,
+              "raw_value": 10,
+              "record_offset": 428,
+              "source_offset": 51044,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_310205",
+              "names": {
+                "ja": "巨人のメイス",
+                "fr": "Masse de roi troll",
+                "en": "Troll-King Mace"
+              }
+            },
+            {
+              "numeric_id": 2597234966,
+              "raw_value": 5,
+              "record_offset": 440,
+              "source_offset": 51056,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_310206",
+              "names": {
+                "ja": "トロルキングの仮面",
+                "fr": "Masque de roi troll",
+                "en": "Troll-King Mask"
+              }
+            },
+            {
+              "numeric_id": 1550665860,
+              "raw_value": 21,
+              "record_offset": 452,
+              "source_offset": 51068,
+              "subgroup_index": 3,
+              "resolved_item": "itm15_001006",
+              "names": {
+                "ja": "刃金の珠玉【四級】",
+                "fr": "Perle de chrome VI",
+                "en": "Chromium Pearl Lv. 6"
+              }
+            },
+            {
+              "numeric_id": 1322837866,
+              "raw_value": 21,
+              "record_offset": 464,
+              "source_offset": 51080,
+              "subgroup_index": 3,
+              "resolved_item": "itm15_002006",
+              "names": {
+                "ja": "守護の珠玉【四級】",
+                "fr": "Perle de gardien VI",
+                "en": "Guardian Pearl Lv. 6"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 51100,
+          "raw_bounds_pair": [
+            46,
+            50
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 837917230,
+              "raw_value": 18,
+              "record_offset": 516,
+              "source_offset": 51132,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_310225",
+              "names": {
+                "ja": "トロルキングの盾片",
+                "fr": "bout bouclier roi troll",
+                "en": "Troll-King Shield Bit"
+              }
+            },
+            {
+              "numeric_id": 3936640409,
+              "raw_value": 15,
+              "record_offset": 528,
+              "source_offset": 51144,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_310203",
+              "names": {
+                "ja": "トロルキングの鎧片",
+                "fr": "Casque de roi troll",
+                "en": "Troll-King Helm"
+              }
+            },
+            {
+              "numeric_id": 1958791226,
+              "raw_value": 10,
+              "record_offset": 540,
+              "source_offset": 51156,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_310204",
+              "names": {
+                "ja": "トロルキングのかぎ爪",
+                "fr": "Griffe de roi troll",
+                "en": "Troll-King Claw"
+              }
+            },
+            {
+              "numeric_id": 63436972,
+              "raw_value": 10,
+              "record_offset": 552,
+              "source_offset": 51168,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_310205",
+              "names": {
+                "ja": "巨人のメイス",
+                "fr": "Masse de roi troll",
+                "en": "Troll-King Mace"
+              }
+            },
+            {
+              "numeric_id": 2597234966,
+              "raw_value": 5,
+              "record_offset": 564,
+              "source_offset": 51180,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_310206",
+              "names": {
+                "ja": "トロルキングの仮面",
+                "fr": "Masque de roi troll",
+                "en": "Troll-King Mask"
+              }
+            },
+            {
+              "numeric_id": 728397842,
+              "raw_value": 21,
+              "record_offset": 576,
+              "source_offset": 51192,
+              "subgroup_index": 4,
+              "resolved_item": "itm15_001007",
+              "names": {
+                "ja": "刃金の珠玉【三級】",
+                "fr": "Perle de chrome VII",
+                "en": "Chromium Pearl Lv. 7"
+              }
+            },
+            {
+              "numeric_id": 970971132,
+              "raw_value": 21,
+              "record_offset": 588,
+              "source_offset": 51204,
+              "subgroup_index": 4,
+              "resolved_item": "itm15_002007",
+              "names": {
+                "ja": "守護の珠玉【三級】",
+                "fr": "Perle de gardien VII",
+                "en": "Guardian Pearl Lv. 7"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 5,
+          "source_offset": 51224,
+          "raw_bounds_pair": [
+            51,
+            55
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2834877332,
+              "raw_value": 35,
+              "record_offset": 640,
+              "source_offset": 51256,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_310226",
+              "names": {
+                "ja": "トロルキングの盾",
+                "fr": "bouclier roi troll",
+                "en": "Troll-King Shield"
+              }
+            },
+            {
+              "numeric_id": 175223943,
+              "raw_value": 3,
+              "record_offset": 676,
+              "source_offset": 51292,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_310209",
+              "names": {
+                "ja": "巨人の銀鎚",
+                "fr": "Molesteur de troll ",
+                "en": "Silver Troll Maul"
+              }
+            },
+            {
+              "numeric_id": 3151324547,
+              "raw_value": 10,
+              "record_offset": 700,
+              "source_offset": 51316,
+              "subgroup_index": 5,
+              "resolved_item": "itm15_001008",
+              "names": {
+                "ja": "刃金の珠玉【二級】",
+                "fr": "Perle de chrome VIII",
+                "en": "Chromium Pearl Lv. 8"
+              }
+            },
+            {
+              "numeric_id": 2841692781,
+              "raw_value": 10,
+              "record_offset": 712,
+              "source_offset": 51328,
+              "subgroup_index": 5,
+              "resolved_item": "itm15_002008",
+              "names": {
+                "ja": "守護の珠玉【二級】",
+                "fr": "Perle de gardien VIII",
+                "en": "Guardian Pearl Lv. 8"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 6,
+          "source_offset": 51348,
+          "raw_bounds_pair": [
+            56,
+            80
+          ],
+          "raw_params_dd": [
+            2,
+            4
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2834877332,
+              "raw_value": 35,
+              "record_offset": 764,
+              "source_offset": 51380,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_310226",
+              "names": {
+                "ja": "トロルキングの盾",
+                "fr": "bouclier roi troll",
+                "en": "Troll-King Shield"
+              }
+            },
+            {
+              "numeric_id": 175223943,
+              "raw_value": 3,
+              "record_offset": 800,
+              "source_offset": 51416,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_310209",
+              "names": {
+                "ja": "巨人の銀鎚",
+                "fr": "Molesteur de troll ",
+                "en": "Silver Troll Maul"
+              }
+            },
+            {
+              "numeric_id": 3436336405,
+              "raw_value": 10,
+              "record_offset": 824,
+              "source_offset": 51440,
+              "subgroup_index": 6,
+              "resolved_item": "itm15_001009",
+              "names": {
+                "ja": "刃金の珠玉【一級】",
+                "fr": "Perle de chrome IX",
+                "en": "Chromium Pearl Lv. 9"
+              }
+            },
+            {
+              "numeric_id": 3731356411,
+              "raw_value": 10,
+              "record_offset": 836,
+              "source_offset": 51452,
+              "subgroup_index": 6,
+              "resolved_item": "itm15_002009",
+              "names": {
+                "ja": "守護の珠玉【一級】",
+                "fr": "Perle de gardien IX",
+                "en": "Guardian Pearl Lv. 9"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 7,
+          "source_offset": 51472,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            2,
+            10
+          ],
+          "item_references": [
+            {
+              "numeric_id": 916217399,
+              "raw_value": 60,
+              "record_offset": 888,
+              "source_offset": 51504,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_310221",
+              "names": {
+                "ja": "トロルキングの金鎧",
+                "fr": "casque roi troll or",
+                "en": "Gold Troll-King Helm"
+              }
+            },
+            {
+              "numeric_id": 2945781645,
+              "raw_value": 32,
+              "record_offset": 900,
+              "source_offset": 51516,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_310222",
+              "names": {
+                "ja": "トロルキングの金爪",
+                "fr": "griffe roi troll or",
+                "en": "Gold Troll-King Claw"
+              }
+            },
+            {
+              "numeric_id": 3633463067,
+              "raw_value": 3,
+              "record_offset": 912,
+              "source_offset": 51528,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_310223",
+              "names": {
+                "ja": "巨人の金鎚",
+                "fr": "masse de troll en or",
+                "en": "Gold Troll Mace"
+              }
+            },
+            {
+              "numeric_id": 1190570680,
+              "raw_value": 1,
+              "record_offset": 924,
+              "source_offset": 51540,
+              "subgroup_index": 7,
+              "resolved_item": "itm13_310224",
+              "names": {
+                "ja": "トロルキングの大王冠",
+                "fr": "Couronne roi troll",
+                "en": "Troll-King Crown"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 2644733199,
+          "raw_value": 12,
+          "record_offset": 44,
+          "source_offset": 50660,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_310202"
+        },
+        {
+          "numeric_id": 78265525,
+          "raw_value": 12,
+          "record_offset": 56,
+          "source_offset": 50672,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_310201"
+        },
+        {
+          "numeric_id": 1236607859,
+          "raw_value": 18,
+          "record_offset": 68,
+          "source_offset": 50684,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_002002"
+        },
+        {
+          "numeric_id": 1526762653,
+          "raw_value": 15,
+          "record_offset": 80,
+          "source_offset": 50696,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_001002"
+        },
+        {
+          "numeric_id": 2741316444,
+          "raw_value": 20,
+          "record_offset": 92,
+          "source_offset": 50708,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_005003"
+        },
+        {
+          "numeric_id": 2644733199,
+          "raw_value": 12,
+          "record_offset": 144,
+          "source_offset": 50760,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_310202"
+        },
+        {
+          "numeric_id": 78265525,
+          "raw_value": 12,
+          "record_offset": 156,
+          "source_offset": 50772,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_310201"
+        },
+        {
+          "numeric_id": 3998043630,
+          "raw_value": 10,
+          "record_offset": 168,
+          "source_offset": 50784,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_310007"
+        },
+        {
+          "numeric_id": 3911223799,
+          "raw_value": 10,
+          "record_offset": 180,
+          "source_offset": 50796,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_310003"
+        },
+        {
+          "numeric_id": 1051857893,
+          "raw_value": 18,
+          "record_offset": 192,
+          "source_offset": 50808,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_002003"
+        },
+        {
+          "numeric_id": 738704395,
+          "raw_value": 15,
+          "record_offset": 204,
+          "source_offset": 50820,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_001003"
+        },
+        {
+          "numeric_id": 1023524607,
+          "raw_value": 20,
+          "record_offset": 216,
+          "source_offset": 50832,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_005004"
+        },
+        {
+          "numeric_id": 837917230,
+          "raw_value": 18,
+          "record_offset": 268,
+          "source_offset": 50884,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_310225"
+        },
+        {
+          "numeric_id": 3936640409,
+          "raw_value": 15,
+          "record_offset": 280,
+          "source_offset": 50896,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_310203"
+        },
+        {
+          "numeric_id": 1958791226,
+          "raw_value": 10,
+          "record_offset": 292,
+          "source_offset": 50908,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_310204"
+        },
+        {
+          "numeric_id": 63436972,
+          "raw_value": 10,
+          "record_offset": 304,
+          "source_offset": 50920,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_310205"
+        },
+        {
+          "numeric_id": 2597234966,
+          "raw_value": 5,
+          "record_offset": 316,
+          "source_offset": 50932,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_310206"
+        },
+        {
+          "numeric_id": 3311671614,
+          "raw_value": 21,
+          "record_offset": 328,
+          "source_offset": 50944,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_001005"
+        },
+        {
+          "numeric_id": 3620845264,
+          "raw_value": 21,
+          "record_offset": 340,
+          "source_offset": 50956,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_002005"
+        },
+        {
+          "numeric_id": 837917230,
+          "raw_value": 18,
+          "record_offset": 392,
+          "source_offset": 51008,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_310225"
+        },
+        {
+          "numeric_id": 3936640409,
+          "raw_value": 15,
+          "record_offset": 404,
+          "source_offset": 51020,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_310203"
+        },
+        {
+          "numeric_id": 1958791226,
+          "raw_value": 10,
+          "record_offset": 416,
+          "source_offset": 51032,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_310204"
+        },
+        {
+          "numeric_id": 63436972,
+          "raw_value": 10,
+          "record_offset": 428,
+          "source_offset": 51044,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_310205"
+        },
+        {
+          "numeric_id": 2597234966,
+          "raw_value": 5,
+          "record_offset": 440,
+          "source_offset": 51056,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_310206"
+        },
+        {
+          "numeric_id": 1550665860,
+          "raw_value": 21,
+          "record_offset": 452,
+          "source_offset": 51068,
+          "subgroup_index": 3,
+          "resolved_item": "itm15_001006"
+        },
+        {
+          "numeric_id": 1322837866,
+          "raw_value": 21,
+          "record_offset": 464,
+          "source_offset": 51080,
+          "subgroup_index": 3,
+          "resolved_item": "itm15_002006"
+        },
+        {
+          "numeric_id": 837917230,
+          "raw_value": 18,
+          "record_offset": 516,
+          "source_offset": 51132,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_310225"
+        },
+        {
+          "numeric_id": 3936640409,
+          "raw_value": 15,
+          "record_offset": 528,
+          "source_offset": 51144,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_310203"
+        },
+        {
+          "numeric_id": 1958791226,
+          "raw_value": 10,
+          "record_offset": 540,
+          "source_offset": 51156,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_310204"
+        },
+        {
+          "numeric_id": 63436972,
+          "raw_value": 10,
+          "record_offset": 552,
+          "source_offset": 51168,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_310205"
+        },
+        {
+          "numeric_id": 2597234966,
+          "raw_value": 5,
+          "record_offset": 564,
+          "source_offset": 51180,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_310206"
+        },
+        {
+          "numeric_id": 728397842,
+          "raw_value": 21,
+          "record_offset": 576,
+          "source_offset": 51192,
+          "subgroup_index": 4,
+          "resolved_item": "itm15_001007"
+        },
+        {
+          "numeric_id": 970971132,
+          "raw_value": 21,
+          "record_offset": 588,
+          "source_offset": 51204,
+          "subgroup_index": 4,
+          "resolved_item": "itm15_002007"
+        },
+        {
+          "numeric_id": 2834877332,
+          "raw_value": 35,
+          "record_offset": 640,
+          "source_offset": 51256,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_310226"
+        },
+        {
+          "numeric_id": 175223943,
+          "raw_value": 3,
+          "record_offset": 676,
+          "source_offset": 51292,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_310209"
+        },
+        {
+          "numeric_id": 3151324547,
+          "raw_value": 10,
+          "record_offset": 700,
+          "source_offset": 51316,
+          "subgroup_index": 5,
+          "resolved_item": "itm15_001008"
+        },
+        {
+          "numeric_id": 2841692781,
+          "raw_value": 10,
+          "record_offset": 712,
+          "source_offset": 51328,
+          "subgroup_index": 5,
+          "resolved_item": "itm15_002008"
+        },
+        {
+          "numeric_id": 2834877332,
+          "raw_value": 35,
+          "record_offset": 764,
+          "source_offset": 51380,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_310226"
+        },
+        {
+          "numeric_id": 175223943,
+          "raw_value": 3,
+          "record_offset": 800,
+          "source_offset": 51416,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_310209"
+        },
+        {
+          "numeric_id": 3436336405,
+          "raw_value": 10,
+          "record_offset": 824,
+          "source_offset": 51440,
+          "subgroup_index": 6,
+          "resolved_item": "itm15_001009"
+        },
+        {
+          "numeric_id": 3731356411,
+          "raw_value": 10,
+          "record_offset": 836,
+          "source_offset": 51452,
+          "subgroup_index": 6,
+          "resolved_item": "itm15_002009"
+        },
+        {
+          "numeric_id": 916217399,
+          "raw_value": 60,
+          "record_offset": 888,
+          "source_offset": 51504,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_310221"
+        },
+        {
+          "numeric_id": 2945781645,
+          "raw_value": 32,
+          "record_offset": 900,
+          "source_offset": 51516,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_310222"
+        },
+        {
+          "numeric_id": 3633463067,
+          "raw_value": 3,
+          "record_offset": 912,
+          "source_offset": 51528,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_310223"
+        },
+        {
+          "numeric_id": 1190570680,
+          "raw_value": 1,
+          "record_offset": 924,
+          "source_offset": 51540,
+          "subgroup_index": 7,
+          "resolved_item": "itm13_310224"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "463396A6": {
+      "serialized_subgroup_count": 6,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 60,
+          "raw_bounds_pair": [
+            1,
+            19
+          ],
+          "raw_params_dd": [
+            1,
+            2
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2155409474,
+              "raw_value": 25,
+              "record_offset": 44,
+              "source_offset": 92,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_010101",
+              "names": {
+                "ja": "お化けクルミの殻",
+                "fr": "Noix fantôme",
+                "en": "Ghost Walnut"
+              }
+            },
+            {
+              "numeric_id": 1298877040,
+              "raw_value": 10,
+              "record_offset": 56,
+              "source_offset": 104,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_005001",
+              "names": {
+                "ja": "風印の欠片",
+                "fr": "Éclat de vent",
+                "en": "Wind Shard"
+              }
+            },
+            {
+              "numeric_id": 1178850269,
+              "raw_value": 10,
+              "record_offset": 68,
+              "source_offset": 116,
+              "subgroup_index": 0,
+              "resolved_item": "itm11_001001",
+              "names": {
+                "ja": "ヒールポーションⅠ",
+                "fr": "Potion de soin ",
+                "en": "Heal Potion"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 136,
+          "raw_bounds_pair": [
+            20,
+            24
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2155409474,
+              "raw_value": 25,
+              "record_offset": 120,
+              "source_offset": 168,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_010101",
+              "names": {
+                "ja": "お化けクルミの殻",
+                "fr": "Noix fantôme",
+                "en": "Ghost Walnut"
+              }
+            },
+            {
+              "numeric_id": 1298877040,
+              "raw_value": 10,
+              "record_offset": 132,
+              "source_offset": 180,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_005001",
+              "names": {
+                "ja": "風印の欠片",
+                "fr": "Éclat de vent",
+                "en": "Wind Shard"
+              }
+            },
+            {
+              "numeric_id": 1178850269,
+              "raw_value": 10,
+              "record_offset": 144,
+              "source_offset": 192,
+              "subgroup_index": 1,
+              "resolved_item": "itm11_001001",
+              "names": {
+                "ja": "ヒールポーションⅠ",
+                "fr": "Potion de soin ",
+                "en": "Heal Potion"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 212,
+          "raw_bounds_pair": [
+            25,
+            35
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2155409474,
+              "raw_value": 30,
+              "record_offset": 196,
+              "source_offset": 244,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_010101",
+              "names": {
+                "ja": "お化けクルミの殻",
+                "fr": "Noix fantôme",
+                "en": "Ghost Walnut"
+              }
+            },
+            {
+              "numeric_id": 2741316444,
+              "raw_value": 10,
+              "record_offset": 208,
+              "source_offset": 256,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_005003",
+              "names": {
+                "ja": "風印の小輝石",
+                "fr": "Mini-cristal vent",
+                "en": "Mini Wind Crystal"
+              }
+            },
+            {
+              "numeric_id": 3746202215,
+              "raw_value": 10,
+              "record_offset": 220,
+              "source_offset": 268,
+              "subgroup_index": 2,
+              "resolved_item": "itm11_001002",
+              "names": {
+                "ja": "ヒールポーションⅡ",
+                "fr": "Potion de soin Ⅱ",
+                "en": "Heal Potion Ⅱ"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 288,
+          "raw_bounds_pair": [
+            36,
+            50
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1853264238,
+              "raw_value": 15,
+              "record_offset": 272,
+              "source_offset": 320,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_010103",
+              "names": {
+                "ja": "爆弾クルミ",
+                "fr": "Noix volatile",
+                "en": "Volatile Walnut"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 340,
+          "raw_bounds_pair": [
+            51,
+            80
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 2266313819,
+              "raw_value": 15,
+              "record_offset": 324,
+              "source_offset": 372,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_010105",
+              "names": {
+                "ja": "爆裂クルミ",
+                "fr": "Noix explosive",
+                "en": "Explosive Walnut"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 5,
+          "source_offset": 392,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 4245619719,
+              "raw_value": 15,
+              "record_offset": 376,
+              "source_offset": 424,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_010151",
+              "names": {
+                "ja": "激烈クルミ",
+                "fr": "noix douloureuse",
+                "en": "Painful Walnut"
+              }
+            },
+            {
+              "numeric_id": 2266313819,
+              "raw_value": 30,
+              "record_offset": 388,
+              "source_offset": 436,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_010105",
+              "names": {
+                "ja": "爆裂クルミ",
+                "fr": "Noix explosive",
+                "en": "Explosive Walnut"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 2155409474,
+          "raw_value": 25,
+          "record_offset": 44,
+          "source_offset": 92,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_010101"
+        },
+        {
+          "numeric_id": 1298877040,
+          "raw_value": 10,
+          "record_offset": 56,
+          "source_offset": 104,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_005001"
+        },
+        {
+          "numeric_id": 1178850269,
+          "raw_value": 10,
+          "record_offset": 68,
+          "source_offset": 116,
+          "subgroup_index": 0,
+          "resolved_item": "itm11_001001"
+        },
+        {
+          "numeric_id": 2155409474,
+          "raw_value": 25,
+          "record_offset": 120,
+          "source_offset": 168,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_010101"
+        },
+        {
+          "numeric_id": 1298877040,
+          "raw_value": 10,
+          "record_offset": 132,
+          "source_offset": 180,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_005001"
+        },
+        {
+          "numeric_id": 1178850269,
+          "raw_value": 10,
+          "record_offset": 144,
+          "source_offset": 192,
+          "subgroup_index": 1,
+          "resolved_item": "itm11_001001"
+        },
+        {
+          "numeric_id": 2155409474,
+          "raw_value": 30,
+          "record_offset": 196,
+          "source_offset": 244,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_010101"
+        },
+        {
+          "numeric_id": 2741316444,
+          "raw_value": 10,
+          "record_offset": 208,
+          "source_offset": 256,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_005003"
+        },
+        {
+          "numeric_id": 3746202215,
+          "raw_value": 10,
+          "record_offset": 220,
+          "source_offset": 268,
+          "subgroup_index": 2,
+          "resolved_item": "itm11_001002"
+        },
+        {
+          "numeric_id": 1853264238,
+          "raw_value": 15,
+          "record_offset": 272,
+          "source_offset": 320,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_010103"
+        },
+        {
+          "numeric_id": 2266313819,
+          "raw_value": 15,
+          "record_offset": 324,
+          "source_offset": 372,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_010105"
+        },
+        {
+          "numeric_id": 4245619719,
+          "raw_value": 15,
+          "record_offset": 376,
+          "source_offset": 424,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_010151"
+        },
+        {
+          "numeric_id": 2266313819,
+          "raw_value": 30,
+          "record_offset": 388,
+          "source_offset": 436,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_010105"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "7B53BF16": {
+      "serialized_subgroup_count": 6,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 472,
+          "raw_bounds_pair": [
+            1,
+            19
+          ],
+          "raw_params_dd": [
+            1,
+            2
+          ],
+          "item_references": [
+            {
+              "numeric_id": 426877432,
+              "raw_value": 25,
+              "record_offset": 44,
+              "source_offset": 504,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_010102",
+              "names": {
+                "ja": "壊れた仮面",
+                "fr": "Masque brisé",
+                "en": "Broken Mask"
+              }
+            },
+            {
+              "numeric_id": 1608443294,
+              "raw_value": 10,
+              "record_offset": 56,
+              "source_offset": 516,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_006001",
+              "names": {
+                "ja": "土印の欠片",
+                "fr": "Éclat de terre",
+                "en": "Earth Shard"
+              }
+            },
+            {
+              "numeric_id": 3578133883,
+              "raw_value": 10,
+              "record_offset": 68,
+              "source_offset": 528,
+              "subgroup_index": 0,
+              "resolved_item": "itm11_008003",
+              "names": {
+                "ja": "目覚めのハーブ",
+                "fr": "Herbe de réveil",
+                "en": "Reveille Herb"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 548,
+          "raw_bounds_pair": [
+            20,
+            24
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 426877432,
+              "raw_value": 25,
+              "record_offset": 120,
+              "source_offset": 580,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_010102",
+              "names": {
+                "ja": "壊れた仮面",
+                "fr": "Masque brisé",
+                "en": "Broken Mask"
+              }
+            },
+            {
+              "numeric_id": 1608443294,
+              "raw_value": 10,
+              "record_offset": 132,
+              "source_offset": 592,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_006001",
+              "names": {
+                "ja": "土印の欠片",
+                "fr": "Éclat de terre",
+                "en": "Earth Shard"
+              }
+            },
+            {
+              "numeric_id": 3578133883,
+              "raw_value": 10,
+              "record_offset": 144,
+              "source_offset": 604,
+              "subgroup_index": 1,
+              "resolved_item": "itm11_008003",
+              "names": {
+                "ja": "目覚めのハーブ",
+                "fr": "Herbe de réveil",
+                "en": "Reveille Herb"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 624,
+          "raw_bounds_pair": [
+            25,
+            35
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 426877432,
+              "raw_value": 30,
+              "record_offset": 196,
+              "source_offset": 656,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_010102",
+              "names": {
+                "ja": "壊れた仮面",
+                "fr": "Masque brisé",
+                "en": "Broken Mask"
+              }
+            },
+            {
+              "numeric_id": 2983232690,
+              "raw_value": 10,
+              "record_offset": 208,
+              "source_offset": 668,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_006003",
+              "names": {
+                "ja": "土印の小輝石",
+                "fr": "Mini-cristal terre",
+                "en": "Mini Earth Crystal"
+              }
+            },
+            {
+              "numeric_id": 3578133883,
+              "raw_value": 10,
+              "record_offset": 220,
+              "source_offset": 680,
+              "subgroup_index": 2,
+              "resolved_item": "itm11_008003",
+              "names": {
+                "ja": "目覚めのハーブ",
+                "fr": "Herbe de réveil",
+                "en": "Reveille Herb"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 700,
+          "raw_bounds_pair": [
+            36,
+            50
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 4027712717,
+              "raw_value": 15,
+              "record_offset": 272,
+              "source_offset": 732,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_010104",
+              "names": {
+                "ja": "古びた仮面",
+                "fr": "Vieux masque",
+                "en": "Old Mask"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 752,
+          "raw_bounds_pair": [
+            51,
+            80
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 505177569,
+              "raw_value": 15,
+              "record_offset": 324,
+              "source_offset": 784,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_010106",
+              "names": {
+                "ja": "妖精の仮面",
+                "fr": "Masque de fée",
+                "en": "Faerie Mask"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 5,
+          "source_offset": 804,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1678136765,
+              "raw_value": 15,
+              "record_offset": 376,
+              "source_offset": 836,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_010152",
+              "names": {
+                "ja": "妖魔の仮面",
+                "fr": "masque de djinn",
+                "en": "Djinn Mask"
+              }
+            },
+            {
+              "numeric_id": 505177569,
+              "raw_value": 30,
+              "record_offset": 388,
+              "source_offset": 848,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_010106",
+              "names": {
+                "ja": "妖精の仮面",
+                "fr": "Masque de fée",
+                "en": "Faerie Mask"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 426877432,
+          "raw_value": 25,
+          "record_offset": 44,
+          "source_offset": 504,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_010102"
+        },
+        {
+          "numeric_id": 1608443294,
+          "raw_value": 10,
+          "record_offset": 56,
+          "source_offset": 516,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_006001"
+        },
+        {
+          "numeric_id": 3578133883,
+          "raw_value": 10,
+          "record_offset": 68,
+          "source_offset": 528,
+          "subgroup_index": 0,
+          "resolved_item": "itm11_008003"
+        },
+        {
+          "numeric_id": 426877432,
+          "raw_value": 25,
+          "record_offset": 120,
+          "source_offset": 580,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_010102"
+        },
+        {
+          "numeric_id": 1608443294,
+          "raw_value": 10,
+          "record_offset": 132,
+          "source_offset": 592,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_006001"
+        },
+        {
+          "numeric_id": 3578133883,
+          "raw_value": 10,
+          "record_offset": 144,
+          "source_offset": 604,
+          "subgroup_index": 1,
+          "resolved_item": "itm11_008003"
+        },
+        {
+          "numeric_id": 426877432,
+          "raw_value": 30,
+          "record_offset": 196,
+          "source_offset": 656,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_010102"
+        },
+        {
+          "numeric_id": 2983232690,
+          "raw_value": 10,
+          "record_offset": 208,
+          "source_offset": 668,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_006003"
+        },
+        {
+          "numeric_id": 3578133883,
+          "raw_value": 10,
+          "record_offset": 220,
+          "source_offset": 680,
+          "subgroup_index": 2,
+          "resolved_item": "itm11_008003"
+        },
+        {
+          "numeric_id": 4027712717,
+          "raw_value": 15,
+          "record_offset": 272,
+          "source_offset": 732,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_010104"
+        },
+        {
+          "numeric_id": 505177569,
+          "raw_value": 15,
+          "record_offset": 324,
+          "source_offset": 784,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_010106"
+        },
+        {
+          "numeric_id": 1678136765,
+          "raw_value": 15,
+          "record_offset": 376,
+          "source_offset": 836,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_010152"
+        },
+        {
+          "numeric_id": 505177569,
+          "raw_value": 30,
+          "record_offset": 388,
+          "source_offset": 848,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_010106"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "9DFC77D8": {
+      "serialized_subgroup_count": 7,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 3340,
+          "raw_bounds_pair": [
+            1,
+            9
+          ],
+          "raw_params_dd": [
+            1,
+            2
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1553425777,
+              "raw_value": 25,
+              "record_offset": 44,
+              "source_offset": 3372,
+              "subgroup_index": 0,
+              "resolved_item": "itm13_020202",
+              "names": {
+                "ja": "糸玉",
+                "fr": "Boule de fil",
+                "en": "Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 4124519701,
+              "raw_value": 10,
+              "record_offset": 56,
+              "source_offset": 3384,
+              "subgroup_index": 0,
+              "resolved_item": "itm15_004001",
+              "names": {
+                "ja": "水印の欠片",
+                "fr": "Éclat d'eau",
+                "en": "Water Shard"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 1,
+          "source_offset": 3404,
+          "raw_bounds_pair": [
+            10,
+            19
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1553425777,
+              "raw_value": 30,
+              "record_offset": 108,
+              "source_offset": 3436,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_020202",
+              "names": {
+                "ja": "糸玉",
+                "fr": "Boule de fil",
+                "en": "Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 3315479755,
+              "raw_value": 25,
+              "record_offset": 120,
+              "source_offset": 3448,
+              "subgroup_index": 1,
+              "resolved_item": "itm13_020201",
+              "names": {
+                "ja": "蜘蛛の毒牙",
+                "fr": "Croc empoisonné",
+                "en": "Poison Spider Fang"
+              }
+            },
+            {
+              "numeric_id": 4124519701,
+              "raw_value": 10,
+              "record_offset": 132,
+              "source_offset": 3460,
+              "subgroup_index": 1,
+              "resolved_item": "itm15_004001",
+              "names": {
+                "ja": "水印の欠片",
+                "fr": "Éclat d'eau",
+                "en": "Water Shard"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 2,
+          "source_offset": 3480,
+          "raw_bounds_pair": [
+            20,
+            27
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1553425777,
+              "raw_value": 30,
+              "record_offset": 184,
+              "source_offset": 3512,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020202",
+              "names": {
+                "ja": "糸玉",
+                "fr": "Boule de fil",
+                "en": "Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 3315479755,
+              "raw_value": 30,
+              "record_offset": 196,
+              "source_offset": 3524,
+              "subgroup_index": 2,
+              "resolved_item": "itm13_020201",
+              "names": {
+                "ja": "蜘蛛の毒牙",
+                "fr": "Croc empoisonné",
+                "en": "Poison Spider Fang"
+              }
+            },
+            {
+              "numeric_id": 2983232690,
+              "raw_value": 10,
+              "record_offset": 208,
+              "source_offset": 3536,
+              "subgroup_index": 2,
+              "resolved_item": "itm15_006003",
+              "names": {
+                "ja": "土印の小輝石",
+                "fr": "Mini-cristal terre",
+                "en": "Mini Earth Crystal"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 3,
+          "source_offset": 3556,
+          "raw_bounds_pair": [
+            28,
+            35
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1553425777,
+              "raw_value": 30,
+              "record_offset": 260,
+              "source_offset": 3588,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020202",
+              "names": {
+                "ja": "糸玉",
+                "fr": "Boule de fil",
+                "en": "Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 3315479755,
+              "raw_value": 30,
+              "record_offset": 272,
+              "source_offset": 3600,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020201",
+              "names": {
+                "ja": "蜘蛛の毒牙",
+                "fr": "Croc empoisonné",
+                "en": "Poison Spider Fang"
+              }
+            },
+            {
+              "numeric_id": 730879463,
+              "raw_value": 15,
+              "record_offset": 284,
+              "source_offset": 3612,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020203",
+              "names": {
+                "ja": "蜘蛛の体液",
+                "fr": "Fluide d'araignée",
+                "en": "Spider Fluid"
+              }
+            },
+            {
+              "numeric_id": 3052716100,
+              "raw_value": 10,
+              "record_offset": 296,
+              "source_offset": 3624,
+              "subgroup_index": 3,
+              "resolved_item": "itm13_020204",
+              "names": {
+                "ja": "蜘蛛の鉄糸",
+                "fr": "Fil de fer",
+                "en": "Iron Thread"
+              }
+            },
+            {
+              "numeric_id": 2983232690,
+              "raw_value": 10,
+              "record_offset": 308,
+              "source_offset": 3636,
+              "subgroup_index": 3,
+              "resolved_item": "itm15_006003",
+              "names": {
+                "ja": "土印の小輝石",
+                "fr": "Mini-cristal terre",
+                "en": "Mini Earth Crystal"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 4,
+          "source_offset": 3656,
+          "raw_bounds_pair": [
+            36,
+            50
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3270766802,
+              "raw_value": 20,
+              "record_offset": 360,
+              "source_offset": 3688,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020205",
+              "names": {
+                "ja": "蜘蛛の猛毒牙",
+                "fr": "Croc d'araignée toxique",
+                "en": "Toxic Spider Fang"
+              }
+            },
+            {
+              "numeric_id": 1543151976,
+              "raw_value": 15,
+              "record_offset": 372,
+              "source_offset": 3700,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020206",
+              "names": {
+                "ja": "鋼糸玉",
+                "fr": "Boule de fil d'acier",
+                "en": "Steel Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 754815486,
+              "raw_value": 10,
+              "record_offset": 384,
+              "source_offset": 3712,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020207",
+              "names": {
+                "ja": "蜘蛛の粘着液",
+                "fr": "Toile d'araignée",
+                "en": "Spider Web Fluid"
+              }
+            },
+            {
+              "numeric_id": 3158477935,
+              "raw_value": 5,
+              "record_offset": 396,
+              "source_offset": 3724,
+              "subgroup_index": 4,
+              "resolved_item": "itm13_020208",
+              "names": {
+                "ja": "蜘蛛の鋼糸",
+                "fr": "Fil d'acier",
+                "en": "Steel Thread"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 5,
+          "source_offset": 3744,
+          "raw_bounds_pair": [
+            51,
+            80
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3410345209,
+              "raw_value": 17,
+              "record_offset": 448,
+              "source_offset": 3776,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_020209",
+              "names": {
+                "ja": "蜘蛛の劇毒牙",
+                "fr": "Croc pestilentiel",
+                "en": "Pestilent Spider Fang"
+              }
+            },
+            {
+              "numeric_id": 2877437212,
+              "raw_value": 12,
+              "record_offset": 460,
+              "source_offset": 3788,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_020210",
+              "names": {
+                "ja": "金剛糸玉",
+                "fr": "Boule de fil robuste",
+                "en": "Tough Thread Ball"
+              }
+            },
+            {
+              "numeric_id": 3699705226,
+              "raw_value": 7,
+              "record_offset": 472,
+              "source_offset": 3800,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_020211",
+              "names": {
+                "ja": "蜘蛛の強粘着液",
+                "fr": "Toile visqueuse",
+                "en": "Sticky Web Fluid"
+              }
+            },
+            {
+              "numeric_id": 1166824496,
+              "raw_value": 2,
+              "record_offset": 484,
+              "source_offset": 3812,
+              "subgroup_index": 5,
+              "resolved_item": "itm13_020212",
+              "names": {
+                "ja": "蜘蛛の金剛糸",
+                "fr": "Fil robuste",
+                "en": "Tough Thread"
+              }
+            }
+          ]
+        },
+        {
+          "subgroup_index": 6,
+          "source_offset": 3832,
+          "raw_bounds_pair": [
+            81,
+            130
+          ],
+          "raw_params_dd": [
+            1,
+            3
+          ],
+          "item_references": [
+            {
+              "numeric_id": 3102326926,
+              "raw_value": 12,
+              "record_offset": 536,
+              "source_offset": 3864,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_020251",
+              "names": {
+                "ja": "白金糸玉",
+                "fr": "boule soie platine",
+                "en": "Platinum Silk Ball"
+              }
+            },
+            {
+              "numeric_id": 568365364,
+              "raw_value": 2,
+              "record_offset": 548,
+              "source_offset": 3876,
+              "subgroup_index": 6,
+              "resolved_item": "itm13_020252",
+              "names": {
+                "ja": "蜘蛛の白金糸",
+                "fr": "mèche soie platine",
+                "en": "Strand of Platinum Silk"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 1553425777,
+          "raw_value": 25,
+          "record_offset": 44,
+          "source_offset": 3372,
+          "subgroup_index": 0,
+          "resolved_item": "itm13_020202"
+        },
+        {
+          "numeric_id": 4124519701,
+          "raw_value": 10,
+          "record_offset": 56,
+          "source_offset": 3384,
+          "subgroup_index": 0,
+          "resolved_item": "itm15_004001"
+        },
+        {
+          "numeric_id": 1553425777,
+          "raw_value": 30,
+          "record_offset": 108,
+          "source_offset": 3436,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_020202"
+        },
+        {
+          "numeric_id": 3315479755,
+          "raw_value": 25,
+          "record_offset": 120,
+          "source_offset": 3448,
+          "subgroup_index": 1,
+          "resolved_item": "itm13_020201"
+        },
+        {
+          "numeric_id": 4124519701,
+          "raw_value": 10,
+          "record_offset": 132,
+          "source_offset": 3460,
+          "subgroup_index": 1,
+          "resolved_item": "itm15_004001"
+        },
+        {
+          "numeric_id": 1553425777,
+          "raw_value": 30,
+          "record_offset": 184,
+          "source_offset": 3512,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020202"
+        },
+        {
+          "numeric_id": 3315479755,
+          "raw_value": 30,
+          "record_offset": 196,
+          "source_offset": 3524,
+          "subgroup_index": 2,
+          "resolved_item": "itm13_020201"
+        },
+        {
+          "numeric_id": 2983232690,
+          "raw_value": 10,
+          "record_offset": 208,
+          "source_offset": 3536,
+          "subgroup_index": 2,
+          "resolved_item": "itm15_006003"
+        },
+        {
+          "numeric_id": 1553425777,
+          "raw_value": 30,
+          "record_offset": 260,
+          "source_offset": 3588,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020202"
+        },
+        {
+          "numeric_id": 3315479755,
+          "raw_value": 30,
+          "record_offset": 272,
+          "source_offset": 3600,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020201"
+        },
+        {
+          "numeric_id": 730879463,
+          "raw_value": 15,
+          "record_offset": 284,
+          "source_offset": 3612,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020203"
+        },
+        {
+          "numeric_id": 3052716100,
+          "raw_value": 10,
+          "record_offset": 296,
+          "source_offset": 3624,
+          "subgroup_index": 3,
+          "resolved_item": "itm13_020204"
+        },
+        {
+          "numeric_id": 2983232690,
+          "raw_value": 10,
+          "record_offset": 308,
+          "source_offset": 3636,
+          "subgroup_index": 3,
+          "resolved_item": "itm15_006003"
+        },
+        {
+          "numeric_id": 3270766802,
+          "raw_value": 20,
+          "record_offset": 360,
+          "source_offset": 3688,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020205"
+        },
+        {
+          "numeric_id": 1543151976,
+          "raw_value": 15,
+          "record_offset": 372,
+          "source_offset": 3700,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020206"
+        },
+        {
+          "numeric_id": 754815486,
+          "raw_value": 10,
+          "record_offset": 384,
+          "source_offset": 3712,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020207"
+        },
+        {
+          "numeric_id": 3158477935,
+          "raw_value": 5,
+          "record_offset": 396,
+          "source_offset": 3724,
+          "subgroup_index": 4,
+          "resolved_item": "itm13_020208"
+        },
+        {
+          "numeric_id": 3410345209,
+          "raw_value": 17,
+          "record_offset": 448,
+          "source_offset": 3776,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_020209"
+        },
+        {
+          "numeric_id": 2877437212,
+          "raw_value": 12,
+          "record_offset": 460,
+          "source_offset": 3788,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_020210"
+        },
+        {
+          "numeric_id": 3699705226,
+          "raw_value": 7,
+          "record_offset": 472,
+          "source_offset": 3800,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_020211"
+        },
+        {
+          "numeric_id": 1166824496,
+          "raw_value": 2,
+          "record_offset": 484,
+          "source_offset": 3812,
+          "subgroup_index": 5,
+          "resolved_item": "itm13_020212"
+        },
+        {
+          "numeric_id": 3102326926,
+          "raw_value": 12,
+          "record_offset": 536,
+          "source_offset": 3864,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_020251"
+        },
+        {
+          "numeric_id": 568365364,
+          "raw_value": 2,
+          "record_offset": 548,
+          "source_offset": 3876,
+          "subgroup_index": 6,
+          "resolved_item": "itm13_020252"
+        }
+      ],
+      "probability_interpretation": "unresolved; raw values are not interpreted as weights or percentages; subgroup bounds are not assigned a level meaning",
+      "source_revision": "01.12 (inherited unchanged in indexed JP1.15 mount)"
+    },
+    "DF1DE540": {
+      "serialized_subgroup_count": 1,
+      "subgroups": [
+        {
+          "subgroup_index": 0,
+          "source_offset": 60,
+          "raw_bounds_pair": [
+            1,
+            99
+          ],
+          "raw_params_dd": [
+            1,
+            1
+          ],
+          "item_references": [
+            {
+              "numeric_id": 1131415895,
+              "raw_value": 5,
+              "record_offset": 44,
+              "source_offset": 92,
+              "subgroup_index": 0,
+              "resolved_item": "itm31_000053",
+              "names": {
+                "ja": "マカの花",
+                "fr": "Fleur de maka",
+                "en": "Maka Flower"
+              }
+            }
+          ]
+        }
+      ],
+      "item_references": [
+        {
+          "numeric_id": 1131415895,
+          "raw_value": 5,
+          "record_offset": 44,
+          "source_offset": 92,
+          "subgroup_index": 0,
+          "resolved_item": "itm31_000053"
+        }
+      ],
+      "scope": "qs1001 scenario-local override",
+      "probability_interpretation": "raw values; no percentages or quantities assigned"
+    }
+  },
+  "payload_comparisons": [
+    {
+      "jp_source": "reference/output/reverse-jp115/0112_gd_game_quest_common_0_29f.hpk",
+      "us_source": "project/rebirth_game_database/sources_extracted/USbase_gd_game_quest_common_0_29f.hpk",
+      "sha256": "348934212aafe42a2dce8e45795e2437c0a398d9efb4e69fac4b96892be53bc2",
+      "payload_identical": true
+    },
+    {
+      "jp_source": "project/rebirth_game_database/sources_extracted/0112_gd_game_map_f02_0_23a.hpk",
+      "us_source": "project/rebirth_game_database/sources_extracted/USbase_gd_game_map_f02_0_23a.hpk",
+      "sha256": "ed36ee1ca37741bf1a993a54cbdff884a2a4d3810908c8b72b1b071b8a0b307f",
+      "payload_identical": true
+    },
+    {
+      "jp_source": "project/rebirth_game_database/sources_extracted/0112_qs1001.hpk",
+      "us_source": "project/rebirth_game_database/sources_extracted/USbase_gd_game_quest_qs1001_0_29f.hpk",
+      "sha256": "d65c0e4569ca1421d4c33a8656e65f44a970f9073791dac5182176a4e03c4e9e",
+      "payload_identical": true
+    }
+  ],
+  "limits": [
+    "Not a complete bestiary of all phases and quests",
+    "Group activation not established",
+    "Raw spawn scalars are not named as levels or counts",
+    "Drop values are not percentages or quantities",
+    "Base HP calculation proven on JP engine; these US data payloads match byte for byte"
+  ]
+}

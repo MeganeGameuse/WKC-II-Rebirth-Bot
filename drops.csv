@@ -1,0 +1,163 @@
+﻿table_id,subgroup_index,item_id,name_en,name_fr,name_ja,raw_bound_1,raw_bound_2,raw_value,meaning
+21F6F57E,0,itm13_020101,Yellow Pollen Grain,Pollen jaune,黄色い花粉,1,19,25,not interpreted as percentage or quantity
+21F6F57E,0,itm15_005001,Wind Shard,Éclat de vent,風印の欠片,1,19,10,not interpreted as percentage or quantity
+21F6F57E,1,itm13_020101,Yellow Pollen Grain,Pollen jaune,黄色い花粉,20,35,30,not interpreted as percentage or quantity
+21F6F57E,1,itm13_020102,Vespid Exoskeleton,Carapace de vespide,蜂の外殻,20,35,25,not interpreted as percentage or quantity
+21F6F57E,1,itm13_020103,Vespid Stinger,Dard de vespide,蜂の針,20,35,15,not interpreted as percentage or quantity
+21F6F57E,1,itm15_005003,Mini Wind Crystal,Mini-cristal vent,風印の小輝石,20,35,10,not interpreted as percentage or quantity
+21F6F57E,2,itm13_020105,Honeycomb,Rayon de miel,ハチミツ,36,50,20,not interpreted as percentage or quantity
+21F6F57E,2,itm13_020106,Soldier Exoskeleton,Carapace de soldat,兵隊蜂の殻,36,50,15,not interpreted as percentage or quantity
+21F6F57E,2,itm13_020107,Soldier Stinger,Dard de soldat,兵隊蜂の針,36,50,10,not interpreted as percentage or quantity
+21F6F57E,2,itm13_020108,Soldier Jaw,Mâchoire de soldat,兵隊蜂の顎,36,50,5,not interpreted as percentage or quantity
+21F6F57E,3,itm13_020109,White Pollen Grain,Pollen blanc,白い花粉,51,80,17,not interpreted as percentage or quantity
+21F6F57E,3,itm13_020110,Hard Exoskeleton,Carapace dure,兵隊蜂の堅殻,51,80,12,not interpreted as percentage or quantity
+21F6F57E,3,itm13_020111,Paralyzing Stinger,Dard paralysant,兵隊蜂のしびれ針,51,80,7,not interpreted as percentage or quantity
+21F6F57E,3,itm13_020112,Hard Soldier Jaw,Mâchoire de soldat dure,兵隊蜂の堅顎,51,80,2,not interpreted as percentage or quantity
+21F6F57E,4,itm13_020151,Shiny Pollen Grain,graine pollen brillant,輝く花粉,81,130,17,not interpreted as percentage or quantity
+21F6F57E,4,itm13_020152,Elite Exoskeleton,exosquelette d'élite,隊長蜂の堅殻,81,130,12,not interpreted as percentage or quantity
+22CCC9B9,0,itm13_340004,Spider Claw+,Griffe d'araignée+,大蜘蛛の爪,1,19,20,not interpreted as percentage or quantity
+22CCC9B9,0,itm13_340401,Windspider Jaw,mand. araign. vent,大風蜘蛛の顎,1,19,5,not interpreted as percentage or quantity
+22CCC9B9,0,itm13_340001,Spider Corpse,Cadavre d'araignée,大蜘蛛の殻,1,19,20,not interpreted as percentage or quantity
+22CCC9B9,0,itm13_340402,Windspider Shell,carapace araign. vent,大風蜘蛛の卵殻,1,19,5,not interpreted as percentage or quantity
+22CCC9B9,0,itm13_340002,Spider Thread,Fil d'araignée,大蜘蛛の糸,1,19,25,not interpreted as percentage or quantity
+22CCC9B9,0,itm15_001001,Chromium Pearl Lv. 1,Perle de chrome I,刃金の珠玉【九級】,1,19,10,not interpreted as percentage or quantity
+22CCC9B9,0,itm15_002001,Guardian Pearl Lv. 1,Perle de gardien I,守護の珠玉【九級】,1,19,10,not interpreted as percentage or quantity
+22CCC9B9,1,itm13_340004,Spider Claw+,Griffe d'araignée+,大蜘蛛の爪,20,35,20,not interpreted as percentage or quantity
+22CCC9B9,1,itm13_340401,Windspider Jaw,mand. araign. vent,大風蜘蛛の顎,20,35,5,not interpreted as percentage or quantity
+22CCC9B9,1,itm13_340001,Spider Corpse,Cadavre d'araignée,大蜘蛛の殻,20,35,20,not interpreted as percentage or quantity
+22CCC9B9,1,itm13_340402,Windspider Shell,carapace araign. vent,大風蜘蛛の卵殻,20,35,5,not interpreted as percentage or quantity
+22CCC9B9,1,itm13_340002,Spider Thread,Fil d'araignée,大蜘蛛の糸,20,35,25,not interpreted as percentage or quantity
+22CCC9B9,1,itm15_001002,Chromium Pearl Lv. 2,Perle de chrome II,刃金の珠玉【八級】,20,35,10,not interpreted as percentage or quantity
+22CCC9B9,1,itm15_002002,Guardian Pearl Lv. 2,Perle de gardien II,守護の珠玉【八級】,20,35,10,not interpreted as percentage or quantity
+22CCC9B9,2,itm13_340403,Windspider Leg,patte araign. vent,大風蜘蛛の足,36,40,21,not interpreted as percentage or quantity
+22CCC9B9,2,itm13_340404,Windspider Claw,griffe araign. vent,大風蜘蛛のかぎ爪,36,40,18,not interpreted as percentage or quantity
+22CCC9B9,2,itm13_340405,Windspider Fang,croc araign. vent,大風蜘蛛の毒針,36,40,12,not interpreted as percentage or quantity
+22CCC9B9,2,itm13_340406,Windspider Body,corps araign. vent,大風蜘蛛の甲殻,36,40,5,not interpreted as percentage or quantity
+22CCC9B9,2,itm13_340407,Windspider Egg,œuf araign. vent,大風蜘蛛の卵,36,40,1,not interpreted as percentage or quantity
+22CCC9B9,2,itm15_001005,Chromium Pearl Lv. 5,Perle de chrome V,刃金の珠玉【五級】,36,40,21,not interpreted as percentage or quantity
+22CCC9B9,2,itm15_002005,Guardian Pearl Lv. 5,Perle de gardien V,守護の珠玉【五級】,36,40,21,not interpreted as percentage or quantity
+22CCC9B9,3,itm13_340403,Windspider Leg,patte araign. vent,大風蜘蛛の足,41,45,21,not interpreted as percentage or quantity
+22CCC9B9,3,itm13_340404,Windspider Claw,griffe araign. vent,大風蜘蛛のかぎ爪,41,45,18,not interpreted as percentage or quantity
+22CCC9B9,3,itm13_340405,Windspider Fang,croc araign. vent,大風蜘蛛の毒針,41,45,12,not interpreted as percentage or quantity
+22CCC9B9,3,itm13_340406,Windspider Body,corps araign. vent,大風蜘蛛の甲殻,41,45,5,not interpreted as percentage or quantity
+22CCC9B9,3,itm13_340407,Windspider Egg,œuf araign. vent,大風蜘蛛の卵,41,45,1,not interpreted as percentage or quantity
+22CCC9B9,3,itm15_001006,Chromium Pearl Lv. 6,Perle de chrome VI,刃金の珠玉【四級】,41,45,21,not interpreted as percentage or quantity
+22CCC9B9,3,itm15_002006,Guardian Pearl Lv. 6,Perle de gardien VI,守護の珠玉【四級】,41,45,21,not interpreted as percentage or quantity
+22CCC9B9,4,itm13_340403,Windspider Leg,patte araign. vent,大風蜘蛛の足,46,50,21,not interpreted as percentage or quantity
+22CCC9B9,4,itm13_340404,Windspider Claw,griffe araign. vent,大風蜘蛛のかぎ爪,46,50,18,not interpreted as percentage or quantity
+22CCC9B9,4,itm13_340405,Windspider Fang,croc araign. vent,大風蜘蛛の毒針,46,50,12,not interpreted as percentage or quantity
+22CCC9B9,4,itm13_340406,Windspider Body,corps araign. vent,大風蜘蛛の甲殻,46,50,5,not interpreted as percentage or quantity
+22CCC9B9,4,itm13_340407,Windspider Egg,œuf araign. vent,大風蜘蛛の卵,46,50,1,not interpreted as percentage or quantity
+22CCC9B9,4,itm15_001007,Chromium Pearl Lv. 7,Perle de chrome VII,刃金の珠玉【三級】,46,50,21,not interpreted as percentage or quantity
+22CCC9B9,4,itm15_002007,Guardian Pearl Lv. 7,Perle de gardien VII,守護の珠玉【三級】,46,50,21,not interpreted as percentage or quantity
+22CCC9B9,5,itm13_340408,Windspider Leg+,patte araign. vent+,大風蜘蛛の長足,51,55,45,not interpreted as percentage or quantity
+22CCC9B9,5,itm13_340409,Windspider Claw+,griffe araign. vent+,大風蜘蛛の鋭爪,51,55,18,not interpreted as percentage or quantity
+22CCC9B9,5,itm13_340410,Windspider Fang+,croc araign. vent+,大風蜘蛛の猛毒針,51,55,12,not interpreted as percentage or quantity
+22CCC9B9,5,itm13_340411,Windspider Body+,corps araign. vent+,大風蜘蛛の堅甲殻,51,55,3,not interpreted as percentage or quantity
+22CCC9B9,5,itm15_001008,Chromium Pearl Lv. 8,Perle de chrome VIII,刃金の珠玉【二級】,51,55,10,not interpreted as percentage or quantity
+22CCC9B9,5,itm15_002008,Guardian Pearl Lv. 8,Perle de gardien VIII,守護の珠玉【二級】,51,55,10,not interpreted as percentage or quantity
+22CCC9B9,6,itm13_340408,Windspider Leg+,patte araign. vent+,大風蜘蛛の長足,56,80,45,not interpreted as percentage or quantity
+22CCC9B9,6,itm13_340409,Windspider Claw+,griffe araign. vent+,大風蜘蛛の鋭爪,56,80,18,not interpreted as percentage or quantity
+22CCC9B9,6,itm13_340410,Windspider Fang+,croc araign. vent+,大風蜘蛛の猛毒針,56,80,12,not interpreted as percentage or quantity
+22CCC9B9,6,itm13_340411,Windspider Body+,corps araign. vent+,大風蜘蛛の堅甲殻,56,80,3,not interpreted as percentage or quantity
+22CCC9B9,6,itm15_001009,Chromium Pearl Lv. 9,Perle de chrome IX,刃金の珠玉【一級】,56,80,10,not interpreted as percentage or quantity
+22CCC9B9,6,itm15_002009,Guardian Pearl Lv. 9,Perle de gardien IX,守護の珠玉【一級】,56,80,10,not interpreted as percentage or quantity
+22CCC9B9,7,itm13_340413,Steel Windspider Claw,griffe araign. vent acier,大風蜘蛛の剛爪,81,130,50,not interpreted as percentage or quantity
+22CCC9B9,7,itm13_340414,Steel Windspider Jaw,mand. ar. vent acier,大風蜘蛛の剛顎,81,130,32,not interpreted as percentage or quantity
+22CCC9B9,7,itm13_340415,Windspider Sac,poche araign. vent,大風蜘蛛の糸袋,81,130,3,not interpreted as percentage or quantity
+22CCC9B9,7,itm13_340416,Windspider Gland,glande araign. vent,大風蜘蛛の尻子玉,81,130,1,not interpreted as percentage or quantity
+369B1E1D,0,itm13_310202,Troll-King Bangle,Bracelet roi troll,トロルキングの腕輪,1,19,12,not interpreted as percentage or quantity
+369B1E1D,0,itm13_310201,Cracked Armor Piece,Frag. armure fendue,ひびわれた鎧片,1,19,12,not interpreted as percentage or quantity
+369B1E1D,0,itm15_002002,Guardian Pearl Lv. 2,Perle de gardien II,守護の珠玉【八級】,1,19,18,not interpreted as percentage or quantity
+369B1E1D,0,itm15_001002,Chromium Pearl Lv. 2,Perle de chrome II,刃金の珠玉【八級】,1,19,15,not interpreted as percentage or quantity
+369B1E1D,0,itm15_005003,Mini Wind Crystal,Mini-cristal vent,風印の小輝石,1,19,20,not interpreted as percentage or quantity
+369B1E1D,1,itm13_310202,Troll-King Bangle,Bracelet roi troll,トロルキングの腕輪,20,35,12,not interpreted as percentage or quantity
+369B1E1D,1,itm13_310201,Cracked Armor Piece,Frag. armure fendue,ひびわれた鎧片,20,35,12,not interpreted as percentage or quantity
+369B1E1D,1,itm13_310007,Old Argent Coin,Pièce argentée,古代白銀貨,20,35,10,not interpreted as percentage or quantity
+369B1E1D,1,itm13_310003,Giant Blooddrop,Globule géant,巨人の血,20,35,10,not interpreted as percentage or quantity
+369B1E1D,1,itm15_002003,Guardian Pearl Lv. 3,Perle de gardien III,守護の珠玉【七級】,20,35,18,not interpreted as percentage or quantity
+369B1E1D,1,itm15_001003,Chromium Pearl Lv. 3,Perle de chrome III,刃金の珠玉【七級】,20,35,15,not interpreted as percentage or quantity
+369B1E1D,1,itm15_005004,Mini Wind Stone,Mini-pierre de vent,風印の小星石,20,35,20,not interpreted as percentage or quantity
+369B1E1D,2,itm13_310225,Troll-King Shield Bit,bout bouclier roi troll,トロルキングの盾片,36,40,18,not interpreted as percentage or quantity
+369B1E1D,2,itm13_310203,Troll-King Helm,Casque de roi troll,トロルキングの鎧片,36,40,15,not interpreted as percentage or quantity
+369B1E1D,2,itm13_310204,Troll-King Claw,Griffe de roi troll,トロルキングのかぎ爪,36,40,10,not interpreted as percentage or quantity
+369B1E1D,2,itm13_310205,Troll-King Mace,Masse de roi troll,巨人のメイス,36,40,10,not interpreted as percentage or quantity
+369B1E1D,2,itm13_310206,Troll-King Mask,Masque de roi troll,トロルキングの仮面,36,40,5,not interpreted as percentage or quantity
+369B1E1D,2,itm15_001005,Chromium Pearl Lv. 5,Perle de chrome V,刃金の珠玉【五級】,36,40,21,not interpreted as percentage or quantity
+369B1E1D,2,itm15_002005,Guardian Pearl Lv. 5,Perle de gardien V,守護の珠玉【五級】,36,40,21,not interpreted as percentage or quantity
+369B1E1D,3,itm13_310225,Troll-King Shield Bit,bout bouclier roi troll,トロルキングの盾片,41,45,18,not interpreted as percentage or quantity
+369B1E1D,3,itm13_310203,Troll-King Helm,Casque de roi troll,トロルキングの鎧片,41,45,15,not interpreted as percentage or quantity
+369B1E1D,3,itm13_310204,Troll-King Claw,Griffe de roi troll,トロルキングのかぎ爪,41,45,10,not interpreted as percentage or quantity
+369B1E1D,3,itm13_310205,Troll-King Mace,Masse de roi troll,巨人のメイス,41,45,10,not interpreted as percentage or quantity
+369B1E1D,3,itm13_310206,Troll-King Mask,Masque de roi troll,トロルキングの仮面,41,45,5,not interpreted as percentage or quantity
+369B1E1D,3,itm15_001006,Chromium Pearl Lv. 6,Perle de chrome VI,刃金の珠玉【四級】,41,45,21,not interpreted as percentage or quantity
+369B1E1D,3,itm15_002006,Guardian Pearl Lv. 6,Perle de gardien VI,守護の珠玉【四級】,41,45,21,not interpreted as percentage or quantity
+369B1E1D,4,itm13_310225,Troll-King Shield Bit,bout bouclier roi troll,トロルキングの盾片,46,50,18,not interpreted as percentage or quantity
+369B1E1D,4,itm13_310203,Troll-King Helm,Casque de roi troll,トロルキングの鎧片,46,50,15,not interpreted as percentage or quantity
+369B1E1D,4,itm13_310204,Troll-King Claw,Griffe de roi troll,トロルキングのかぎ爪,46,50,10,not interpreted as percentage or quantity
+369B1E1D,4,itm13_310205,Troll-King Mace,Masse de roi troll,巨人のメイス,46,50,10,not interpreted as percentage or quantity
+369B1E1D,4,itm13_310206,Troll-King Mask,Masque de roi troll,トロルキングの仮面,46,50,5,not interpreted as percentage or quantity
+369B1E1D,4,itm15_001007,Chromium Pearl Lv. 7,Perle de chrome VII,刃金の珠玉【三級】,46,50,21,not interpreted as percentage or quantity
+369B1E1D,4,itm15_002007,Guardian Pearl Lv. 7,Perle de gardien VII,守護の珠玉【三級】,46,50,21,not interpreted as percentage or quantity
+369B1E1D,5,itm13_310226,Troll-King Shield,bouclier roi troll,トロルキングの盾,51,55,35,not interpreted as percentage or quantity
+369B1E1D,5,itm13_310209,Silver Troll Maul,Molesteur de troll ,巨人の銀鎚,51,55,3,not interpreted as percentage or quantity
+369B1E1D,5,itm15_001008,Chromium Pearl Lv. 8,Perle de chrome VIII,刃金の珠玉【二級】,51,55,10,not interpreted as percentage or quantity
+369B1E1D,5,itm15_002008,Guardian Pearl Lv. 8,Perle de gardien VIII,守護の珠玉【二級】,51,55,10,not interpreted as percentage or quantity
+369B1E1D,6,itm13_310226,Troll-King Shield,bouclier roi troll,トロルキングの盾,56,80,35,not interpreted as percentage or quantity
+369B1E1D,6,itm13_310209,Silver Troll Maul,Molesteur de troll ,巨人の銀鎚,56,80,3,not interpreted as percentage or quantity
+369B1E1D,6,itm15_001009,Chromium Pearl Lv. 9,Perle de chrome IX,刃金の珠玉【一級】,56,80,10,not interpreted as percentage or quantity
+369B1E1D,6,itm15_002009,Guardian Pearl Lv. 9,Perle de gardien IX,守護の珠玉【一級】,56,80,10,not interpreted as percentage or quantity
+369B1E1D,7,itm13_310221,Gold Troll-King Helm,casque roi troll or,トロルキングの金鎧,81,130,60,not interpreted as percentage or quantity
+369B1E1D,7,itm13_310222,Gold Troll-King Claw,griffe roi troll or,トロルキングの金爪,81,130,32,not interpreted as percentage or quantity
+369B1E1D,7,itm13_310223,Gold Troll Mace,masse de troll en or,巨人の金鎚,81,130,3,not interpreted as percentage or quantity
+369B1E1D,7,itm13_310224,Troll-King Crown,Couronne roi troll,トロルキングの大王冠,81,130,1,not interpreted as percentage or quantity
+463396A6,0,itm13_010101,Ghost Walnut,Noix fantôme,お化けクルミの殻,1,19,25,not interpreted as percentage or quantity
+463396A6,0,itm15_005001,Wind Shard,Éclat de vent,風印の欠片,1,19,10,not interpreted as percentage or quantity
+463396A6,0,itm11_001001,Heal Potion,Potion de soin ,ヒールポーションⅠ,1,19,10,not interpreted as percentage or quantity
+463396A6,1,itm13_010101,Ghost Walnut,Noix fantôme,お化けクルミの殻,20,24,25,not interpreted as percentage or quantity
+463396A6,1,itm15_005001,Wind Shard,Éclat de vent,風印の欠片,20,24,10,not interpreted as percentage or quantity
+463396A6,1,itm11_001001,Heal Potion,Potion de soin ,ヒールポーションⅠ,20,24,10,not interpreted as percentage or quantity
+463396A6,2,itm13_010101,Ghost Walnut,Noix fantôme,お化けクルミの殻,25,35,30,not interpreted as percentage or quantity
+463396A6,2,itm15_005003,Mini Wind Crystal,Mini-cristal vent,風印の小輝石,25,35,10,not interpreted as percentage or quantity
+463396A6,2,itm11_001002,Heal Potion Ⅱ,Potion de soin Ⅱ,ヒールポーションⅡ,25,35,10,not interpreted as percentage or quantity
+463396A6,3,itm13_010103,Volatile Walnut,Noix volatile,爆弾クルミ,36,50,15,not interpreted as percentage or quantity
+463396A6,4,itm13_010105,Explosive Walnut,Noix explosive,爆裂クルミ,51,80,15,not interpreted as percentage or quantity
+463396A6,5,itm13_010151,Painful Walnut,noix douloureuse,激烈クルミ,81,130,15,not interpreted as percentage or quantity
+463396A6,5,itm13_010105,Explosive Walnut,Noix explosive,爆裂クルミ,81,130,30,not interpreted as percentage or quantity
+7B53BF16,0,itm13_010102,Broken Mask,Masque brisé,壊れた仮面,1,19,25,not interpreted as percentage or quantity
+7B53BF16,0,itm15_006001,Earth Shard,Éclat de terre,土印の欠片,1,19,10,not interpreted as percentage or quantity
+7B53BF16,0,itm11_008003,Reveille Herb,Herbe de réveil,目覚めのハーブ,1,19,10,not interpreted as percentage or quantity
+7B53BF16,1,itm13_010102,Broken Mask,Masque brisé,壊れた仮面,20,24,25,not interpreted as percentage or quantity
+7B53BF16,1,itm15_006001,Earth Shard,Éclat de terre,土印の欠片,20,24,10,not interpreted as percentage or quantity
+7B53BF16,1,itm11_008003,Reveille Herb,Herbe de réveil,目覚めのハーブ,20,24,10,not interpreted as percentage or quantity
+7B53BF16,2,itm13_010102,Broken Mask,Masque brisé,壊れた仮面,25,35,30,not interpreted as percentage or quantity
+7B53BF16,2,itm15_006003,Mini Earth Crystal,Mini-cristal terre,土印の小輝石,25,35,10,not interpreted as percentage or quantity
+7B53BF16,2,itm11_008003,Reveille Herb,Herbe de réveil,目覚めのハーブ,25,35,10,not interpreted as percentage or quantity
+7B53BF16,3,itm13_010104,Old Mask,Vieux masque,古びた仮面,36,50,15,not interpreted as percentage or quantity
+7B53BF16,4,itm13_010106,Faerie Mask,Masque de fée,妖精の仮面,51,80,15,not interpreted as percentage or quantity
+7B53BF16,5,itm13_010152,Djinn Mask,masque de djinn,妖魔の仮面,81,130,15,not interpreted as percentage or quantity
+7B53BF16,5,itm13_010106,Faerie Mask,Masque de fée,妖精の仮面,81,130,30,not interpreted as percentage or quantity
+9DFC77D8,0,itm13_020202,Thread Ball,Boule de fil,糸玉,1,9,25,not interpreted as percentage or quantity
+9DFC77D8,0,itm15_004001,Water Shard,Éclat d'eau,水印の欠片,1,9,10,not interpreted as percentage or quantity
+9DFC77D8,1,itm13_020202,Thread Ball,Boule de fil,糸玉,10,19,30,not interpreted as percentage or quantity
+9DFC77D8,1,itm13_020201,Poison Spider Fang,Croc empoisonné,蜘蛛の毒牙,10,19,25,not interpreted as percentage or quantity
+9DFC77D8,1,itm15_004001,Water Shard,Éclat d'eau,水印の欠片,10,19,10,not interpreted as percentage or quantity
+9DFC77D8,2,itm13_020202,Thread Ball,Boule de fil,糸玉,20,27,30,not interpreted as percentage or quantity
+9DFC77D8,2,itm13_020201,Poison Spider Fang,Croc empoisonné,蜘蛛の毒牙,20,27,30,not interpreted as percentage or quantity
+9DFC77D8,2,itm15_006003,Mini Earth Crystal,Mini-cristal terre,土印の小輝石,20,27,10,not interpreted as percentage or quantity
+9DFC77D8,3,itm13_020202,Thread Ball,Boule de fil,糸玉,28,35,30,not interpreted as percentage or quantity
+9DFC77D8,3,itm13_020201,Poison Spider Fang,Croc empoisonné,蜘蛛の毒牙,28,35,30,not interpreted as percentage or quantity
+9DFC77D8,3,itm13_020203,Spider Fluid,Fluide d'araignée,蜘蛛の体液,28,35,15,not interpreted as percentage or quantity
+9DFC77D8,3,itm13_020204,Iron Thread,Fil de fer,蜘蛛の鉄糸,28,35,10,not interpreted as percentage or quantity
+9DFC77D8,3,itm15_006003,Mini Earth Crystal,Mini-cristal terre,土印の小輝石,28,35,10,not interpreted as percentage or quantity
+9DFC77D8,4,itm13_020205,Toxic Spider Fang,Croc d'araignée toxique,蜘蛛の猛毒牙,36,50,20,not interpreted as percentage or quantity
+9DFC77D8,4,itm13_020206,Steel Thread Ball,Boule de fil d'acier,鋼糸玉,36,50,15,not interpreted as percentage or quantity
+9DFC77D8,4,itm13_020207,Spider Web Fluid,Toile d'araignée,蜘蛛の粘着液,36,50,10,not interpreted as percentage or quantity
+9DFC77D8,4,itm13_020208,Steel Thread,Fil d'acier,蜘蛛の鋼糸,36,50,5,not interpreted as percentage or quantity
+9DFC77D8,5,itm13_020209,Pestilent Spider Fang,Croc pestilentiel,蜘蛛の劇毒牙,51,80,17,not interpreted as percentage or quantity
+9DFC77D8,5,itm13_020210,Tough Thread Ball,Boule de fil robuste,金剛糸玉,51,80,12,not interpreted as percentage or quantity
+9DFC77D8,5,itm13_020211,Sticky Web Fluid,Toile visqueuse,蜘蛛の強粘着液,51,80,7,not interpreted as percentage or quantity
+9DFC77D8,5,itm13_020212,Tough Thread,Fil robuste,蜘蛛の金剛糸,51,80,2,not interpreted as percentage or quantity
+9DFC77D8,6,itm13_020251,Platinum Silk Ball,boule soie platine,白金糸玉,81,130,12,not interpreted as percentage or quantity
+9DFC77D8,6,itm13_020252,Strand of Platinum Silk,mèche soie platine,蜘蛛の白金糸,81,130,2,not interpreted as percentage or quantity
+DF1DE540,0,itm31_000053,Maka Flower,Fleur de maka,マカの花,1,99,5,not interpreted as percentage or quantity

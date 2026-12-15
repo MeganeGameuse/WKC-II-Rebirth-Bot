@@ -1,0 +1,8 @@
+{
+  "automated_tests": 27,
+  "status": "PASS",
+  "payload_identity_checks": 3,
+  "reproducibility": "seven export/staging files byte-identical",
+  "runtime_tested": false,
+  "scope": "Scoped Balastor definitions; not an exhaustive live-spawn census"
+}

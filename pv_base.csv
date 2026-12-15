@@ -1,0 +1,571 @@
+﻿monster_id,name_en,name_fr,profile_id,level,base_hp_max,scope
+base_e901,Popo,Popo,1518776C,6,607,profile_only_not_actual_spawn_level
+base_e901,Popo,Popo,1518776C,7,674,profile_only_not_actual_spawn_level
+base_e901,Popo,Popo,1518776C,8,741,profile_only_not_actual_spawn_level
+base_e901,Popo,Popo,1518776C,9,808,profile_only_not_actual_spawn_level
+base_e901,Popo,Popo,1518776C,10,875,profile_only_not_actual_spawn_level
+base_e902,Toto,Toto,8C1126D6,6,607,profile_only_not_actual_spawn_level
+base_e902,Toto,Toto,8C1126D6,7,674,profile_only_not_actual_spawn_level
+base_e902,Toto,Toto,8C1126D6,8,741,profile_only_not_actual_spawn_level
+base_e902,Toto,Toto,8C1126D6,9,808,profile_only_not_actual_spawn_level
+base_e902,Toto,Toto,8C1126D6,10,875,profile_only_not_actual_spawn_level
+base_e912,Briareus,Briareus,950A1797,26,4864,profile_only_not_actual_spawn_level
+base_e912,Briareus,Briareus,950A1797,27,5088,profile_only_not_actual_spawn_level
+base_e912,Briareus,Briareus,950A1797,28,5312,profile_only_not_actual_spawn_level
+base_e912,Briareus,Briareus,950A1797,29,5536,profile_only_not_actual_spawn_level
+base_e912,Briareus,Briareus,950A1797,30,5760,profile_only_not_actual_spawn_level
+base_e932,Weald,Weald,A73C7515,51,22680,profile_only_not_actual_spawn_level
+base_e932,Weald,Weald,A73C7515,52,24010,profile_only_not_actual_spawn_level
+base_e932,Weald,Weald,A73C7515,53,25340,profile_only_not_actual_spawn_level
+base_e932,Weald,Weald,A73C7515,54,26670,profile_only_not_actual_spawn_level
+base_e932,Weald,Weald,A73C7515,55,28000,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,1,35,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,1,35,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,2,41,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,2,41,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,3,48,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,3,48,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,4,54,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,4,54,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,5,60,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,5,60,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,6,63,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,6,63,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,7,66,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,7,66,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,8,69,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,8,69,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,9,71,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,9,71,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,10,74,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,10,74,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,11,78,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,11,78,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,12,82,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,12,82,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,13,87,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,13,87,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,14,91,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,14,91,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,15,95,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,15,95,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,16,99,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,16,99,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,17,104,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,17,104,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,18,108,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,18,108,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,19,113,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,19,113,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,20,117,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,20,117,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,21,125,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,21,125,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,22,133,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,22,133,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,23,141,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,23,141,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,24,149,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,24,149,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,25,157,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,25,157,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,26,166,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,26,166,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,27,175,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,27,175,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,28,183,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,28,183,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,29,192,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,29,192,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,30,200,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,30,200,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,31,204,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,31,204,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,32,209,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,32,209,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,33,213,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,33,213,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,34,218,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,34,218,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,35,222,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,35,222,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,36,235,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,36,235,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,37,249,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,37,249,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,38,262,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,38,262,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,39,276,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,39,276,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,40,289,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,40,289,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,41,303,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,41,303,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,42,318,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,42,318,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,43,332,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,43,332,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,44,347,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,44,347,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,45,361,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,45,361,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,46,376,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,46,376,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,47,391,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,47,391,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,48,407,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,48,407,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,49,422,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,49,422,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,50,437,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,50,437,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,51,455,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,51,455,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,52,473,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,52,473,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,53,491,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,53,491,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,54,508,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,54,508,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,55,526,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,55,526,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,56,541,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,56,541,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,57,556,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,57,556,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,58,572,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,58,572,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,59,587,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,59,587,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,60,602,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,60,602,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,61,617,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,61,617,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,62,632,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,62,632,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,63,647,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,63,647,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,64,662,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,64,662,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,65,677,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,65,677,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,66,691,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,66,691,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,67,705,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,67,705,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,68,719,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,68,719,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,69,732,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,69,732,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,70,746,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,70,746,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,71,763,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,71,763,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,72,780,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,72,780,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,73,796,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,73,796,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,74,813,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,74,813,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,75,829,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,75,829,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,76,843,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,76,843,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,77,857,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,77,857,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,78,871,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,78,871,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,79,885,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,79,885,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,80,899,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,80,899,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,81,912,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,81,912,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,82,925,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,82,925,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,83,939,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,83,939,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,84,952,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,84,952,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,85,965,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,85,965,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,86,985,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,86,985,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,87,1005,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,87,1005,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,88,1025,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,88,1025,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,89,1045,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,89,1045,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,90,1065,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,90,1065,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,91,1085,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,91,1085,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,92,1105,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,92,1105,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,93,1125,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,93,1125,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,94,1145,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,94,1145,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,95,1165,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,95,1165,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,96,1185,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,96,1185,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,97,1205,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,97,1205,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,98,1225,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,98,1225,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,99,1245,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,99,1245,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,100,1265,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,100,1265,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,101,1285,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,101,1285,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,102,1305,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,102,1305,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,103,1325,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,103,1325,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,104,1345,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,104,1345,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,105,1365,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,105,1365,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,106,1385,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,106,1385,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,107,1405,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,107,1405,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,108,1425,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,108,1425,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,109,1445,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,109,1445,profile_only_not_actual_spawn_level
+base_e0030,Polkan,polkan,40856996,110,1465,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,40856996,110,1465,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,1,35,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,2,41,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,3,48,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,4,54,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,5,60,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,6,63,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,7,66,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,8,69,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,9,71,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,10,74,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,11,78,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,12,82,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,13,87,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,14,91,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,15,95,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,16,99,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,17,104,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,18,108,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,19,113,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,20,117,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,21,125,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,22,133,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,23,141,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,24,149,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,25,157,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,26,166,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,27,175,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,28,183,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,29,192,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,30,200,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,31,204,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,32,209,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,33,213,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,34,218,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,35,222,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,36,235,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,37,249,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,38,262,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,39,276,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,40,289,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,41,303,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,42,318,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,43,332,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,44,347,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,45,361,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,46,376,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,47,391,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,48,407,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,49,422,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,50,437,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,51,455,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,52,473,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,53,491,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,54,508,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,55,526,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,56,541,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,57,556,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,58,572,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,59,587,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,60,602,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,61,617,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,62,632,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,63,647,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,64,662,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,65,677,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,66,691,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,67,705,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,68,719,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,69,732,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,70,746,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,71,763,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,72,780,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,73,796,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,74,813,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,75,829,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,76,843,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,77,857,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,78,871,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,79,885,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,80,899,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,81,912,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,82,925,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,83,939,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,84,952,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,85,965,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,86,985,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,87,1005,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,88,1025,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,89,1045,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,90,1065,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,91,1085,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,92,1105,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,93,1125,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,94,1145,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,95,1165,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,96,1185,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,97,1205,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,98,1225,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,99,1245,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,100,1265,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,101,1285,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,102,1305,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,103,1325,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,104,1345,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,105,1365,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,106,1385,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,107,1405,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,108,1425,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,109,1445,profile_only_not_actual_spawn_level
+base_e0031,Kibble,kibble,7DE54026,110,1465,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,1,25,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,2,30,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,3,34,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,4,39,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,5,43,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,6,45,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,7,47,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,8,49,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,9,51,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,10,53,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,11,56,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,12,59,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,13,62,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,14,65,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,15,68,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,16,71,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,17,74,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,18,78,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,19,81,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,20,84,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,21,91,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,22,98,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,23,105,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,24,111,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,25,118,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,26,126,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,27,134,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,28,141,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,29,149,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,30,156,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,31,159,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,32,163,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,33,166,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,34,170,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,35,173,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,36,184,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,37,195,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,38,206,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,39,217,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,40,228,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,41,240,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,42,252,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,43,264,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,44,276,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,45,288,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,46,301,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,47,314,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,48,327,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,49,339,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,50,352,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,51,367,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,52,382,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,53,398,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,54,413,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,55,428,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,56,441,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,57,454,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,58,467,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,59,480,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,60,493,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,61,505,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,62,518,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,63,530,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,64,543,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,65,555,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,66,566,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,67,577,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,68,589,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,69,600,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,70,611,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,71,625,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,72,639,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,73,653,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,74,666,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,75,680,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,76,691,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,77,703,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,78,714,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,79,726,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,80,737,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,81,748,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,82,759,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,83,770,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,84,780,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,85,791,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,86,807,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,87,824,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,88,840,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,89,857,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,90,873,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,91,889,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,92,906,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,93,922,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,94,939,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,95,955,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,96,971,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,97,988,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,98,1004,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,99,1021,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,100,1037,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,101,1053,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,102,1070,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,103,1086,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,104,1103,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,105,1119,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,106,1135,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,107,1152,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,108,1168,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,109,1185,profile_only_not_actual_spawn_level
+base_e0118,Windspider Sprog,jeune araign. de vent,9B4A88E8,110,1201,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,1,35,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,2,41,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,3,48,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,4,54,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,5,60,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,6,63,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,7,66,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,8,69,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,9,71,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,10,74,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,11,78,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,12,82,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,13,87,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,14,91,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,15,95,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,16,99,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,17,104,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,18,108,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,19,113,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,20,117,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,21,125,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,22,133,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,23,141,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,24,149,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,25,157,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,26,166,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,27,175,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,28,183,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,29,192,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,30,200,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,31,204,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,32,209,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,33,213,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,34,218,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,35,222,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,36,235,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,37,249,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,38,262,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,39,276,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,40,289,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,41,303,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,42,318,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,43,332,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,44,347,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,45,361,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,46,376,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,47,391,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,48,407,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,49,422,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,50,437,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,51,455,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,52,473,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,53,491,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,54,508,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,55,526,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,56,541,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,57,556,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,58,572,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,59,587,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,60,602,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,61,617,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,62,632,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,63,647,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,64,662,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,65,677,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,66,691,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,67,705,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,68,719,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,69,732,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,70,746,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,71,763,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,72,780,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,73,796,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,74,813,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,75,829,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,76,843,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,77,857,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,78,871,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,79,885,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,80,899,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,81,912,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,82,925,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,83,939,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,84,952,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,85,965,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,86,985,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,87,1005,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,88,1025,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,89,1045,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,90,1065,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,91,1085,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,92,1105,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,93,1125,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,94,1145,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,95,1165,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,96,1185,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,97,1205,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,98,1225,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,99,1245,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,100,1265,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,101,1285,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,102,1305,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,103,1325,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,104,1345,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,105,1365,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,106,1385,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,107,1405,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,108,1425,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,109,1445,profile_only_not_actual_spawn_level
+base_e0042,Giant Vespid,vespide géante,27400A4E,110,1465,profile_only_not_actual_spawn_level

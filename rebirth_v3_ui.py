@@ -180,6 +180,9 @@ def install(base):
             if val=='directory': return await i18n.send(i,embed=directory_card(i.guild),view=DirectoryView(i.user.id),ephemeral=True)
             if val=='builds': return await send_library(base,i)
             if val=='awards': return await send_awards(base,i)
+            if val=='wiki':
+                from rebirth_encyclopedie import send_encyclopedia
+                return await send_encyclopedia(base,i)
             if val=='roadmap': return await i18n.send(i,embed=roadmap_card(),ephemeral=True)
             if val=='sessions':
                 from rebirth_multijoueur import send_center
