@@ -1,5 +1,6 @@
 """Virtual achievements. No Discord API, role changes or gameplay claims."""
 from datetime import datetime, timezone
+from rebirth_dons_data import public_badge
 
 # Automatic distinctions reflect the current recorded evidence, not lifetime claims.
 AUTO = (
@@ -72,4 +73,5 @@ def earned(db,gid,uid,channel_id=None):
     result=[(emoji,name) for code,emoji,name,description,metric,goal in AUTO if p[metric]>=goal]
     awarded=manual_awards(db,gid,uid)
     result.extend((emoji,name) for code,(emoji,name,_) in MANUAL.items() if code in awarded)
+    if public_badge(db,gid,uid): result.append(("💎", "Bienfaiteur de Rebirth"))
     return result

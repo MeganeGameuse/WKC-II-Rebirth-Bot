@@ -38,6 +38,7 @@ from rebirth_community import welcome
 from rebirth_multijoueur import install as install_center
 from rebirth_tutoriels import install as install_tutoriels
 from rebirth_encyclopedie import install as install_encyclopedia
+from rebirth_dons import install as install_dons
 from rebirth_reactions import sync_existing_roles, install_sync_command
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
@@ -54,10 +55,12 @@ expiration_task = None
 expiration_worker = None
 center_task = None
 center_worker = None
+dons_worker = None
+dons_task = None
 notification_task = None
 deliver_updates = None
 async def setup_v3():
-    global deliver_updates, expiration_worker, center_worker
+    global deliver_updates, expiration_worker, center_worker, dons_worker
     await original_setup()
     i18n.configure(legacy)
     expiration_worker = install(legacy)
@@ -66,6 +69,7 @@ async def setup_v3():
     install_sync_command(legacy, reaction_lock)
     install_tutoriels(legacy)
     install_encyclopedia(legacy)
+    dons_worker = install_dons(legacy)
     i18n.install_retrofit(legacy)
     i18n.install_legacy_views(legacy)
     # Localize legacy command replies without replacing bot.py or the Railway storage path.
@@ -73,7 +77,7 @@ async def setup_v3():
         return await i18n.send(i,t[:1900],ephemeral=private,allowed_mentions=legacy.discord.AllowedMentions.none())
     legacy.reply=localized_reply
 async def ready_v3():
-    global notification_task, expiration_task, reaction_sync_done, center_task
+    global notification_task, expiration_task, reaction_sync_done, center_task, dons_task
     await original_ready()
     if legacy.failed or legacy.client.is_closed():
         return
@@ -86,6 +90,8 @@ async def ready_v3():
                 logging.exception("Synchronisation des réactions interrompue ; vérifier les panneaux et relancer /sync_roles")
     if center_task is None or center_task.done():
         center_task = asyncio.create_task(center_worker())
+    if dons_task is None or dons_task.done():
+        dons_task = asyncio.create_task(dons_worker())
     if notification_task is not None:
         return
     if expiration_task is None or expiration_task.done():

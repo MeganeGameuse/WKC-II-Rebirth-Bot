@@ -39,6 +39,11 @@ CATALOG = {
     'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
     'objet': 'Recherche un objet et ses sources référencées.',
     'materiau': 'Retrouve les monstres associés à un matériau, sans taux de drop supposé.',
+    'soutenir': 'Consulte le soutien facultatif et le compteur mensuel Rebirth.',
+    'donation': 'Accède au lien PayPal et aux instructions de participation.',
+    'financement': 'Consulte les participations nettes du mois.',
+    'mes_dons': 'Consulte tes participations privées et choisis leur visibilité.',
+    'bilan_financier': 'Consulte les bilans mensuels des participations.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
 RELEASE_NOTES = 'L’Encyclopédie royale est ouverte : recherche multilingue dans le premier lot de Balastor, fiches monstres, PV de base et sources de butin. Les taux de drop et les conditions d’apparition restent à confirmer. Les identifiants techniques sont masqués dans les fiches.'
@@ -120,6 +125,7 @@ def guide_embed(base,member):
             ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
             ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
+            ('💎 Soutien Rebirth',('soutenir','donation','financement','mes_dons','bilan_financier')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
     seen=set()
     for title,names in groups:
@@ -151,6 +157,8 @@ def updates_embed(before,after):
         if buf: e.add_field(name=name,value=buf,inline=False)
     if any(n in after and before.get(n)!=after[n] for n in ('encyclopedie','monstre','objet','materiau')):
         e.add_field(name='📖 Encyclopédie royale',value=RELEASE_NOTES,inline=False)
+    if any(n in after and before.get(n)!=after[n] for n in ('soutenir','donation','financement','mes_dons','bilan_financier')):
+        e.add_field(name='💎 Soutien Rebirth',value='Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.',inline=False)
     e.set_footer(text='⚜️ Rebirth • /guide pour le guide complet')
     return e
 
@@ -201,6 +209,7 @@ def install(base):
     @tree.command(name='nouveautes',description='Consulter les nouveautés récentes du bot')
     async def nouveautes(i:discord.Interaction):
         e=discord.Embed(title='⚜️ Nouveautés de Rebirth',description=RELEASE_NOTES,colour=0xD4AF37)
+        e.add_field(name='💎 Soutien Rebirth',value='Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.',inline=False)
         e.add_field(name='Guide',value='`/aide` : consulter • `/guide` : recevoir en MP • `/notifications` : gérer tes préférences.',inline=False)
         await i18n.send(i,embed=e,ephemeral=True)
 
