@@ -485,3 +485,6 @@ Consulte les participations nettes du mois.	View the net contributions for the m
 Consulte tes participations privées et choisis leur visibilité.	View your private contributions and choose their visibility.	支援履歴と公開設定を確認します。
 Consulte les bilans mensuels des participations.	View monthly contribution summaries.	月別の支援集計を確認します。
 Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.	Voluntary support: €100 monthly goal, verified payment counter and optional recognition. Community access remains free.	任意の支援：月額目標100ユーロ、確認済み支払いの集計、任意の支援者表示。コミュニティは無料です。
+Propose une photo de monstre à faire valider par le propriétaire.	Submit a monster photo for owner approval.	所有者の承認を受けるモンスター画像を提案します。
+📸 Photos du bestiaire	📸 Bestiary photos	📸 モンスター図鑑の画像
+Propose une capture avec /photo_monstre. Après validation, la photo est affichée et verrouillée.	Submit a screenshot with /photo_monstre. Once approved, it is displayed and locked.	/photo_monstre で画像を提案できます。承認後に表示され、変更できなくなります。

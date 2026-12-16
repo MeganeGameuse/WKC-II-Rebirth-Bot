@@ -36,6 +36,7 @@ CATALOG = {
     'guide': 'Demande un exemplaire de ce guide en message privé, sans abonnement automatique.',
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'encyclopedie': 'Recherche les monstres et objets de Balastor en FR, EN ou JP.',
+    'photo_monstre': 'Propose une photo de monstre à faire valider par le propriétaire.',
     'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
     'objet': 'Recherche un objet et ses sources référencées.',
     'materiau': 'Retrouve les monstres associés à un matériau, sans taux de drop supposé.',
@@ -123,7 +124,7 @@ def guide_embed(base,member):
     groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
             ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
-            ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau')),
+            ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau','photo_monstre')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('💎 Soutien Rebirth',('soutenir','donation','financement','mes_dons','bilan_financier')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
@@ -159,6 +160,8 @@ def updates_embed(before,after):
         e.add_field(name='📖 Encyclopédie royale',value=RELEASE_NOTES,inline=False)
     if any(n in after and before.get(n)!=after[n] for n in ('soutenir','donation','financement','mes_dons','bilan_financier')):
         e.add_field(name='💎 Soutien Rebirth',value='Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.',inline=False)
+    if 'photo_monstre' in after and before.get('photo_monstre')!=after['photo_monstre']:
+        e.add_field(name='📸 Photos du bestiaire',value='Propose une capture avec /photo_monstre. Après validation, la photo est affichée et verrouillée.',inline=False)
     e.set_footer(text='⚜️ Rebirth • /guide pour le guide complet')
     return e
 
@@ -210,6 +213,7 @@ def install(base):
     async def nouveautes(i:discord.Interaction):
         e=discord.Embed(title='⚜️ Nouveautés de Rebirth',description=RELEASE_NOTES,colour=0xD4AF37)
         e.add_field(name='💎 Soutien Rebirth',value='Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.',inline=False)
+        e.add_field(name='📸 Photos du bestiaire',value='Propose une capture avec /photo_monstre. Après validation, la photo est affichée et verrouillée.',inline=False)
         e.add_field(name='Guide',value='`/aide` : consulter • `/guide` : recevoir en MP • `/notifications` : gérer tes préférences.',inline=False)
         await i18n.send(i,embed=e,ephemeral=True)
 

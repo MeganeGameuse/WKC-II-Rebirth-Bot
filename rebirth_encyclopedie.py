@@ -67,6 +67,7 @@ class EncyclopediaView(discord.ui.View):
         super().__init__(timeout=900)
         self.base,self.uid,self.lang=base,uid,lang
         self.mode,self.query,self.kind,self.key,self.level,self.page=mode,query,kind,key,level,page
+        self.photo=None
         self.content=self.render()
 
     async def interaction_check(self,i):
@@ -83,7 +84,12 @@ class EncyclopediaView(discord.ui.View):
         try: v=self.state(**kw)
         except (sqlite3.Error,OSError):
             LOG.exception('Encyclopedia database error');return await i.response.send_message(tx(self.lang)[26],ephemeral=True)
-        await i.response.edit_message(embed=v.content,view=v,allowed_mentions=discord.AllowedMentions.none())
+        await i.response.edit_message(embed=v.content,view=v,attachments=v.files(),allowed_mentions=discord.AllowedMentions.none())
+
+    def files(self):
+        if not self.photo:return []
+        from rebirth_monster_photos import attachment
+        return [attachment(self.photo[0],self.photo[1])]
 
     def btn(self,label,callback,row=2,emoji=None,disabled=False):
         b=discord.ui.Button(label=label,emoji=emoji,row=row,disabled=disabled,style=discord.ButtonStyle.secondary)
@@ -144,7 +150,18 @@ class EncyclopediaView(discord.ui.View):
                 context=drop_contexts(g,tables,self.lang)
                 lines.append('• '+esc(display_name(x,self.lang))+(' — '+context if context else ''))
             e.add_field(name=f"💎 {d['drops']} ({len(unique)}) • {pages}",value=('\n'.join(lines) or t[5])[:1024],inline=False)
-            e.add_field(name='ℹ️',value=d['unknown'],inline=False);return e
+            e.add_field(name='ℹ️',value=d['unknown'],inline=False)
+            if self.base is not None:
+                from rebirth_monster_photos_data import approved
+                from rebirth_monster_photos import text
+                self.photo=approved(self.base.db,self.base.GID,r['id'])
+                if self.photo:
+                    e.set_image(url='attachment://monstre.'+self.photo[1])
+                    e.add_field(name='📸 '+text(self.lang,'photo'),value=text(self.lang,'locked')+' • '+text(self.lang,self.photo[2]),inline=False)
+                else:
+                    async def propose(i):await i.response.send_message(text(self.lang,'instructions'),ephemeral=True)
+                    self.btn(text(self.lang,'propose'),propose,row=1,emoji='📸')
+            return e
         sources=DB.item_sources(r['id']);self.select_entries(list({x['id']:x for x in sources}.values()))
         e=embed('💎 '+display_name(r,self.lang),f"🗺️ {d['zone']}\n{d['version']}",self.lang)
         lines=[]
@@ -164,7 +181,7 @@ async def send_encyclopedia(base,i,query='',kind=None,level=None):
         else: v=EncyclopediaView(base,i.user.id,lang,mode='results' if query or kind else 'home',query=query,kind=kind,level=level)
     except (sqlite3.Error,OSError):
         LOG.exception('Encyclopedia unavailable');return await i.response.send_message(tx(lang)[26],ephemeral=True)
-    await i.response.send_message(embed=v.content,view=v,ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+    await i.response.send_message(embed=v.content,view=v,files=v.files(),ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
 
 
 def install(base):

@@ -39,6 +39,7 @@ from rebirth_multijoueur import install as install_center
 from rebirth_tutoriels import install as install_tutoriels
 from rebirth_encyclopedie import install as install_encyclopedia
 from rebirth_dons import install as install_dons
+from rebirth_monster_photos import install as install_monster_photos
 from rebirth_reactions import sync_existing_roles, install_sync_command
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
@@ -68,6 +69,7 @@ async def setup_v3():
     deliver_updates = install_notifications(legacy)
     install_sync_command(legacy, reaction_lock)
     install_tutoriels(legacy)
+    install_monster_photos(legacy)
     install_encyclopedia(legacy)
     dons_worker = install_dons(legacy)
     i18n.install_retrofit(legacy)
