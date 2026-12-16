@@ -158,9 +158,8 @@ class EncyclopediaView(discord.ui.View):
                 if self.photo:
                     e.set_image(url='attachment://monstre.'+self.photo[1])
                     e.add_field(name='📸 '+text(self.lang,'photo'),value=text(self.lang,'locked')+' • '+text(self.lang,self.photo[2]),inline=False)
-                else:
-                    async def propose(i):await i.response.send_message(text(self.lang,'instructions'),ephemeral=True)
-                    self.btn(text(self.lang,'propose'),propose,row=1,emoji='📸')
+                async def propose(i):await i.response.send_message(text(self.lang,'instructions'),ephemeral=True)
+                self.btn(text(self.lang,'alternative' if self.photo else 'propose'),propose,row=1,emoji='📸')
             return e
         sources=DB.item_sources(r['id']);self.select_entries(list({x['id']:x for x in sources}.values()))
         e=embed('💎 '+display_name(r,self.lang),f"🗺️ {d['zone']}\n{d['version']}",self.lang)
