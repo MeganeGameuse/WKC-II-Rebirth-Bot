@@ -1,0 +1,3 @@
+# Preserve exact source bytes for SHA-256 verification
+data/sources/** -text
+data/rebirth_game.db binary

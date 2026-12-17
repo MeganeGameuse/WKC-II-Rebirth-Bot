@@ -234,3 +234,10 @@ backup-v28-*.json
 rapport-v28-*.json
 # Export de configuration du serveur (identifiants et permissions)
 configuration_serveur.json
+
+# Rebirth: artefacts locaux
+*.zip
+*.log
+community.sqlite3*
+.env.*
+!.env.example

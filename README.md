@@ -1,56 +1,39 @@
-# Plaine de Balastor — lot de données pour les essais
+# ⚜️ White Knight Chronicle Rebirth — GeoNetCompanion
 
-Références : US BLUS30784 01.01 et données JAP BCJS30042 01.15. Les trois archives de profils, drops et groupes de ce lot sont identiques octet par octet entre les sources US et JAP comparées.
+Bot Discord communautaire pour White Knight Chronicles II. Profils RPG, sessions multijoueurs, builds, distinctions, tutoriels, encyclopédie et soutien communautaire. Interfaces principales en français, anglais et japonais.
 
-## Monstres des groupes de scénario qs1001/f02
+## Démarrage
 
-| Nom US anglais | Nom dans la locale française US | Groupes définis |
-|---|---|---:|
-| Polkan | polkan | 6 |
-| Kibble | kibble | 8 |
-| Giant Vespid | vespide géante | 8 |
+Production Railway : `python rebirth_v3.py`.
 
-## Autres groupes locaux de f02
+Le bot s'appuie sur le volume Railway existant ; ne pas créer une nouvelle base communautaire ni modifier `bot.py` sans vérifier le chemin de stockage. Les variables et secrets restent dans Railway. `REBIRTH_PAYPAL_ME` configure le lien public de soutien ; les paiements sont validés manuellement avec le compte PayPal actuel.
 
-Ces définitions sont conservées à part : leur activation dépend de la progression, qui n’est pas encore interprétée.
+## Organisation
 
-| Nom US anglais | Nom dans la locale française US |
+| Dossier | Responsabilité |
 |---|---|
-| Windspider Sprog | jeune araign. de vent |
-| Popo | Popo |
-| Toto | Toto |
-| Briareus | Briareus |
-| Weald | Weald |
+| `geonet/core` | Portail, stockage, réactions, notifications |
+| `geonet/community` | Joueurs, expéditions, builds, distinctions |
+| `geonet/encyclopedia` | Recherche du jeu, bestiaire et photos |
+| `geonet/localization` | Traductions et préférences linguistiques |
+| `geonet/support` | Participations, compteur, gestion du rôle donateur |
+| `geonet/tutorials` | Guides officiels et leurs traductions |
+| `data` | Catalogue du jeu et sources Codex |
+| `tests` | Tests automatisés |
+| `tools` | Outils de maintenance |
+| `docs` | Documentation et historique |
 
-## Fichiers
+Voir [architecture et maintenance](docs/ARCHITECTURE.md). Le README d'origine du lot Balastor est conservé dans `data/sources/balastor/README.md` avec son empreinte originale. Les anciens guides de mise à jour sont dans `docs/historique/`.
 
-- `monstres.csv` : identifiants, noms officiels JA/EN/FR et comptes des groupes.
-- `pv_base.csv` : PV de base calculés selon le profil et le niveau ; plusieurs profils sont possibles pour un même monstre.
-- `drops.csv` : références d’objets avec noms officiels et sous-groupes préservés.
-- `balastor.json` : groupes, profils, courbes, tables et provenance détaillée.
-- `manifest.json` : comptes réels du lot.
+## Tests locaux
 
-## Points importants pour le test
-
-Les 22 groupes de scénario et les cinq groupes locaux sont des définitions présentes dans les fichiers. Cela ne signifie pas que les 27 groupes sont actifs simultanément. Le lot ne revendique pas toutes les phases ou toutes les quêtes de la zone.
-Les scalaires des groupes restent bruts : aucun niveau de génération ni nombre de monstres n’est inventé. Les niveaux de `pv_base.csv` appartiennent aux courbes de profils et ne fixent pas le niveau d’un ennemi rencontré.
-Les données de drops peuvent être remplacées par une table propre au scénario. Exemple : certains groupes Kibble de qs1001 utilisent la table locale DF1DE540, qui référence la Maka Flower / Fleur de maka. Ce cas ne doit pas être généralisé à tous les Kibbles.
-Les valeurs numériques de drops ne sont pas publiées comme des pourcentages ou des quantités. Les bornes des sous-groupes ne sont pas encore interprétées.
-Les seize arguments de statistiques dont le nom n’est pas prouvé restent anonymes. Le calcul des PV a été vérifié dans le moteur JAP ; les payloads US comparés sont identiques. La rencontre en jeu, ses modificateurs et son activation restent à valider.
-
-## Vérifications simples
-
-Pour le profil Vespide : niveau 2 → 41 PV de base ; niveau 5 → 60 PV ; niveau 7 → 66 PV. Ce sont des points de courbe, pas une affirmation de niveau de spawn.
-Les huit groupes Vespide de qs1001/f02 référencent le profil 27400A4E et la table de drops 21F6F57E. Les Kibbles conservent leurs deux profils et deux tables possibles ; aucune fusion par nom n’est faite.
-
-Depuis la racine du projet, les outils locaux permettent de consulter les données :
-
-```powershell
-python rebirth_game_database/tools/query.py stats base_e0030 --level 5
-python rebirth_game_database/tools/query.py stats base_e0031 --level 5
-python rebirth_game_database/tools/query.py drops base_e0042
+```bash
+python -m unittest discover -s tests -q
+python -m compileall -q geonet rebirth_v3.py tests tools
 ```
 
-Ce dossier est un lot de données, pas un patch RPCS3. Il ne contient pas les archives du jeu ni les sauvegardes. Aucun lancement du jeu n’est effectué par ces fichiers.
+Les tests ne nécessitent ni token ni connexion au serveur Discord ; ils ne remplacent pas les vérifications en production. L'encyclopédie initiale couvre Balastor, et ne confirme pas les taux de drop ou les conditions d'apparition.
 
-Comptes : 8 identités, 22 groupes qs1001, 5 groupes locaux, 92 courbes PV, 7 tables de drops sélectionnées.
+## Règles de maintenance
+
+Sauvegarder avant migration, préserver les données de production, éviter toute reconfiguration automatique des rôles et salons, maintenir les traductions FR/EN/JP et les notifications lors des nouvelles commandes. Ne jamais déposer `.env`, `community.sqlite3`, ses sauvegardes ni les données financières sur GitHub.

@@ -4,7 +4,7 @@ import sys
 import logging
 from pathlib import Path
 from dotenv import load_dotenv
-from rebirth_v3_storage import backup, migrate
+from geonet.core.rebirth_v3_storage import backup, migrate
 
 BASE=Path(__file__).resolve().parent
 load_dotenv(BASE/'.env')
@@ -27,20 +27,20 @@ if actual!=expected.resolve():
     legacy.db.close()
     raise SystemExit(f'V3 : le bot V2.8 ouvre {actual}, et non {expected}. Corriger le chemin SQLite avant de continuer.')
 migrate(legacy.db)
-import rebirth_i18n as i18n
-from rebirth_v3_ui import install
-from rebirth_notifications import install as install_notifications
+import geonet.localization.rebirth_i18n as i18n
+from geonet.core.rebirth_v3_ui import install
+from geonet.core.rebirth_notifications import install as install_notifications
 import asyncio
 original_setup = legacy.client.setup_hook
 original_ready = legacy.client.on_ready
 original_join = legacy.client.on_member_join
-from rebirth_community import welcome
-from rebirth_multijoueur import install as install_center
-from rebirth_tutoriels import install as install_tutoriels
-from rebirth_encyclopedie import install as install_encyclopedia
-from rebirth_dons import install as install_dons
-from rebirth_monster_photos import install as install_monster_photos
-from rebirth_reactions import sync_existing_roles, install_sync_command
+from geonet.community.rebirth_community import welcome
+from geonet.community.rebirth_multijoueur import install as install_center
+from geonet.tutorials.rebirth_tutoriels import install as install_tutoriels
+from geonet.encyclopedia.rebirth_encyclopedie import install as install_encyclopedia
+from geonet.support.rebirth_dons import install as install_dons
+from geonet.encyclopedia.rebirth_monster_photos import install as install_monster_photos
+from geonet.core.rebirth_reactions import sync_existing_roles, install_sync_command
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
 original_reaction_add = legacy.client.on_raw_reaction_add

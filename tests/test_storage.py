@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from datetime import datetime, timezone
 
-from rebirth_v3_storage import (migrate, backup, save_profile, change_session,
+from geonet.core.rebirth_v3_storage import (migrate, backup, save_profile, change_session,
                                session, expire_sessions, parse_departure, toggle_reminder, due_reminders, claim_reminder, finish_reminder)
 
 SCHEMA = '''CREATE TABLE profiles(uid INTEGER PRIMARY KEY,pseudo TEXT,platform TEXT,gr INTEGER);
