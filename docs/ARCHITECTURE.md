@@ -20,7 +20,8 @@ WKC-II-Rebirth-Bot/
 │   ├── encyclopedia/              # Recherche, fiches, photos et modération
 │   ├── localization/              # FR/EN/JP, catalogue TSV et préférences
 │   ├── support/                   # Soutien PayPal, compteur, registre
-│   └── tutorials/                 # Tutoriels et traductions
+│   ├── tutorials/                 # Tutoriels et traductions
+│   └── editorial/                 # Archiviste royal, catalogue et publications
 ├── data/
 │   ├── rebirth_game.db            # Données du jeu, lecture seule
 │   └── sources/balastor/           # Sources Codex, manifest et empreintes
@@ -60,3 +61,6 @@ Si `.env`, une base communautaire ou un export privé ont été suivis par Git, 
 `python tools/build_game_db.py --output /chemin/vers/base-test.db` (utiliser un chemin hors production). L'importateur actuel concerne uniquement Balastor.
 
 Après déploiement : `/audit`, `/moi`, `/multijoueur`, `/build`, `/distinctions`, `/encyclopedie`, `/monstre`, `/photos_en_attente`, `/financement`, `/guide`. Vérifier les boutons existants, les traductions, le compteur et la conservation des données. Ne pas republier les panneaux sauf nécessité.
+
+## Archiviste royal
+`/editorial` (propriétaire) et `/salons` (membres). Catalogue FR/EN/JP dans `geonet/editorial/catalogue.json`. Les références et décisions sont dans SQLite communautaire. Voir `docs/INSTALLATION-EDITORIAL.md`.

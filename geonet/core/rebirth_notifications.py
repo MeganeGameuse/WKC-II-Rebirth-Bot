@@ -11,6 +11,7 @@ from discord import app_commands
 # Public commands explicitly documented here are eligible for release notices.
 # Future additions: register the slash command AND add its usage to this catalogue.
 CATALOG = {
+    'salons': 'Explore les catégories et les salons accessibles, avec leurs guides et commandes.',
     'portail': 'Ouvre le menu interactif GeoNet depuis un salon accessible.',
     'aide': 'Affiche ce guide en privé dans Discord, sans envoyer de MP.',
     'profil': 'Crée ou consulte une fiche RPG. Les fiches privées restent masquées.',
@@ -121,7 +122,7 @@ def guide_embed(base,member):
     cmds=catalogue(base)
     e=discord.Embed(title='📖 Le grimoire de GeoNet',colour=0x203C61,
         description='Bienvenue à Balandor ! Les commandes ci-dessous s’utilisent **dans un salon de ton serveur Discord**, pas dans ce MP. Tape `/`, choisis Le Gardien de GeoNet puis la commande. Accepte le règlement au préalable. Les réponses privées ne sont visibles que par toi.')
-    groups=[('👤 Personnage et navigation',('portail','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
+    groups=[('👤 Personnage et navigation',('portail','salons','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
             ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
             ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau','photo_monstre')),
@@ -214,6 +215,7 @@ def install(base):
         e=discord.Embed(title='⚜️ Nouveautés de Rebirth',description=RELEASE_NOTES,colour=0xD4AF37)
         e.add_field(name='💎 Soutien Rebirth',value='Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifiés et reconnaissance au choix. Aucun accès communautaire payant.',inline=False)
         e.add_field(name='📸 Photos du bestiaire',value='Propose une première ou une meilleure capture avec /photo_monstre. Seul le propriétaire peut valider un remplacement.',inline=False)
+        e.add_field(name='🏰 Guide des salons',value='Utilise /salons pour explorer les catégories et les guides de chaque salon accessible.',inline=False)
         e.add_field(name='Guide',value='`/aide` : consulter • `/guide` : recevoir en MP • `/notifications` : gérer tes préférences.',inline=False)
         await i18n.send(i,embed=e,ephemeral=True)
 

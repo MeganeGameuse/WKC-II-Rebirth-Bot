@@ -1,0 +1,1 @@
+"""Royal editorial desk."""

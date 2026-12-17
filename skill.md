@@ -17,3 +17,8 @@
 - Soutien : 100 EUR/mois par défaut, PayPal.Me, vérification des paiements manuelle.
 - Ne pas versionner la base communautaire, les sauvegardes ni les secrets.
 - Voir `docs/ARCHITECTURE.md`.
+
+## Archiviste royal
+- Module `geonet/editorial` : `/editorial` propriétaire, `/salons` joueurs. 46 salons de référence ; aucun changement de structure Discord.
+- Consulter `docs/agents/agent-editorial-discord.md` et `docs/AUDIT-EDITORIAL-DISCORD.md` avant chaque publication. Prévisualiser, vérifier les contenus présents, publier uniquement sur confirmation ; préserver les panneaux fonctionnels.
+- Conserver les références SQLite et les trois langues. Pas de statut de jeu ni de progression inventés. Maintenance technique indépendante.
