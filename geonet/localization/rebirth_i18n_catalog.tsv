@@ -488,3 +488,6 @@ Soutien facultatif : objectif mensuel de 100 €, compteur de paiements vérifi�
 Propose une photo de monstre, même déjà illustré, à faire valider par le propriétaire.	Suggest a monster photo, even if one exists, for owner approval.	公式画像がある場合も、所有者の承認を受ける新しい画像を提案できます。
 📸 Photos du bestiaire	📸 Bestiary photos	📸 モンスター図鑑の画像
 Propose une première ou une meilleure capture avec /photo_monstre. Seul le propriétaire peut valider un remplacement.	Suggest a first or better screenshot with /photo_monstre. Only the owner can approve a replacement.	/photo_monstre で初回またはより良い画像を提案できます。変更の承認は所有者のみ可能です。
+Explore les catégories et les salons accessibles, avec leurs guides et commandes.	Explore accessible categories and channels, with their guides and commands.	閲覧できるカテゴリーとチャンネル、そのガイドやコマンドを確認できます。
+🏰 Guide des salons	🏰 Channel guide	🏰 チャンネルガイド
+Utilise /salons pour explorer les catégories et les guides de chaque salon accessible.	Use /salons to explore categories and guides for accessible channels.	/salons で閲覧できるカテゴリーやチャンネルのガイドを確認できます。

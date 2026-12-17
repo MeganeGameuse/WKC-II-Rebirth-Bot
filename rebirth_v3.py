@@ -41,6 +41,7 @@ from geonet.encyclopedia.rebirth_encyclopedie import install as install_encyclop
 from geonet.support.rebirth_dons import install as install_dons
 from geonet.encyclopedia.rebirth_monster_photos import install as install_monster_photos
 from geonet.core.rebirth_reactions import sync_existing_roles, install_sync_command
+from geonet.editorial.rebirth_editorial import install as install_editorial
 reaction_lock = asyncio.Lock()
 reaction_sync_done = False
 original_reaction_add = legacy.client.on_raw_reaction_add
@@ -72,6 +73,7 @@ async def setup_v3():
     install_monster_photos(legacy)
     install_encyclopedia(legacy)
     dons_worker = install_dons(legacy)
+    install_editorial(legacy)
     i18n.install_retrofit(legacy)
     i18n.install_legacy_views(legacy)
     # Localize legacy command replies without replacing bot.py or the Railway storage path.
