@@ -38,7 +38,6 @@ from geonet.community.rebirth_community import welcome
 from geonet.community.rebirth_multijoueur import install as install_center
 from geonet.tutorials.rebirth_tutoriels import install as install_tutoriels
 from geonet.encyclopedia.rebirth_encyclopedie import install as install_encyclopedia
-from geonet.encyclopedia.rebirth_equipement import install as install_equipment
 from geonet.support.rebirth_dons import install as install_dons
 from geonet.encyclopedia.rebirth_monster_photos import install as install_monster_photos
 from geonet.core.rebirth_reactions import sync_existing_roles, install_sync_command
@@ -73,7 +72,6 @@ async def setup_v3():
     install_tutoriels(legacy)
     install_monster_photos(legacy)
     install_encyclopedia(legacy)
-    install_equipment(legacy)
     dons_worker = install_dons(legacy)
     install_editorial(legacy)
     i18n.install_retrofit(legacy)
