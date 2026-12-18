@@ -119,9 +119,9 @@ class ModerationTests(unittest.IsolatedAsyncioTestCase):
         v=photos.Review(self.base,self.pid);await v.children[1].callback(self.interaction(9));self.assertEqual(get(self.db,42,self.pid)[6],'rejected')
     async def test_encyclopedia_image_navigation(self):
         with patch.dict(sys.modules,{'geonet.encyclopedia.rebirth_monster_photos':photos}),patch.object(encyclopedia.discord,'Embed',PhotoEmbed):
-            v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030');self.assertIsNone(v.photo);self.assertTrue(any(getattr(b,'label','')=='Proposer une photo' for b in v.children))
+            v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030',layout='full');self.assertIsNone(v.photo);self.assertTrue(any(getattr(b,'label','')=='Proposer une photo' for b in v.children))
             decide(self.db,42,self.pid,9,True)
-            v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030');self.assertEqual(v.content.image['url'],'attachment://monstre.png');self.assertEqual(v.files()[0].data,png());self.assertTrue(any(getattr(b,'label','')=='Proposer une autre photo' for b in v.children))
+            v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030',layout='full');self.assertEqual(v.content.image['url'],'attachment://monstre.png');self.assertEqual(v.files()[0].data,png());self.assertTrue(any(getattr(b,'label','')=='Proposer une autre photo' for b in v.children))
             j=v.state(lang='JP');self.assertEqual(j.files()[0].data,png());other=v.state(key='base_e0031');self.assertEqual(other.files(),[])
 
 class CommandTests(unittest.IsolatedAsyncioTestCase):

@@ -72,6 +72,8 @@ class DataTests(unittest.TestCase):
 class Embed:
     def __init__(self,**kw):self.__dict__.update(kw);self.fields=[];assert len(self.title)<=256 and len(self.description)<=4096
     def set_footer(self,**kw):self.footer=kw
+    def set_thumbnail(self,**kw):self.thumbnail=kw
+    def set_image(self,**kw):self.image=kw
     def add_field(self,**kw):assert 0<len(kw['value'])<=1024 and len(kw['name'])<=256;self.fields.append(kw)
 class Component:
     def __init__(self,**kw):self.__dict__.update(kw)
@@ -84,7 +86,7 @@ class View:
         total=sum(5 if isinstance(y,Select) else 1 for y in self.children+[x] if y.row==x.row);assert total<=5
         self.children.append(x)
 ns=types.SimpleNamespace
-fake=ns(Embed=Embed,ui=ns(View=View,Button=Component,Select=Select),SelectOption=Component,ButtonStyle=ns(secondary=2),utils=ns(escape_markdown=lambda s:s),app_commands=ns())
+fake=ns(File=lambda fp,filename=None:ns(filename=filename),Embed=Embed,ui=ns(View=View,Button=Component,Select=Select),SelectOption=Component,ButtonStyle=ns(secondary=2),utils=ns(escape_markdown=lambda s:s),app_commands=ns())
 with patch.dict(sys.modules,{'discord':fake,'geonet.localization.rebirth_langues':ns(language_for=lambda b,i:'JP')}):
     spec=importlib.util.spec_from_file_location('encyclopedia_ui_test',ROOT/'geonet/encyclopedia/rebirth_encyclopedie.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 class UITests(unittest.TestCase):

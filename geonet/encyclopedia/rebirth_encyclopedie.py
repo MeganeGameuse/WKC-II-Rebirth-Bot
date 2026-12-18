@@ -9,6 +9,7 @@ from geonet.encyclopedia.rebirth_encyclopedie_data import normalize
 from geonet.encyclopedia import rebirth_equipement as weapons
 from geonet.encyclopedia import rebirth_objets as objets
 from geonet.encyclopedia import rebirth_monstres as monstres
+from geonet.encyclopedia import rebirth_monster_models as models
 
 DB=GameDB()
 LOG=logging.getLogger(__name__)
@@ -122,11 +123,13 @@ def embed(title,desc,lang):
 
 
 class EncyclopediaView(discord.ui.View):
-    def __init__(self,base,uid,lang,mode='home',query='',kind=None,key=None,level=None,page=0,wtype=None):
+    def __init__(self,base,uid,lang,mode='home',query='',kind=None,key=None,level=None,page=0,wtype=None,layout='mobile'):
         super().__init__(timeout=900)
         self.base,self.uid,self.lang=base,uid,lang
         self.mode,self.query,self.kind,self.key,self.level,self.page,self.wtype=mode,query,kind,key,level,page,wtype
+        self.layout=layout
         self.photo=None
+        self.model_id=None
         self.content=self.render()
 
     async def interaction_check(self,i):
@@ -135,7 +138,8 @@ class EncyclopediaView(discord.ui.View):
         return await self.base.tree.interaction_check(i)
 
     def state(self,**changes):
-        args=dict(lang=self.lang,mode=self.mode,query=self.query,kind=self.kind,key=self.key,level=self.level,page=self.page,wtype=self.wtype)
+        args=dict(lang=self.lang,mode=self.mode,query=self.query,kind=self.kind,key=self.key,level=self.level,page=self.page,wtype=self.wtype,layout=self.layout)
+        if changes.get('key',self.key)!=self.key: changes.setdefault('layout','mobile')   # big/full views do not follow to another page
         args.update(changes)
         return EncyclopediaView(self.base,self.uid,**args)
 
@@ -146,6 +150,7 @@ class EncyclopediaView(discord.ui.View):
         await i.response.edit_message(embed=v.content,view=v,attachments=v.files(),allowed_mentions=discord.AllowedMentions.none())
 
     def files(self):
+        if self.model_id:return [models.attachment(self.model_id)]
         if not self.photo:return []
         from geonet.encyclopedia.rebirth_monster_photos import attachment
         return [attachment(self.photo[0],self.photo[1])]
@@ -153,6 +158,41 @@ class EncyclopediaView(discord.ui.View):
     def btn(self,label,callback,row=2,emoji=None,disabled=False):
         b=discord.ui.Button(label=label,emoji=emoji,row=row,disabled=disabled,style=discord.ButtonStyle.secondary)
         b.callback=callback;self.add_item(b)
+
+    def model_creature(self):
+        """id of the monster of this page when a model picture exists for it (else None)."""
+        if self.mode!='detail' or not self.key or not monstres.available():return None
+        c=monstres.creature(self.key)
+        return c['id'] if c and models.has(c['id']) else None
+
+    def back_to_card(self):
+        cid=self.model_creature()
+        if cid:
+            async def card(i):await self.switch(i,layout='mobile')
+            self.btn(models.tx(self.lang)['back'],card,row=1,emoji='🖼️')
+
+    def model_page(self,cid):
+        """Compact monster page with its 3D model picture: thumbnail (mobile/pc layouts) or large picture (big)."""
+        m=models.tx(self.lang);c=monstres.creature(cid)
+        title,desc,fields,chain,footer=monstres.compact(c,self.lang,self.layout)
+        e=embed(title,desc,self.lang);e.set_footer(text='⚜️ REBIRTH • '+footer)
+        for n,v,inline in fields:e.add_field(name=n,value=v,inline=inline)
+        self.model_id=cid
+        if self.layout=='big':e.set_image(url='attachment://modele.png')
+        else:e.set_thumbnail(url='attachment://modele.png')
+        if self.layout=='big':
+            async def back(i):await self.switch(i,layout='mobile')
+            self.btn(m['back'],back,row=1,emoji='🔙')
+        else:
+            self.select_entries(chain)
+            async def big(i):await self.switch(i,layout='big')
+            self.btn(m['enlarge'],big,row=1,emoji='🖼️')
+            other='pc' if self.layout=='mobile' else 'mobile'
+            async def toggle(i):await self.switch(i,layout=other)
+            self.btn(m['pc' if other=='pc' else 'mobile'],toggle,row=1,emoji='🖥️' if other=='pc' else '📱')
+            async def full(i):await self.switch(i,layout='full')
+            self.btn(m['full'],full,row=1,emoji='📋')
+        return e
 
     def select_entries(self,rows):
         t=tx(self.lang)
@@ -222,6 +262,8 @@ class EncyclopediaView(discord.ui.View):
             rows=search_all(self.query,self.kind,5000 if self.kind in ('weapon','object') else 1000,self.wtype);chunk,pages=self.paginate(rows)
             e=embed('🔎 '+((objets.cat_label(self.wtype,self.lang) if self.kind=='object' else weapons.type_label(self.wtype,self.lang)) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+list_detail(r,self.lang,bool(self.wtype)) for r in chunk),self.lang)
             return e
+        cid=self.model_creature()
+        if cid and self.layout!='full':return self.model_page(cid)
         r=DB.entity(self.key)
         if not r:
             w=weapons.weapon(self.key)
@@ -233,7 +275,8 @@ class EncyclopediaView(discord.ui.View):
             title,desc,fields,chain,footer=weapons.card(w,self.lang) if w else objets.card(o,self.lang) if o else monstres.card(c,self.lang)
             e=embed(title,desc,self.lang);e.set_footer(text='⚜️ REBIRTH • '+footer)
             for n,v,inline in fields:e.add_field(name=n,value=v,inline=inline)
-            self.select_entries(chain);return e
+            self.select_entries(chain);self.back_to_card()
+            return e
         if r['kind']=='zone':
             return self.area_page(r)
         if r['kind']=='monster':
@@ -262,6 +305,7 @@ class EncyclopediaView(discord.ui.View):
                     e.add_field(name='📸 '+text(self.lang,'photo'),value=text(self.lang,'locked')+' • '+text(self.lang,self.photo[2]),inline=False)
                 async def propose(i):await i.response.send_message(text(self.lang,'instructions'),ephemeral=True)
                 self.btn(text(self.lang,'alternative' if self.photo else 'propose'),propose,row=1,emoji='📸')
+            self.back_to_card()
             return e
         sources=DB.item_sources(r['id']);self.select_entries(list({x['id']:x for x in sources}.values()))
         e=embed('💎 '+display_name(r,self.lang),f"🗺️ {d['zone']}\n{d['version']}",self.lang)

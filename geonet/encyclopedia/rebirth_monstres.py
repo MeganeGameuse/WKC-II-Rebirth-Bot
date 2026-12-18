@@ -96,3 +96,40 @@ def zone_lines(rows, lang):
 
 
 def creatures_in(area_id): return tag(MB.creatures_in(area_id), 'creature') if MB.available() else []
+
+
+def compact(c, lang, layout):
+    """Short card for monsters that have a model picture. layout 'mobile': description + one-line fields; 'pc': two inline columns;
+    'big': title/size/HP only. Returns (title, description, fields, linked rows, footer)."""
+    from geonet.encyclopedia import rebirth_monster_models as mm
+    t, m = tx(lang), mm.tx(lang)
+    title, _, _, linked, footer = card(c, lang)
+    lines = []
+    if c.get('size') in (0, 1, 2): lines.append(f"📏 {m['size']} : **{t['sizes'][c['size']]}**")
+    hp = MB.hp(c['id'])
+    if hp:
+        if layout == 'pc':
+            lines += [f"❤️ **{m['hp']}** · {m['level']} {hp['lv_min']} → **{hp['hp_min']:,}**".replace(',', ' '), f"{m['level']} {hp['lv_max']} → **{hp['hp_max']:,}**".replace(',', ' ')]
+        else:
+            lines.append(f"❤️ {hp['hp_min']:,} → **{hp['hp_max']:,}** {m['hp']}".replace(',', ' '))
+    fields = []
+    if layout == 'big':
+        return title + ' — ' + m['model'], '\n'.join(lines), fields, linked, footer
+    areas = MB.areas_of(c['id'])
+    drops = MB.drops(c['id'])
+    zone_names = [esc(mname(a, lang)) for a in areas]
+    loot = [esc(mname(dict(fr=d['fr'], en=d['en']), lang)) for d in drops if not (d['en'] or '').startswith('Quest Item Slot')]
+    if layout == 'pc':
+        if zone_names:
+            body = '\n'.join(f"{esc(mname(a, lang))} ({levels(a['lv_min'], a['lv_max'], lang).replace(t['level'] + ' ', '')})" for a in areas[:4])
+            if len(areas) > 4: body += '\n' + m['more'].format(n=len(areas) - 4)
+            fields.append(('🗺️ ' + t['zones'], body[:1024], True))
+        if loot:
+            body = '\n'.join(loot[:4]) + (('\n' + m['more'].format(n=len(loot) - 4)) if len(loot) > 4 else '')
+            fields.append((f"💎 {m['loot']} ({len(loot)})", body[:1024], True))
+    else:
+        if zone_names:
+            fields.append(('🗺️ ' + t['zones'], (', '.join(zone_names[:4]) + (' ' + m['more'].format(n=len(zone_names) - 4) if len(zone_names) > 4 else ''))[:1024], False))
+        if loot:
+            fields.append((f"💎 {m['loot']} ({len(loot)})", mm.group_names(loot, m['more'], lang)[:1024], False))
+    return title, '\n'.join(lines), fields, linked, footer
