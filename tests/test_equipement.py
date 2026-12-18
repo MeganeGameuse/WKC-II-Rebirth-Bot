@@ -5,21 +5,14 @@ import json
 import pathlib
 import re
 import sqlite3
-import sys
 import tempfile
-import types
 import unittest
 from unittest.mock import patch
-from test_encyclopedie import Embed, View, Select, Component, ns
+from test_encyclopedie import mod as enc, Select
 from geonet.encyclopedia.rebirth_equipement_data import EquipmentDB, name, decode
 from tools.build_equipment_db import build
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-fake = ns(Embed=Embed, ui=ns(View=View, Button=Component, Select=Select), SelectOption=Component, ButtonStyle=ns(secondary=2),
-          utils=ns(escape_markdown=lambda s: s), app_commands=ns())
-with patch.dict(sys.modules, {'discord': fake, 'geonet.localization.rebirth_langues': ns(language_for=lambda b, i: 'FR')}):
-    spec = importlib.util.spec_from_file_location('equipment_ui_test', ROOT / 'geonet/encyclopedia/rebirth_equipement.py')
-    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+from geonet.encyclopedia import rebirth_equipement as eq
 
 WEAPONS = {
  'shortsword.json': [
@@ -50,7 +43,7 @@ class Base(unittest.TestCase):
         self.path = pathlib.Path(self.tmp.name) / 'eq.db'
         self.count = build(pathlib.Path(self.tmp.name) / 'src', self.path)
         self.db = EquipmentDB(self.path)
-        p = patch.object(mod, 'DB', self.db); p.start(); self.addCleanup(p.stop)
+        p = patch.object(eq, 'EQ', self.db); p.start(); self.addCleanup(p.stop)
 
 
 class DataTests(Base):
@@ -94,38 +87,73 @@ class DataTests(Base):
         self.assertFalse(EquipmentDB(pathlib.Path(self.tmp.name) / 'nope.db').available())
 
 
-class UITests(Base):
+class NestedFormatTests(unittest.TestCase):
+    """The real extractor JSON nests statistics under `st` and elements/effects as [name, level, icon] lists."""
+    def test_all_weapons_only_and_nested_stats(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp); (src / 'all_weapons.json').write_text(json.dumps([
+                dict(id='9', k='ws04_950', n='Nested', n_fr='Imbriquée', type='Shortsword', price=450, d='SECRET', recipe=[],
+                     st=dict(lv=12, gr=0, atk=20, mag=10, wt='Light', maxup=5, bonus={'STR': 1}, elem=[['Fire', 2, 'ico_attr_f']],
+                             dmg={'Slash': 1}, eff=[['Poison', 'ico_ab_poi']]))]), encoding='utf-8')
+            db = pathlib.Path(tmp) / 'n.db'; self.assertEqual(build(src, db), 1)
+            w = EquipmentDB(db).weapon('ws04_950')
+        self.assertEqual((w['lv'], w['atk'], w['wt'], w['elem'], w['dmg'], w['eff'], w['bonus']), (12, 20, 'Light', 'Fire 2', 'Slash 1', 'Poison', 'STR 1'))
+        self.assertNotIn('ico_', str(w))
+
+
+class EncyclopediaIntegrationTests(Base):
     def visible(self, v):
-        out = [v.content.title, v.content.description, *[f['value'] for f in v.content.fields]]
+        out = [v.content.title, v.content.description, *[f['name'] + ' ' + f['value'] for f in v.content.fields]]
         for c in v.children:
             for o in getattr(c, 'options', []): out.extend([o.label, o.description])
         return '\n'.join(out)
 
-    def test_all_views_and_languages_without_internal_ids(self):
+    def test_search_all_mixes_weapons_and_balastor(self):
+        self.assertEqual([r['id'] for r in enc.search_all('lame d essai')], ['ws04_902'])
+        self.assertEqual({r['kind'] for r in enc.search_all('', None, 1000)}, {'monster', 'item', 'zone', 'weapon'})
+        self.assertEqual({r['kind'] for r in enc.search_all('', 'weapon')}, {'weapon'})
+        self.assertEqual({r['kind'] for r in enc.search_all('', 'item', 1000)}, {'item'})
+        self.assertEqual([r['id'] for r in enc.search_all('', 'weapon', 1000, 'Bow')], ['ws23_901'])
+        self.assertEqual(len(enc.search_all('', None, 25)), 25)
+
+    def test_balastor_search_unchanged(self):
+        self.assertEqual(enc.resolve_all('Giant Vespid')[0]['id'], 'base_e0042')
+        self.assertEqual(enc.resolve_all('fleur de maka')[0]['id'], 'itm31_000053')
+
+    def test_resolve_weapon_by_name_and_id(self):
+        for q in ('Arc d essai', 'テスト弓', 'ws23_901', 'Test Bow'):
+            self.assertEqual([r['id'] for r in enc.resolve_all(q)], ['ws23_901'])
+
+    def test_every_weapon_view_all_languages_without_internal_ids(self):
         for lang in ('FR', 'US', 'JP'):
-            for mode, kw in (('home', {}), ('results', dict(wtype='Shortsword')), ('results', dict(query='essai'))):
-                self.assertTrue(mod.WeaponView(None, 1, lang, mode=mode, **kw).content.title)
             for w in self.db.search('', limit=100):
-                text = self.visible(mod.WeaponView(None, 1, lang, mode='detail', key=w['id']))
-                self.assertNotRegex(text, r'\bws\d+_\d+|\bitm\d+_\d+|SECRET')
+                v = enc.EncyclopediaView(None, 1, lang, mode='detail', key=w['id'])
+                self.assertNotRegex(self.visible(v), r'\bws\d+_\d+|\bitm\d+_\d+|SECRET|ico_')
+            for kw in (dict(), dict(mode='results', kind='weapon'), dict(mode='results', kind='weapon', wtype='Shortsword'), dict(mode='results', query='essai')):
+                self.assertTrue(enc.EncyclopediaView(None, 1, lang, **kw).content.title)
+
+    def test_home_lists_weapon_categories(self):
+        v = enc.EncyclopediaView(None, 1, 'FR')
+        self.assertIn('Armes par catégorie', self.visible(v)); self.assertIn('Épée courte', self.visible(v))
+        self.assertIn('Weapons by category', self.visible(enc.EncyclopediaView(None, 1, 'US')))
 
     def test_detail_content(self):
-        text = self.visible(mod.WeaponView(None, 1, 'FR', mode='detail', key='ws04_902'))
+        text = self.visible(enc.EncyclopediaView(None, 1, 'FR', mode='detail', key='ws04_902'))
         for part in ('Lame d’essai', 'Épée courte', '2× Minerai d’essai', 'Arme +3 requise', 'Atelier : Binding Post'): self.assertIn(part, text)
-        self.assertIn('Needs weapon +3', self.visible(mod.WeaponView(None, 1, 'US', mode='detail', key='ws04_902')))
+        self.assertIn('Needs weapon +3', self.visible(enc.EncyclopediaView(None, 1, 'US', mode='detail', key='ws04_902')))
 
-    def test_chain_selector_and_language_switch(self):
-        v = mod.WeaponView(None, 1, 'FR', mode='detail', key='ws04_901')
+    def test_chain_selector_language_and_category_state(self):
+        v = enc.EncyclopediaView(None, 1, 'FR', mode='detail', key='ws04_901')
         self.assertTrue(any(isinstance(c, Select) and c.options[0].value == 'ws04_902' for c in v.children))
         self.assertEqual(v.state(lang='US').content.title, '⚔️ Test Knife')
+        r = enc.EncyclopediaView(None, 1, 'FR', mode='results', kind='weapon', wtype='Bow')
+        self.assertEqual(r.state(lang='US').wtype, 'Bow')
 
-    def test_pagination_and_empty(self):
-        self.assertIn('Aucune arme', mod.WeaponView(None, 1, 'FR', mode='results', query='xyz_none').content.description)
-        self.assertEqual(mod.WeaponView(None, 1, 'FR', mode='results', page=9).page, 0)
-
-    def test_unavailable_database(self):
-        with patch.object(mod, 'DB', EquipmentDB(pathlib.Path(self.tmp.name) / 'nope.db')):
-            self.assertIn('indisponible', mod.WeaponView(None, 1, 'FR').content.description)
+    def test_missing_equipment_database_keeps_encyclopedia_working(self):
+        with patch.object(eq, 'EQ', EquipmentDB(pathlib.Path(self.tmp.name) / 'nope.db')):
+            self.assertEqual({r['kind'] for r in enc.search_all('', None, 1000)}, {'monster', 'item', 'zone'})
+            self.assertNotIn('Armes par catégorie', self.visible(enc.EncyclopediaView(None, 1, 'FR')))
+            self.assertIn('Aucun', enc.EncyclopediaView(None, 1, 'FR', mode='detail', key='ws04_902').content.description)
 
 
 if __name__ == '__main__':
