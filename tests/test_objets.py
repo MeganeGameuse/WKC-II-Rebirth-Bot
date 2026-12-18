@@ -10,6 +10,8 @@ from unittest.mock import patch
 from test_encyclopedie import mod as enc, Select
 from geonet.encyclopedia import rebirth_objets as ob
 from geonet.encyclopedia import rebirth_equipement as eq
+from geonet.encyclopedia import rebirth_monstres as mo
+from geonet.encyclopedia.rebirth_monstres_data import MonsterDB
 from geonet.encyclopedia.rebirth_objets_data import ObjectDB
 from geonet.encyclopedia.rebirth_equipement_data import EquipmentDB
 from tools.build_objects_db import build
@@ -41,6 +43,7 @@ class Base(unittest.TestCase):
         for target, name, value in ((ob, 'OB', self.db), (eq, 'EQ', EquipmentDB(t / 'wp.db'))):
             p = patch.object(target, name, value); p.start(); self.addCleanup(p.stop)
         p = patch.object(enc, 'balastor_items', lambda: {'itm31_000053'}); p.start(); self.addCleanup(p.stop)
+        p = patch.object(mo, 'MB', MonsterDB(t / 'no_monsters.db')); p.start(); self.addCleanup(p.stop)
 
 
 class DataTests(Base):

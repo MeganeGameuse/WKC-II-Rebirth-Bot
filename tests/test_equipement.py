@@ -14,6 +14,8 @@ from tools.build_equipment_db import build
 
 from geonet.encyclopedia import rebirth_equipement as eq
 from geonet.encyclopedia import rebirth_objets as ob
+from geonet.encyclopedia import rebirth_monstres as mo
+from geonet.encyclopedia.rebirth_monstres_data import MonsterDB
 from geonet.encyclopedia.rebirth_objets_data import ObjectDB
 
 WEAPONS = {
@@ -47,6 +49,7 @@ class Base(unittest.TestCase):
         self.db = EquipmentDB(self.path)
         p = patch.object(eq, 'EQ', self.db); p.start(); self.addCleanup(p.stop)
         p = patch.object(ob, 'OB', ObjectDB(pathlib.Path(self.tmp.name) / 'no_objects.db')); p.start(); self.addCleanup(p.stop)
+        p = patch.object(mo, 'MB', MonsterDB(pathlib.Path(self.tmp.name) / 'no_monsters.db')); p.start(); self.addCleanup(p.stop)
 
 
 class DataTests(Base):

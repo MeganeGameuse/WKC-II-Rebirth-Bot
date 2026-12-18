@@ -5,8 +5,10 @@ import discord
 from discord import app_commands
 from geonet.encyclopedia.rebirth_encyclopedie_data import GameDB, name
 from geonet.localization.rebirth_langues import language_for
+from geonet.encyclopedia.rebirth_encyclopedie_data import normalize
 from geonet.encyclopedia import rebirth_equipement as weapons
 from geonet.encyclopedia import rebirth_objets as objets
+from geonet.encyclopedia import rebirth_monstres as monstres
 
 DB=GameDB()
 LOG=logging.getLogger(__name__)
@@ -30,12 +32,14 @@ def display(lang): return DISPLAY.get(lang, DISPLAY['FR'])
 def display_name(row,lang):
     if row['kind']=='weapon': value=weapons.wname(row,lang)
     elif row['kind']=='object': value=objets.oname(row,lang)
+    elif row['kind'] in ('creature','area'): value=monstres.mname(row,lang)
     else: value=display(lang)['zone'] if row['kind']=='zone' else name(row,lang)
     return value[:1].upper()+value[1:]
 
 def category(row,lang):
     if row['kind']=='weapon': return weapons.type_label(row['type'],lang)
     if row['kind']=='object': return objets.cat_label(row['cat'],lang)
+    if row['kind'] in ('creature','area'): return display(lang)['kinds'][0 if row['kind']=='creature' else 2]
     return display(lang)['kinds'][('monster','item','zone').index(row['kind'])]
 
 _BAL=[]
@@ -54,19 +58,35 @@ def list_detail(row,lang,in_category):
         if bits: return ' • '.join(bits)
     return category(row,lang)
 
+_BALM=[]
+def balastor_monsters():
+    """Balastor monsters and zone keep their own pages; the full monster database only completes them."""
+    if not _BALM: _BALM.append({r['id'] for r in DB.search('','monster',1000)}|{r['id'] for r in DB.search('','zone',1000)})
+    return _BALM[0]
+
 def search_all(query='',kind=None,limit=1000,wtype=None):
     """Monsters/items/zone from the Balastor database plus weapons from the equipment database."""
     if kind=='weapon': return weapons.search(query,wtype,limit)
     if kind=='object': return objets.search(query,wtype,limit,balastor_items())
     found=DB.search(query,kind,limit)
+    if kind=='monster': found+=monstres.search(query,limit,{x for x in balastor_monsters()})
+    if kind=='zone': found+=monstres.search_areas(query,limit,balastor_monsters())
     if kind is None:
-        extra=weapons.search(query,wtype,limit)+objets.search(query,wtype,limit,balastor_items())
+        extra=(monstres.search(query,limit,balastor_monsters())+monstres.search_areas(query,limit,balastor_monsters())
+               +weapons.search(query,wtype,limit)+objets.search(query,wtype,limit,balastor_items()))
         found=found[:max(0,limit-min(len(extra),max(1,limit//2)))]+extra
     return found[:limit]
 
 def resolve_all(query,kind=None):
-    rows=(DB.resolve(query,kind) if kind not in ('weapon','object') else [])+(weapons.resolve(query) if kind in (None,'weapon') else [])+(objets.resolve(query,None,balastor_items()) if kind in (None,'object') else [])
-    from geonet.encyclopedia.rebirth_encyclopedie_data import normalize
+    rows=[]
+    if kind not in ('weapon','object'): rows+=DB.resolve(query,kind)
+    if kind in (None,'weapon'): rows+=weapons.resolve(query)
+    if kind in (None,'object'): rows+=objets.resolve(query,None,balastor_items())
+    if kind in (None,'monster','zone'):
+        known=monstres.creature(query) or monstres.area(query)       # id or alias code
+        rows+=[known] if known and known['id'] not in balastor_monsters() else []
+        rows+=[r for r in monstres.search(query,5000,balastor_monsters())+monstres.search_areas(query,5000,balastor_monsters())
+               if r['id'] not in [x['id'] for x in rows]]
     exact=[r for r in rows if r['id']==query or normalize(query) in [normalize(display_name(r,l)) for l in ('FR','US','JP')]]
     return exact or rows
 
@@ -137,18 +157,34 @@ class EncyclopediaView(discord.ui.View):
     def select_entries(self,rows):
         t=tx(self.lang)
         if not rows:return
-        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️','weapon':'⚔️','object':'🎒'}[r['kind']]) for r in rows])
+        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','creature':'🐉','item':'💎','zone':'🗺️','area':'🗺️','weapon':'⚔️','object':'🎒'}[r['kind']]) for r in rows])
         async def chosen(i): await self.switch(i,mode='detail',key=s.values[0],page=0,level=self.level if self.mode=='results' else None)
         s.callback=chosen;self.add_item(s)
 
     def paginate(self,rows):
-        t=tx(self.lang);size=25 if self.kind in ('weapon','object') else 15   # 25 = Discord's select limit
+        t=tx(self.lang);size=25 if self.kind in ('weapon','object','monster','zone') else 15   # 25 = Discord's select limit
         self.page=max(0,min(self.page,max(0,(len(rows)-1)//size)))
         start=self.page*size; chunk=rows[start:start+size];self.select_entries(chunk)
         async def prev(i):await self.switch(i,page=self.page-1)
         async def nxt(i):await self.switch(i,page=self.page+1)
         self.btn(t[20],prev,disabled=self.page==0);self.btn(t[21],nxt,disabled=start+size>=len(rows))
         return chunk,f'{self.page+1}/{max(1,(len(rows)+size-1)//size)}'
+
+    def area_page(self,a):
+        """Zone page: monsters met in the zone (Balastor monsters first), with their levels there; paginated."""
+        d=display(self.lang)
+        here={x['id']:x for x in monstres.creatures_in(a['id'])}
+        bal=DB.search('','monster',limit=1000) if a['id']=='f02' else []
+        rows=bal+[x for x in here.values() if x['id'] not in balastor_monsters()]
+        chunk,pages=self.paginate(rows)
+        e=embed('🗺️ '+(d['zone'] if a['id']=='f02' else monstres.mname(a,self.lang)),d['version'] if a['id']=='f02' else '\u200b',self.lang)
+        lines=[]
+        for x in chunk:
+            found=monstres.MB.creature(x['id']) if monstres.available() else None
+            info=here.get(found['id']) if found else None
+            lines.append(monstres.zone_lines([dict(x,**{k:info.get(k) for k in ('lv_min','lv_max','boss')})],self.lang)[0] if info else '• '+esc(display_name(x,self.lang)))
+        e.add_field(name=f"{monstres.tx(self.lang)['monsters']} ({len(rows)}) • {pages}",value=('\n'.join(lines) or monstres.tx(self.lang)['none_zone'])[:1024],inline=False)
+        return e
 
     def render(self):
         t=tx(self.lang);d=display(self.lang)
@@ -190,15 +226,16 @@ class EncyclopediaView(discord.ui.View):
         if not r:
             w=weapons.weapon(self.key)
             o=None if w else objets.get(self.key)
-            if not w and not o:return embed(t[0],t[5],self.lang)
-            title,desc,fields,chain,footer=weapons.card(w,self.lang) if w else objets.card(o,self.lang)
+            c=None if (w or o) else monstres.creature(self.key)
+            a=None if (w or o or c) else monstres.area(self.key)
+            if a:return self.area_page(a)
+            if not w and not o and not c:return embed(t[0],t[5],self.lang)
+            title,desc,fields,chain,footer=weapons.card(w,self.lang) if w else objets.card(o,self.lang) if o else monstres.card(c,self.lang)
             e=embed(title,desc,self.lang);e.set_footer(text='⚜️ REBIRTH • '+footer)
             for n,v,inline in fields:e.add_field(name=n,value=v,inline=inline)
             self.select_entries(chain);return e
         if r['kind']=='zone':
-            rows=DB.search('', 'monster',limit=1000);self.select_entries(rows)
-            e=embed('🗺️ '+d['zone'],d['version'],self.lang)
-            e.add_field(name=t[1],value='\n'.join(esc(display_name(x,self.lang)) for x in rows),inline=False);return e
+            return self.area_page(r)
         if r['kind']=='monster':
             g=DB.groups(r['id']);hp=DB.hp(r['id'],self.level);items=DB.monster_items(r['id']);unique={x['id']:x for x in items}
             chunk,pages=self.paginate(list(unique.values()))
@@ -215,6 +252,7 @@ class EncyclopediaView(discord.ui.View):
                 lines.append('• '+esc(display_name(x,self.lang))+(' — '+context if context else ''))
             e.add_field(name=f"💎 {d['drops']} ({len(unique)}) • {pages}",value=('\n'.join(lines) or t[5])[:1024],inline=False)
             e.add_field(name='ℹ️',value=d['unknown'],inline=False)
+            for n,v,inline in monstres.zone_fields(r['id'],self.lang):e.add_field(name=n,value=v,inline=inline)
             if self.base is not None:
                 from geonet.encyclopedia.rebirth_monster_photos_data import approved
                 from geonet.encyclopedia.rebirth_monster_photos import text
