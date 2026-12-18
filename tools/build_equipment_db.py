@@ -19,7 +19,7 @@ DEFAULT_DB = ROOT / 'data' / 'rebirth_equipment.db'
 SKIP = {'index.json', 'materials.json', 'all_weapons.json'}
 SCHEMA = '''
 CREATE TABLE weapon(id TEXT PRIMARY KEY, type TEXT NOT NULL, fr TEXT NOT NULL, en TEXT NOT NULL, ja TEXT NOT NULL DEFAULT '',
-  lv INTEGER, gr INTEGER, atk INTEGER, mag INTEGER, wt REAL, maxup INTEGER, price INTEGER, bonus TEXT, elem TEXT, dmg TEXT, eff TEXT);
+  lv INTEGER, gr INTEGER, atk INTEGER, mag INTEGER, wt TEXT, maxup INTEGER, price INTEGER, bonus TEXT, elem TEXT, dmg TEXT, eff TEXT);
 CREATE TABLE material(id TEXT PRIMARY KEY, fr TEXT NOT NULL, en TEXT NOT NULL, ja TEXT NOT NULL DEFAULT '');
 CREATE TABLE recipe(id INTEGER PRIMARY KEY, weapon_id TEXT NOT NULL REFERENCES weapon(id), station TEXT, qty INTEGER, cost INTEGER, rank INTEGER);
 CREATE TABLE recipe_mat(recipe_id INTEGER NOT NULL REFERENCES recipe(id), pos INTEGER NOT NULL, ref_id TEXT NOT NULL, qty INTEGER, upgrade INTEGER,
@@ -36,6 +36,30 @@ def text(value):
     if isinstance(value, (list, dict)):
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
     return str(value)
+
+
+def label(value):
+    """Readable text for the extractor's nested stats: elements [[name, level, icon]], effects [[name, icon]],
+    damage {type: level}, bonus {stat: value}. Icons are dropped."""
+    if not value:
+        return None
+    if isinstance(value, dict):
+        return ', '.join(f'{k} {v}' for k, v in value.items())
+    if isinstance(value, list):
+        parts = []
+        for x in value:
+            if isinstance(x, (list, tuple)):
+                parts.append(' '.join(str(y) for y in x[:2] if y is not None and not str(y).startswith('ico_')))
+            else:
+                parts.append(str(x))
+        return ', '.join(p for p in parts if p) or None
+    return str(value)
+
+
+def stat(w, key):
+    """Statistics live in w['st'] in the extractor's JSON; flat keys (CSV-like rows) are also accepted."""
+    st = w.get('st') or {}
+    return st[key] if key in st else w.get(key)
 
 
 def num(value):
@@ -59,6 +83,9 @@ def build(source=DEFAULT_SOURCE, output=DEFAULT_DB):
         if path.name in SKIP:
             continue
         weapons.extend(json.loads(path.read_text(encoding='utf-8')))
+    if not weapons and (source / 'all_weapons.json').exists():
+        # A single combined export is enough; per-type files are optional.
+        weapons = json.loads((source / 'all_weapons.json').read_text(encoding='utf-8'))
     materials = json.loads((source / 'materials.json').read_text(encoding='utf-8')) if (source / 'materials.json').exists() else []
     tmp = output.with_suffix('.tmp')
     tmp.unlink(missing_ok=True)
@@ -71,8 +98,8 @@ def build(source=DEFAULT_SOURCE, output=DEFAULT_DB):
                 continue
             c.execute('INSERT OR REPLACE INTO weapon VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
                 code, w.get('type') or 'Other', w.get('n_fr') or w['n'], w['n'], w.get('n_ja') or '',
-                num(w.get('lv')), num(w.get('gr')), num(w.get('atk')), num(w.get('mag')), flt(w.get('wt')), num(w.get('maxup')),
-                num(w.get('price')), text(w.get('bonus')), text(w.get('elem')), text(w.get('dmg')), text(w.get('eff'))))
+                num(stat(w, 'lv')), num(stat(w, 'gr')), num(stat(w, 'atk')), num(stat(w, 'mag')), text(stat(w, 'wt')), num(stat(w, 'maxup')),
+                num(w.get('price')), label(stat(w, 'bonus')), label(stat(w, 'elem')), label(stat(w, 'dmg')), label(stat(w, 'eff'))))
         for m in materials:
             if m.get('k') and m.get('n'):
                 c.execute('INSERT OR REPLACE INTO material VALUES(?,?,?,?)', (m['k'], m.get('n_fr') or m['n'], m['n'], m.get('n_ja') or ''))
