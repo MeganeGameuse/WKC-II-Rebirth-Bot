@@ -44,6 +44,16 @@ def balastor_items():
     if not _BAL: _BAL.append({r['id'] for r in DB.search('','item',1000)})
     return _BAL[0]
 
+def list_detail(row,lang,in_category):
+    """Line suffix in result lists: category name, or level/stat once the list is already filtered by category."""
+    if in_category and row['kind'] in ('weapon','object'):
+        w=weapons.tx(lang) if row['kind']=='weapon' else objets.tx(lang)
+        bits=[f"{w['level']} {row['lv']}"] if row.get('lv') is not None else []
+        if row['kind']=='weapon' and row.get('atk') is not None: bits.append(f"{w['atk']} {row['atk']}")
+        if row['kind']=='object' and row.get('def') is not None: bits.append(f"{w['defense']} {row['def']}")
+        if bits: return ' • '.join(bits)
+    return category(row,lang)
+
 def search_all(query='',kind=None,limit=1000,wtype=None):
     """Monsters/items/zone from the Balastor database plus weapons from the equipment database."""
     if kind=='weapon': return weapons.search(query,wtype,limit)
@@ -132,12 +142,13 @@ class EncyclopediaView(discord.ui.View):
         s.callback=chosen;self.add_item(s)
 
     def paginate(self,rows):
-        t=tx(self.lang);self.page=max(0,min(self.page,max(0,(len(rows)-1)//15)))
-        start=self.page*15; chunk=rows[start:start+15];self.select_entries(chunk)
+        t=tx(self.lang);size=25 if self.kind in ('weapon','object') else 15   # 25 = Discord's select limit
+        self.page=max(0,min(self.page,max(0,(len(rows)-1)//size)))
+        start=self.page*size; chunk=rows[start:start+size];self.select_entries(chunk)
         async def prev(i):await self.switch(i,page=self.page-1)
         async def nxt(i):await self.switch(i,page=self.page+1)
-        self.btn(t[20],prev,disabled=self.page==0);self.btn(t[21],nxt,disabled=start+15>=len(rows))
-        return chunk,f'{self.page+1}/{max(1,(len(rows)+14)//15)}'
+        self.btn(t[20],prev,disabled=self.page==0);self.btn(t[21],nxt,disabled=start+size>=len(rows))
+        return chunk,f'{self.page+1}/{max(1,(len(rows)+size-1)//size)}'
 
     def render(self):
         t=tx(self.lang);d=display(self.lang)
@@ -172,8 +183,8 @@ class EncyclopediaView(discord.ui.View):
                 s.callback=pick;self.add_item(s)
             return e
         if self.mode=='results':
-            rows=search_all(self.query,self.kind,1000,self.wtype);chunk,pages=self.paginate(rows)
-            e=embed('🔎 '+((objets.cat_label(self.wtype,self.lang) if self.kind=='object' else weapons.type_label(self.wtype,self.lang)) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
+            rows=search_all(self.query,self.kind,5000 if self.kind in ('weapon','object') else 1000,self.wtype);chunk,pages=self.paginate(rows)
+            e=embed('🔎 '+((objets.cat_label(self.wtype,self.lang) if self.kind=='object' else weapons.type_label(self.wtype,self.lang)) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+list_detail(r,self.lang,bool(self.wtype)) for r in chunk),self.lang)
             return e
         r=DB.entity(self.key)
         if not r:

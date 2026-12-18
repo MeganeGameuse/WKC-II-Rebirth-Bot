@@ -52,7 +52,7 @@ class EquipmentDB:
             elif any(all(t in x for t in q.split()) for x in keys): score = 2
             else: continue
             found.append((score, r['lv'] or 0, r['fr'].casefold(), r['id'], dict(r)))
-        return [x[4] for x in sorted(found, key=lambda x: x[:4])[:max(0, min(limit, 1000))]]
+        return [x[4] for x in sorted(found, key=lambda x: x[:4])[:max(0, min(limit, 5000))]]
 
     def weapon(self, key):
         with self.connect() as c:
