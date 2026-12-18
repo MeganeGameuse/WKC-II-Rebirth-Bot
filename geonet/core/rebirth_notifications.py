@@ -37,7 +37,6 @@ CATALOG = {
     'guide': 'Demande un exemplaire de ce guide en message privé, sans abonnement automatique.',
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
     'encyclopedie': 'Recherche les monstres et objets de Balastor en FR, EN ou JP.',
-    'arme': 'Consulte une arme : niveau, statistiques et recette de forge.',
     'photo_monstre': 'Propose une photo de monstre, même déjà illustré, à faire valider par le propriétaire.',
     'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
     'objet': 'Recherche un objet et ses sources référencées.',
@@ -126,7 +125,7 @@ def guide_embed(base,member):
     groups=[('👤 Personnage et navigation',('portail','salons','aide','profil','moi','avatar','joueurs','disponible','supprimer_profil')),
             ('⚔️ Expéditions GeoNet',('multijoueur','groupe','sessions','rejoindre','quitter','fermer')),
             ('🗡️ Bibliothèque de builds',('build','favoris','distinctions')),
-            ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau','arme','photo_monstre')),
+            ('📖 Encyclopédie royale',('encyclopedie','monstre','objet','materiau','photo_monstre')),
             ('🏰 Communauté et projet',('roles','roadmap','geonet','suggestion','bug')),
             ('💎 Soutien Rebirth',('soutenir','donation','financement','mes_dons','bilan_financier')),
             ('✉️ Guide et notifications',('guide','notifications','nouveautes'))]
