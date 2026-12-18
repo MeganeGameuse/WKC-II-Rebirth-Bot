@@ -6,6 +6,7 @@ from discord import app_commands
 from geonet.encyclopedia.rebirth_encyclopedie_data import GameDB, name
 from geonet.localization.rebirth_langues import language_for
 from geonet.encyclopedia import rebirth_equipement as weapons
+from geonet.encyclopedia import rebirth_objets as objets
 
 DB=GameDB()
 LOG=logging.getLogger(__name__)
@@ -28,24 +29,33 @@ def display(lang): return DISPLAY.get(lang, DISPLAY['FR'])
 
 def display_name(row,lang):
     if row['kind']=='weapon': value=weapons.wname(row,lang)
+    elif row['kind']=='object': value=objets.oname(row,lang)
     else: value=display(lang)['zone'] if row['kind']=='zone' else name(row,lang)
     return value[:1].upper()+value[1:]
 
 def category(row,lang):
     if row['kind']=='weapon': return weapons.type_label(row['type'],lang)
+    if row['kind']=='object': return objets.cat_label(row['cat'],lang)
     return display(lang)['kinds'][('monster','item','zone').index(row['kind'])]
+
+_BAL=[]
+def balastor_items():
+    """Codes of the Balastor items: those keep their own page (drops), enriched with the object data."""
+    if not _BAL: _BAL.append({r['id'] for r in DB.search('','item',1000)})
+    return _BAL[0]
 
 def search_all(query='',kind=None,limit=1000,wtype=None):
     """Monsters/items/zone from the Balastor database plus weapons from the equipment database."""
     if kind=='weapon': return weapons.search(query,wtype,limit)
+    if kind=='object': return objets.search(query,wtype,limit,balastor_items())
     found=DB.search(query,kind,limit)
     if kind is None:
-        extra=weapons.search(query,wtype,limit)
+        extra=weapons.search(query,wtype,limit)+objets.search(query,wtype,limit,balastor_items())
         found=found[:max(0,limit-min(len(extra),max(1,limit//2)))]+extra
     return found[:limit]
 
 def resolve_all(query,kind=None):
-    rows=(DB.resolve(query,kind) if kind!='weapon' else [])+(weapons.resolve(query) if kind in (None,'weapon') else [])
+    rows=(DB.resolve(query,kind) if kind not in ('weapon','object') else [])+(weapons.resolve(query) if kind in (None,'weapon') else [])+(objets.resolve(query,None,balastor_items()) if kind in (None,'object') else [])
     from geonet.encyclopedia.rebirth_encyclopedie_data import normalize
     exact=[r for r in rows if r['id']==query or normalize(query) in [normalize(display_name(r,l)) for l in ('FR','US','JP')]]
     return exact or rows
@@ -117,7 +127,7 @@ class EncyclopediaView(discord.ui.View):
     def select_entries(self,rows):
         t=tx(self.lang)
         if not rows:return
-        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️','weapon':'⚔️'}[r['kind']]) for r in rows])
+        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️','weapon':'⚔️','object':'🎒'}[r['kind']]) for r in rows])
         async def chosen(i): await self.switch(i,mode='detail',key=s.values[0],page=0,level=self.level if self.mode=='results' else None)
         s.callback=chosen;self.add_item(s)
 
@@ -139,27 +149,38 @@ class EncyclopediaView(discord.ui.View):
         if self.mode=='home':
             st=DB.stats();e=embed('📖 '+t[0],d['version']+'\n'+t[29],self.lang)
             e.add_field(name=d['zone'],value=f"{st['monsters']} {t[1]} • {st['items']} {t[2]}",inline=False)
-            wt=weapons.types()
-            if wt:
-                wx=weapons.tx(self.lang)
-                e.add_field(name='⚔️ '+wx['by_type'],value=f"{weapons.count()} {wx['weapons']}",inline=False)
-                s=discord.ui.Select(placeholder=wx['by_type'],row=0,options=[discord.SelectOption(label=weapons.type_label(c,self.lang),value=c,description=f"{n} {wx['weapons']}") for c,n in wt[:25]])
-                async def pick(i): await self.switch(i,mode='results',kind='weapon',wtype=s.values[0],query='',page=0)
-                s.callback=pick;self.add_item(s)
-            e.add_field(name=t[4],value='`/encyclopedie nom:` • `/monstre nom: niveau:` • `/objet nom:` • `/materiau nom:`',inline=False)
-            for k,label,emoji in [('monster',t[1],'🐉'),('item',t[2],'💎'),('zone',t[3],'🗺️')]:
+            extra=[]
+            if weapons.available():extra.append(f"⚔️ {weapons.count()} {weapons.tx(self.lang)['weapons']}")
+            if objets.available():extra.append(f"🎒 {objets.count()} {objets.tx(self.lang)['items']}")
+            if extra:e.add_field(name='📚',value=' • '.join(extra),inline=False)
+            buttons=[('monster',t[1],'🐉'),('item',t[2],'💎'),('zone',t[3],'🗺️')]
+            if weapons.available():buttons.append(('weapon',weapons.tx(self.lang)['button'],'⚔️'))
+            if objets.available():buttons.append(('object',objets.tx(self.lang)['button'],'🎒'))
+            for k,label,emoji in buttons:
                 async def show(i,k=k):await self.switch(i,mode='results',kind=k,query='',page=0)
                 self.btn(label,show,row=1,emoji=emoji)
             return e
+        if self.mode=='results' and self.kind in ('weapon','object') and not self.wtype and not self.query.strip():
+            cats=weapons.types() if self.kind=='weapon' else objets.categories()
+            label=(lambda c:weapons.type_label(c,self.lang)) if self.kind=='weapon' else (lambda c:objets.cat_label(c,self.lang))
+            word=(weapons if self.kind=='weapon' else objets).tx(self.lang)
+            plural=word['weapons'] if self.kind=='weapon' else word['items']
+            e=embed(('⚔️ ' if self.kind=='weapon' else '🎒 ')+word['button'],'\n'.join(f'• {label(c)} — {n}' for c,n in cats) or t[5],self.lang)
+            if cats:
+                s=discord.ui.Select(placeholder=word['by_type' if self.kind=='weapon' else 'by_cat'],row=0,options=[discord.SelectOption(label=label(c),value=c,description=f'{n} {plural}') for c,n in cats[:25]])
+                async def pick(i):await self.switch(i,mode='results',kind=self.kind,wtype=s.values[0],query='',page=0)
+                s.callback=pick;self.add_item(s)
+            return e
         if self.mode=='results':
             rows=search_all(self.query,self.kind,1000,self.wtype);chunk,pages=self.paginate(rows)
-            e=embed('🔎 '+(weapons.type_label(self.wtype,self.lang) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
+            e=embed('🔎 '+((objets.cat_label(self.wtype,self.lang) if self.kind=='object' else weapons.type_label(self.wtype,self.lang)) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
             return e
         r=DB.entity(self.key)
         if not r:
             w=weapons.weapon(self.key)
-            if not w:return embed(t[0],t[5],self.lang)
-            title,desc,fields,chain,footer=weapons.card(w,self.lang)
+            o=None if w else objets.get(self.key)
+            if not w and not o:return embed(t[0],t[5],self.lang)
+            title,desc,fields,chain,footer=weapons.card(w,self.lang) if w else objets.card(o,self.lang)
             e=embed(title,desc,self.lang);e.set_footer(text='⚜️ REBIRTH • '+footer)
             for n,v,inline in fields:e.add_field(name=n,value=v,inline=inline)
             self.select_entries(chain);return e
@@ -201,7 +222,11 @@ class EncyclopediaView(discord.ui.View):
             context=drop_contexts(DB.groups(monster['id']),tables,self.lang)
             lines.append('• '+esc(display_name(monster,self.lang))+' — '+context)
         e.add_field(name='🐉 '+d['sources'],value=('\n'.join(lines) or t[5])[:1024],inline=False)
-        e.add_field(name='ℹ️',value=d['unknown'],inline=False);return e
+        e.add_field(name='ℹ️',value=d['unknown'],inline=False)
+        o=objets.get(r['id'])
+        if o:
+            for n,v,inline in objets.fields_for(o,self.lang):e.add_field(name=n,value=v,inline=inline)
+        return e
 
 
 async def send_encyclopedia(base,i,query='',kind=None,level=None):

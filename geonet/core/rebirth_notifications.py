@@ -36,7 +36,7 @@ CATALOG = {
     'supprimer_profil': 'Supprime ton profil joueur de l’annuaire.',
     'guide': 'Demande un exemplaire de ce guide en message privé, sans abonnement automatique.',
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
-    'encyclopedie': 'Recherche les monstres et objets de Balastor en FR, EN ou JP.',
+    'encyclopedie': 'Recherche monstres, objets, armes et équipements du jeu en FR, EN ou JP.',
     'photo_monstre': 'Propose une photo de monstre, même déjà illustré, à faire valider par le propriétaire.',
     'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
     'objet': 'Recherche un objet et ses sources référencées.',
@@ -48,7 +48,7 @@ CATALOG = {
     'bilan_financier': 'Consulte les bilans mensuels des participations.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = 'L’Encyclopédie royale est ouverte : recherche multilingue dans le premier lot de Balastor, fiches monstres, PV de base et sources de butin. Les taux de drop et les conditions d’apparition restent à confirmer. Les identifiants techniques sont masqués dans les fiches.'
+RELEASE_NOTES = 'L’Encyclopédie royale s’agrandit : des centaines d’armes et plus de 4 600 objets du jeu (armures, accessoires, consommables, matériaux…) avec statistiques et recettes de fabrication, en plus des monstres de Balastor. Tape un nom dans /encyclopedie ou utilise les boutons Armes et Objets du jeu. Éléments et effets restent en anglais ; les lieux d’obtention hors Balastor ne sont pas encore indiqués.'
 
 
 def migrate(db):

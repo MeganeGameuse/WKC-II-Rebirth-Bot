@@ -13,6 +13,8 @@ from geonet.encyclopedia.rebirth_equipement_data import EquipmentDB, name, decod
 from tools.build_equipment_db import build
 
 from geonet.encyclopedia import rebirth_equipement as eq
+from geonet.encyclopedia import rebirth_objets as ob
+from geonet.encyclopedia.rebirth_objets_data import ObjectDB
 
 WEAPONS = {
  'shortsword.json': [
@@ -44,6 +46,7 @@ class Base(unittest.TestCase):
         self.count = build(pathlib.Path(self.tmp.name) / 'src', self.path)
         self.db = EquipmentDB(self.path)
         p = patch.object(eq, 'EQ', self.db); p.start(); self.addCleanup(p.stop)
+        p = patch.object(ob, 'OB', ObjectDB(pathlib.Path(self.tmp.name) / 'no_objects.db')); p.start(); self.addCleanup(p.stop)
 
 
 class DataTests(Base):
@@ -134,8 +137,10 @@ class EncyclopediaIntegrationTests(Base):
 
     def test_home_lists_weapon_categories(self):
         v = enc.EncyclopediaView(None, 1, 'FR')
-        self.assertIn('Armes par catégorie', self.visible(v)); self.assertIn('Épée courte', self.visible(v))
-        self.assertIn('Weapons by category', self.visible(enc.EncyclopediaView(None, 1, 'US')))
+        self.assertEqual([c.label for c in v.children if getattr(c, 'emoji', None) == '⚔️'], ['Armes'])
+        browser = enc.EncyclopediaView(None, 1, 'FR', mode='results', kind='weapon')
+        self.assertIn('Épée courte', self.visible(browser)); self.assertTrue(any(isinstance(c, Select) for c in browser.children))
+        self.assertEqual([c.label for c in enc.EncyclopediaView(None, 1, 'US').children if getattr(c, 'emoji', None) == '⚔️'], ['Weapons'])
 
     def test_detail_content(self):
         text = self.visible(enc.EncyclopediaView(None, 1, 'FR', mode='detail', key='ws04_902'))
@@ -152,7 +157,7 @@ class EncyclopediaIntegrationTests(Base):
     def test_missing_equipment_database_keeps_encyclopedia_working(self):
         with patch.object(eq, 'EQ', EquipmentDB(pathlib.Path(self.tmp.name) / 'nope.db')):
             self.assertEqual({r['kind'] for r in enc.search_all('', None, 1000)}, {'monster', 'item', 'zone'})
-            self.assertNotIn('Armes par catégorie', self.visible(enc.EncyclopediaView(None, 1, 'FR')))
+            self.assertEqual([c for c in enc.EncyclopediaView(None, 1, 'FR').children if getattr(c, 'emoji', None) == '⚔️'], [])
             self.assertIn('Aucun', enc.EncyclopediaView(None, 1, 'FR', mode='detail', key='ws04_902').content.description)
 
 
