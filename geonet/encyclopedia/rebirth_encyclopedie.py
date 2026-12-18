@@ -5,31 +5,50 @@ import discord
 from discord import app_commands
 from geonet.encyclopedia.rebirth_encyclopedie_data import GameDB, name
 from geonet.localization.rebirth_langues import language_for
+from geonet.encyclopedia import rebirth_equipement as weapons
 
 DB=GameDB()
 LOG=logging.getLogger(__name__)
 TEXT={
- 'FR':('Encyclopédie royale','Monstres','Objets référencés','Zone','Recherche','Aucun résultat dans le lot actuel.','Données extraites — apparition en jeu non confirmée.','BLUS30784 01.01 / BCJS30042 01.15 : trois payloads comparés identiques.','Plaine de Balastor','Groupes de scénario définis','Groupes locaux définis','PV de base par profil','Niveau','Butins référencés','Sources possibles dans les tables','Scénario qs1001','Définition locale','Aucun PV pour ce niveau dans ce lot.','Valeurs brutes : taux et quantités non interprétés.','Choisir une fiche','Précédent','Suivant','Accueil','Ma langue','Niveaux couverts','Niveaux de profil, pas niveaux de rencontre.','Base indisponible. Contacter le staff.','Résultats','Entrées','Données partielles : pas de recettes ni de statistiques d’équipement dans ce lot.'),
- 'US':('Royal Encyclopedia','Monsters','Referenced items','Area','Search','No results in the current dataset.','Extracted data — in-game activation unconfirmed.','BLUS30784 01.01 / BCJS30042 01.15: three compared payloads match.','Balastor Plain','Defined scenario groups','Defined map-local groups','Base HP by profile','Level','Referenced drops','Possible sources in the tables','Scenario qs1001','Map-local definition','No HP data for this level in this dataset.','Raw drop values: rates and quantities not interpreted.','Choose an entry','Previous','Next','Home','My language','Covered levels','Profile levels, not encounter levels.','Database unavailable. Contact staff.','Results','Entries','Partial dataset: no recipes or equipment stats in this release.'),
- 'JP':('王立百科事典','モンスター','参照アイテム','エリア','検索','現在のデータに該当する結果はありません。','抽出データ：ゲーム内での出現条件は未確認です。','BLUS30784 01.01 / BCJS30042 01.15：比較した3つのデータは一致。','Balastor Plain（f02）','シナリオグループ定義','マップ固有グループ定義','プロファイル別の基礎HP','レベル','ドロップ参照','テーブル上の入手候補','シナリオ qs1001','マップ固有定義','このレベルのHPデータはありません。','ドロップの生データ：確率・個数としての解釈は未確定です。','項目を選択','前へ','次へ','ホーム','自分の言語','収録レベル','プロファイルのレベルであり、出現レベルではありません。','データベースを利用できません。スタッフに連絡してください。','検索結果','項目','部分データ：今回のデータにはレシピや装備性能は含まれません。')}
+ 'FR':('Encyclopédie royale','Monstres','Objets référencés','Zone','Recherche','Aucun résultat dans le lot actuel.','Données extraites — apparition en jeu non confirmée.','BLUS30784 01.01 / BCJS30042 01.15 : trois payloads comparés identiques.','Plaine de Balastor','Groupes de scénario définis','Groupes locaux définis','PV de base par profil','Niveau','Butins référencés','Sources possibles dans les tables','Scénario qs1001','Définition locale','Aucun PV pour ce niveau dans ce lot.','Valeurs brutes : taux et quantités non interprétés.','Choisir une fiche','Précédent','Suivant','Accueil','Ma langue','Niveaux couverts','Niveaux de profil, pas niveaux de rencontre.','Base indisponible. Contacter le staff.','Résultats','Entrées','Monstres et objets : lot Balastor, données partielles. Armes : statistiques et recettes extraites du jeu.'),
+ 'US':('Royal Encyclopedia','Monsters','Referenced items','Area','Search','No results in the current dataset.','Extracted data — in-game activation unconfirmed.','BLUS30784 01.01 / BCJS30042 01.15: three compared payloads match.','Balastor Plain','Defined scenario groups','Defined map-local groups','Base HP by profile','Level','Referenced drops','Possible sources in the tables','Scenario qs1001','Map-local definition','No HP data for this level in this dataset.','Raw drop values: rates and quantities not interpreted.','Choose an entry','Previous','Next','Home','My language','Covered levels','Profile levels, not encounter levels.','Database unavailable. Contact staff.','Results','Entries','Monsters and items: Balastor batch, partial data. Weapons: statistics and recipes extracted from the game.'),
+ 'JP':('王立百科事典','モンスター','参照アイテム','エリア','検索','現在のデータに該当する結果はありません。','抽出データ：ゲーム内での出現条件は未確認です。','BLUS30784 01.01 / BCJS30042 01.15：比較した3つのデータは一致。','Balastor Plain（f02）','シナリオグループ定義','マップ固有グループ定義','プロファイル別の基礎HP','レベル','ドロップ参照','テーブル上の入手候補','シナリオ qs1001','マップ固有定義','このレベルのHPデータはありません。','ドロップの生データ：確率・個数としての解釈は未確定です。','項目を選択','前へ','次へ','ホーム','自分の言語','収録レベル','プロファイルのレベルであり、出現レベルではありません。','データベースを利用できません。スタッフに連絡してください。','検索結果','項目','モンスターとアイテム：バラストール分（部分データ）。武器：ゲームから抽出したステータスとレシピ。')}
 
 
 def tx(lang): return TEXT.get(lang,TEXT['FR'])
 
 # Player-facing labels. Internal identifiers remain in select values and the database.
 DISPLAY = {
- 'FR': dict(kinds=('Monstre','Objet','Zone'), zone='Plaine de Balastor', version='BLUS30784 1.01 / BCJS30042 1.15 — données comparées identiques pour ce lot.', scenario='Scénario', local='Carte (conditions à confirmer)', partial='certains groupes', hp='PV de base', covered='Niveaux couverts par les profils', variants='Selon le profil', caveat='PV de profil : le niveau réel de rencontre peut différer.', drops='Butins référencés', sources='Sources référencées', unknown='Taux et quantités de butin non confirmés.', missing='Aucun PV disponible à ce niveau.'),
- 'US': dict(kinds=('Monster','Item','Area'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — matching data for this dataset.', scenario='Scenario', local='Map (activation unconfirmed)', partial='some groups', hp='Base HP', covered='Levels covered by profiles', variants='Depending on profile', caveat='Profile HP: actual encounter level may differ.', drops='Referenced drops', sources='Referenced sources', unknown='Drop rates and quantities are unconfirmed.', missing='No HP data at this level.'),
- 'JP': dict(kinds=('モンスター','アイテム','エリア'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — このデータセットの比較結果は一致。', scenario='シナリオ', local='マップ（出現条件未確認）', partial='一部のグループ', hp='基礎HP', covered='プロファイルの収録レベル', variants='プロファイルによる', caveat='プロファイルのHP：実際の出現レベルとは異なる場合があります。', drops='ドロップ参照', sources='参照されている入手候補', unknown='ドロップ確率・個数は未確認です。', missing='このレベルのHPデータはありません。'),
+ 'FR': dict(kinds=('Monstre','Objet','Zone','Arme'), zone='Plaine de Balastor', version='BLUS30784 1.01 / BCJS30042 1.15 — données comparées identiques pour ce lot.', scenario='Scénario', local='Carte (conditions à confirmer)', partial='certains groupes', hp='PV de base', covered='Niveaux couverts par les profils', variants='Selon le profil', caveat='PV de profil : le niveau réel de rencontre peut différer.', drops='Butins référencés', sources='Sources référencées', unknown='Taux et quantités de butin non confirmés.', missing='Aucun PV disponible à ce niveau.'),
+ 'US': dict(kinds=('Monster','Item','Area','Weapon'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — matching data for this dataset.', scenario='Scenario', local='Map (activation unconfirmed)', partial='some groups', hp='Base HP', covered='Levels covered by profiles', variants='Depending on profile', caveat='Profile HP: actual encounter level may differ.', drops='Referenced drops', sources='Referenced sources', unknown='Drop rates and quantities are unconfirmed.', missing='No HP data at this level.'),
+ 'JP': dict(kinds=('モンスター','アイテム','エリア','武器'), zone='Balastor Plain', version='BLUS30784 1.01 / BCJS30042 1.15 — このデータセットの比較結果は一致。', scenario='シナリオ', local='マップ（出現条件未確認）', partial='一部のグループ', hp='基礎HP', covered='プロファイルの収録レベル', variants='プロファイルによる', caveat='プロファイルのHP：実際の出現レベルとは異なる場合があります。', drops='ドロップ参照', sources='参照されている入手候補', unknown='ドロップ確率・個数は未確認です。', missing='このレベルのHPデータはありません。'),
 }
 
 def display(lang): return DISPLAY.get(lang, DISPLAY['FR'])
 
 def display_name(row,lang):
-    value=display(lang)['zone'] if row['kind']=='zone' else name(row,lang)
+    if row['kind']=='weapon': value=weapons.wname(row,lang)
+    else: value=display(lang)['zone'] if row['kind']=='zone' else name(row,lang)
     return value[:1].upper()+value[1:]
 
-def category(row,lang): return display(lang)['kinds'][('monster','item','zone').index(row['kind'])]
+def category(row,lang):
+    if row['kind']=='weapon': return weapons.type_label(row['type'],lang)
+    return display(lang)['kinds'][('monster','item','zone').index(row['kind'])]
+
+def search_all(query='',kind=None,limit=1000,wtype=None):
+    """Monsters/items/zone from the Balastor database plus weapons from the equipment database."""
+    if kind=='weapon': return weapons.search(query,wtype,limit)
+    found=DB.search(query,kind,limit)
+    if kind is None:
+        extra=weapons.search(query,wtype,limit)
+        found=found[:max(0,limit-min(len(extra),max(1,limit//2)))]+extra
+    return found[:limit]
+
+def resolve_all(query,kind=None):
+    rows=(DB.resolve(query,kind) if kind!='weapon' else [])+(weapons.resolve(query) if kind in (None,'weapon') else [])
+    from geonet.encyclopedia.rebirth_encyclopedie_data import normalize
+    exact=[r for r in rows if r['id']==query or normalize(query) in [normalize(display_name(r,l)) for l in ('FR','US','JP')]]
+    return exact or rows
 
 def context_label(context, count, total, lang):
     d=display(lang)
@@ -63,10 +82,10 @@ def embed(title,desc,lang):
 
 
 class EncyclopediaView(discord.ui.View):
-    def __init__(self,base,uid,lang,mode='home',query='',kind=None,key=None,level=None,page=0):
+    def __init__(self,base,uid,lang,mode='home',query='',kind=None,key=None,level=None,page=0,wtype=None):
         super().__init__(timeout=900)
         self.base,self.uid,self.lang=base,uid,lang
-        self.mode,self.query,self.kind,self.key,self.level,self.page=mode,query,kind,key,level,page
+        self.mode,self.query,self.kind,self.key,self.level,self.page,self.wtype=mode,query,kind,key,level,page,wtype
         self.photo=None
         self.content=self.render()
 
@@ -76,7 +95,7 @@ class EncyclopediaView(discord.ui.View):
         return await self.base.tree.interaction_check(i)
 
     def state(self,**changes):
-        args=dict(lang=self.lang,mode=self.mode,query=self.query,kind=self.kind,key=self.key,level=self.level,page=self.page)
+        args=dict(lang=self.lang,mode=self.mode,query=self.query,kind=self.kind,key=self.key,level=self.level,page=self.page,wtype=self.wtype)
         args.update(changes)
         return EncyclopediaView(self.base,self.uid,**args)
 
@@ -98,7 +117,7 @@ class EncyclopediaView(discord.ui.View):
     def select_entries(self,rows):
         t=tx(self.lang)
         if not rows:return
-        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️'}[r['kind']]) for r in rows])
+        s=discord.ui.Select(placeholder=t[19],row=0,options=[discord.SelectOption(label=display_name(r,self.lang)[:100],value=r['id'],description=category(r,self.lang),emoji={'monster':'🐉','item':'💎','zone':'🗺️','weapon':'⚔️'}[r['kind']]) for r in rows])
         async def chosen(i): await self.switch(i,mode='detail',key=s.values[0],page=0,level=self.level if self.mode=='results' else None)
         s.callback=chosen;self.add_item(s)
 
@@ -112,7 +131,7 @@ class EncyclopediaView(discord.ui.View):
 
     def render(self):
         t=tx(self.lang);d=display(self.lang)
-        async def home(i): await self.switch(i,mode='home',key=None,level=None,page=0,query='',kind=None)
+        async def home(i): await self.switch(i,mode='home',key=None,level=None,page=0,query='',kind=None,wtype=None)
         self.btn(t[22],home,row=3)
         for code,flag in [('FR','🇫🇷'),('US','🇺🇸'),('JP','🇯🇵'),('auto','🌐')]:
             async def lng(i,code=code):await self.switch(i,lang=language_for(self.base,i) if code=='auto' else code)
@@ -120,17 +139,30 @@ class EncyclopediaView(discord.ui.View):
         if self.mode=='home':
             st=DB.stats();e=embed('📖 '+t[0],d['version']+'\n'+t[29],self.lang)
             e.add_field(name=d['zone'],value=f"{st['monsters']} {t[1]} • {st['items']} {t[2]}",inline=False)
+            wt=weapons.types()
+            if wt:
+                wx=weapons.tx(self.lang)
+                e.add_field(name='⚔️ '+wx['by_type'],value=f"{weapons.count()} {wx['weapons']}",inline=False)
+                s=discord.ui.Select(placeholder=wx['by_type'],row=0,options=[discord.SelectOption(label=weapons.type_label(c,self.lang),value=c,description=f"{n} {wx['weapons']}") for c,n in wt[:25]])
+                async def pick(i): await self.switch(i,mode='results',kind='weapon',wtype=s.values[0],query='',page=0)
+                s.callback=pick;self.add_item(s)
             e.add_field(name=t[4],value='`/encyclopedie nom:` • `/monstre nom: niveau:` • `/objet nom:` • `/materiau nom:`',inline=False)
             for k,label,emoji in [('monster',t[1],'🐉'),('item',t[2],'💎'),('zone',t[3],'🗺️')]:
                 async def show(i,k=k):await self.switch(i,mode='results',kind=k,query='',page=0)
                 self.btn(label,show,row=1,emoji=emoji)
             return e
         if self.mode=='results':
-            rows=DB.search(self.query,self.kind,limit=1000);chunk,pages=self.paginate(rows)
-            e=embed('🔎 '+t[27],t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
+            rows=search_all(self.query,self.kind,1000,self.wtype);chunk,pages=self.paginate(rows)
+            e=embed('🔎 '+(weapons.type_label(self.wtype,self.lang) if self.wtype else t[27]),t[5] if not rows else f'{len(rows)} • {pages}\n'+'\n'.join('• '+esc(display_name(r,self.lang))+' — '+category(r,self.lang) for r in chunk),self.lang)
             return e
         r=DB.entity(self.key)
-        if not r:return embed(t[0],t[5],self.lang)
+        if not r:
+            w=weapons.weapon(self.key)
+            if not w:return embed(t[0],t[5],self.lang)
+            title,desc,fields,chain,footer=weapons.card(w,self.lang)
+            e=embed(title,desc,self.lang);e.set_footer(text='⚜️ REBIRTH • '+footer)
+            for n,v,inline in fields:e.add_field(name=n,value=v,inline=inline)
+            self.select_entries(chain);return e
         if r['kind']=='zone':
             rows=DB.search('', 'monster',limit=1000);self.select_entries(rows)
             e=embed('🗺️ '+d['zone'],d['version'],self.lang)
@@ -175,7 +207,7 @@ class EncyclopediaView(discord.ui.View):
 async def send_encyclopedia(base,i,query='',kind=None,level=None):
     lang=language_for(base,i)
     try:
-        rows=DB.resolve(query,kind) if query.strip() else []
+        rows=resolve_all(query,kind) if query.strip() else []
         if len(rows)==1: v=EncyclopediaView(base,i.user.id,lang,mode='detail',key=rows[0]['id'],level=level)
         else: v=EncyclopediaView(base,i.user.id,lang,mode='results' if query or kind else 'home',query=query,kind=kind,level=level)
     except (sqlite3.Error,OSError):
@@ -190,7 +222,7 @@ def install(base):
             if i.guild_id!=base.GID or not (i.user.guild_permissions.manage_guild or base.has_any(i.user,[base.MEMBER]+base.MOD+base.PROJECT+[base.ORDER[7]])):return []
             try:
                 lang=language_for(base,i)
-                return [app_commands.Choice(name=(display_name(r,lang)+' • '+category(r,lang))[:100],value=r['id']) for r in DB.search(current,kind,25)]
+                return [app_commands.Choice(name=(display_name(r,lang)+' • '+category(r,lang))[:100],value=r['id']) for r in search_all(current,kind,25)]
             except (sqlite3.Error,OSError):return []
         return complete
     @app_commands.command(name='encyclopedie',description='Encyclopédie royale : rechercher par nom / Search / 検索')
