@@ -18,6 +18,11 @@
 - Ne pas versionner la base communautaire, les sauvegardes ni les secrets.
 - Voir `docs/ARCHITECTURE.md`.
 
+## Écosystème 3 dépôts
+- Bot (ici), `WKN_Extraction` (données du jeu, lecture seule pour le bot), `WKC-Rebirth-Mods` (patchs, traduction JAP, outils).
+- Avant tout chantier : lire `docs/ETAT-AGENT.md` et `docs/agents/agent-bot.md`, ne lire que les fichiers concernés, mettre l'état à jour ensuite.
+- Git : branche dédiée, commit « GeoNet Companion - <sujet> », aperçu validé par le propriétaire avant commit et push.
+
 ## Archiviste royal
 - Module `geonet/editorial` : `/editorial` propriétaire, `/salons` joueurs. 46 salons de référence ; aucun changement de structure Discord.
 - Consulter `docs/agents/agent-editorial-discord.md` et `docs/AUDIT-EDITORIAL-DISCORD.md` avant chaque publication. Prévisualiser, vérifier les contenus présents, publier uniquement sur confirmation ; préserver les panneaux fonctionnels.

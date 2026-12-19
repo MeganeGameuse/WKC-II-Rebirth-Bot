@@ -2,6 +2,16 @@
 
 Bot Discord communautaire pour White Knight Chronicles II. Profils RPG, sessions multijoueurs, builds, distinctions, tutoriels, encyclopédie et soutien communautaire. Interfaces principales en français, anglais et japonais.
 
+## Écosystème (3 dépôts reliés)
+
+| Dépôt | Rôle |
+|---|---|
+| **WKC-II-Rebirth-Bot** (ici) | Le bot Discord GeoNet Companion |
+| **WKN_Extraction** | Données extraites du jeu (armes, etc.), source de l'encyclopédie |
+| **WKC-Rebirth-Mods** | Patchs RPCS3, traduction JAP, convertisseur de saves, notes de reverse |
+
+Suivi du chantier : [ROADMAP.md](ROADMAP.md) · état de l'agent : [docs/ETAT-AGENT.md](docs/ETAT-AGENT.md) · agent du dépôt : [docs/agents/agent-bot.md](docs/agents/agent-bot.md).
+
 ## Démarrage
 
 Production Railway : `python rebirth_v3.py`.
