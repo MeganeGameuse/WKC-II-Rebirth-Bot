@@ -50,5 +50,18 @@ class ModelPage(unittest.TestCase):
         self.assertEqual(v.state(key='other').layout, 'mobile')
 
 
+@unittest.skipUnless(mo.available(), 'monster data absent')
+class EveryPicture(unittest.TestCase):
+    def test_each_picture_belongs_to_a_monster(self):
+        for f in sorted(mm.DIR.glob('*.png')):
+            self.assertIsNotNone(mo.creature(f.stem), f.name)
+
+    def test_each_picture_renders_in_every_layout(self):
+        for f in sorted(mm.DIR.glob('*.png')):
+            for layout in ('mobile', 'pc', 'big'):
+                v = mod.EncyclopediaView(None, 1, 'FR', mode='detail', key=f.stem, layout=layout)
+                self.assertEqual(v.model_id, f.stem)
+
+
 if __name__ == '__main__':
     unittest.main()

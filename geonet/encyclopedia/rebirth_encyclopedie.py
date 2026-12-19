@@ -161,7 +161,7 @@ class EncyclopediaView(discord.ui.View):
 
     def model_creature(self):
         """id of the monster of this page when a model picture exists for it (else None)."""
-        if self.mode!='detail' or not self.key or not monstres.available():return None
+        if self.mode!='detail' or not self.key or self.level is not None or not monstres.available():return None   # a requested level needs the full card (HP at that level)
         c=monstres.creature(self.key)
         return c['id'] if c and models.has(c['id']) else None
 

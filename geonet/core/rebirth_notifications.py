@@ -36,7 +36,7 @@ CATALOG = {
     'supprimer_profil': 'Supprime ton profil joueur de l’annuaire.',
     'guide': 'Demande un exemplaire de ce guide en message privé, sans abonnement automatique.',
     'notifications': 'Active ou désactive les MP de nouveautés ; consulte aussi ton état d’abonnement.',
-    'encyclopedie': 'Recherche monstres par zone, objets, armes et équipements du jeu en FR, EN ou JP.',
+    'encyclopedie': 'Recherche monstres (avec image 3D), zones, objets, armes et équipements du jeu en FR, EN ou JP.',
     'photo_monstre': 'Propose une photo de monstre, même déjà illustré, à faire valider par le propriétaire.',
     'monstre': 'Consulte les butins référencés et les PV de base par niveau.',
     'objet': 'Recherche un objet et ses sources référencées.',
@@ -48,7 +48,7 @@ CATALOG = {
     'bilan_financier': 'Consulte les bilans mensuels des participations.',
     'nouveautes': 'Consulte les changements récents, même sans abonnement MP.',
 }
-RELEASE_NOTES = 'L’Encyclopédie royale s’agrandit : les monstres du jeu avec leurs zones, niveaux, PV et butins référencés, plus des centaines d’armes et plus de 4 600 objets (armures, accessoires, consommables, matériaux…) avec statistiques et recettes. Tape un nom dans /encyclopedie ou utilise les boutons Monstres, Zone, Armes et Objets du jeu. Éléments et effets restent en anglais ; taux de butin et lieux d’obtention hors monstres ne sont pas encore confirmés.'
+RELEASE_NOTES = 'L’Encyclopédie royale s’agrandit : les monstres du jeu avec leurs zones, niveaux, PV et butins référencés, plus des centaines d’armes et plus de 4 600 objets (armures, accessoires, consommables, matériaux…) avec statistiques et recettes. Les premiers monstres (plaines de Balastor) ont maintenant leur image 3D, avec un bouton Agrandir et un affichage mobile ou PC. Tape un nom dans /encyclopedie ou utilise les boutons Monstres, Zone, Armes et Objets du jeu. Éléments et effets restent en anglais ; taux de butin et lieux d’obtention hors monstres ne sont pas encore confirmés.'
 
 
 def migrate(db):

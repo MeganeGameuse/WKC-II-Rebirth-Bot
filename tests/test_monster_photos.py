@@ -122,7 +122,7 @@ class ModerationTests(unittest.IsolatedAsyncioTestCase):
             v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030',layout='full');self.assertIsNone(v.photo);self.assertTrue(any(getattr(b,'label','')=='Proposer une photo' for b in v.children))
             decide(self.db,42,self.pid,9,True)
             v=encyclopedia.EncyclopediaView(self.base,1,'FR',mode='detail',key='base_e0030',layout='full');self.assertEqual(v.content.image['url'],'attachment://monstre.png');self.assertEqual(v.files()[0].data,png());self.assertTrue(any(getattr(b,'label','')=='Proposer une autre photo' for b in v.children))
-            j=v.state(lang='JP');self.assertEqual(j.files()[0].data,png());other=v.state(key='base_e0031');self.assertEqual(other.files(),[])
+            j=v.state(lang='JP');self.assertEqual(j.files()[0].data,png());other=v.state(key='base_e0031',layout='full');self.assertEqual(other.files(),[])
 
 class CommandTests(unittest.IsolatedAsyncioTestCase):
     async def test_owner_command_and_member_proposals(self):

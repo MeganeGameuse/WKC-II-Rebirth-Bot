@@ -26,7 +26,7 @@ class PolishTests(unittest.TestCase):
     def test_partial_kibble_reference(self):
         v=mod.EncyclopediaView(None,1,'FR',mode='detail',key='itm31_000053')
         self.assertIn('Kibble — Scénario (certains groupes)',v.content.fields[0]['value'])
-        v=mod.EncyclopediaView(None,1,'FR',mode='detail',key='base_e0031')
+        v=mod.EncyclopediaView(None,1,'FR',mode='detail',key='base_e0031',layout='full')
         self.assertIn('Fleur de maka — Scénario (certains groupes)',v.content.fields[1]['value'])
         self.assertEqual(v.content.fields[0]['value'].count('1–110'),1)
     def test_multiple_hp_values_preserved(self):
